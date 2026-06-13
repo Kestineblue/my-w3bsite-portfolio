@@ -120,7 +120,7 @@ function Hero() {
 }
 
 function Marquee() {
-  const items = ["NOTEWORTHY DEV", "BRAND IDENTITY", "WEB DESIGN", "SOFTWARE ENGINEERING", "MOTION", "VR / XR", "NOTEWORTHY DESIGNER"];
+  const items = ["NOTEWORTHY DEV", "BRAND IDENTITY", "WEB DEVELOPMENT", "SOFTWARE ENGINEERING", "MOBILE APPS", "MOTION — SOON", "NOTEWORTHY DESIGNER"];
   return (
     <div className="overflow-hidden border-b border-border bg-foreground py-3 text-background">
       <div className="flex animate-[scroll_38s_linear_infinite] gap-12 whitespace-nowrap [--gap:3rem] [animation-direction:normal]">
