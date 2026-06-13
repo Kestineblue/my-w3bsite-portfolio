@@ -13,6 +13,12 @@ const links = [
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("menu-open", open);
+    return () => document.documentElement.classList.remove("menu-open");
+  }, [open]);
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
@@ -22,8 +28,8 @@ export function Nav() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors ${
-        scrolled ? "border-border bg-background/85 backdrop-blur" : "border-transparent bg-transparent"
+      className={`fixed inset-x-0 top-0 ${open ? "z-[1000]" : "z-50"} border-b transition-colors ${
+        scrolled ? "border-border bg-background/95" : "border-transparent bg-transparent"
       }`}
     >
       <div className="mx-auto flex h-14 max-w-[1400px] items-center justify-between px-5 sm:px-8">
@@ -51,9 +57,10 @@ export function Nav() {
       </div>
 
       {open && (
-        <div className="fixed inset-0 z-[60] overflow-y-auto bg-background">
-          <div className="absolute inset-0 blueprint opacity-60" aria-hidden />
-          <div className="relative">
+        <div className="fixed inset-0 z-[1001] overscroll-contain overflow-y-auto bg-background text-foreground shadow-2xl">
+          <div className="fixed inset-0 bg-background/90" aria-hidden />
+          <div className="absolute inset-0 blueprint opacity-40" aria-hidden />
+          <div className="relative min-h-dvh">
             <div className="mx-auto flex h-14 max-w-[1400px] items-center justify-between px-5">
               <span className="font-display text-sm font-bold uppercase tracking-wider">Menu</span>
               <button onClick={() => setOpen(false)} aria-label="Close menu"><X className="h-6 w-6" /></button>
