@@ -111,7 +111,7 @@ function Hero() {
           </div>
           <div className="mt-3 flex items-center justify-between">
             <Tick>SUBJECT — K. ANDREW'S</Tick>
-            <Tick>HALFTONE / 300DPI</Tick>
+            <Tick>K · A / 2026</Tick>
           </div>
         </Reveal>
       </div>
