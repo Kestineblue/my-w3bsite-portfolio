@@ -516,7 +516,7 @@ function Footer() {
           <p className="tick-label">Studio</p>
           <ul className="mt-3 space-y-2 text-sm">
             <li><a href="#investment" className="hover:text-primary">Investment</a></li>
-            <li><a href="#investment" className="hover:text-primary">Investment</a></li>
+            <li><a href="#contact" className="hover:text-primary">Contact</a></li>
             <li><a href="#faq" className="hover:text-primary">FAQ</a></li>
           </ul>
         </div>
