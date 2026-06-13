@@ -368,7 +368,7 @@ function Content() {
         <div className="mt-10 flex flex-wrap items-center justify-between gap-6 border-t border-border pt-8">
           <p className="max-w-xl text-sm text-muted-foreground">A YouTube channel documenting the design, engineering and shipping of real projects. New episodes drop monthly.</p>
           <a href="#contact" className="inline-flex items-center gap-3 border border-foreground px-5 py-3 text-[11px] uppercase tracking-[0.22em] hover:bg-foreground hover:text-background">
-            Subscribe <ArrowUpRight className="h-4 w-4" />
+            See Channel <ArrowUpRight className="h-4 w-4" />
           </a>
         </div>
       </div>
@@ -498,9 +498,11 @@ function Footer() {
           </ul>
         </div>
         <div>
-          <p className="tick-label">Elsewhere</p>
+          <p className="tick-label">Socials</p>
           <ul className="mt-3 space-y-2 text-sm">
             <li><a href="mailto:hello@noteworthy.dev" className="hover:text-primary">Email</a></li>
+            <li><a href="#" className="hover:text-primary">LinkedIn</a></li>
+            <li><a href="#" className="hover:text-primary">TikTok</a></li>
             <li><a href="#" className="hover:text-primary">YouTube</a></li>
             <li><a href="#" className="hover:text-primary">Instagram</a></li>
           </ul>
