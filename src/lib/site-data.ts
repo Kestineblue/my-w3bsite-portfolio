@@ -34,8 +34,7 @@ export const investment = [
   { service: "Brand Identity",      range: "$2,500 — $6,000+",  note: "Strategy, identity system, guidelines." },
   { service: "Website Development", range: "$500 — $5,000+",    note: "Editorial sites to full custom builds." },
   { service: "Software Development",range: "$3,000 — $10,000+", note: "Tools, dashboards, APIs and platforms." },
-  { service: "Motion Design",       range: "Custom Quote",       note: "Brand reels, product motion, campaigns." },
-  { service: "VR Projects",         range: "Custom Quote",       note: "WebXR and Unity-based immersive work." },
+  { service: "Motion Design",       range: "Coming Soon",        note: "A new capability joining the practice." },
 ];
 
 export const faqs = [
