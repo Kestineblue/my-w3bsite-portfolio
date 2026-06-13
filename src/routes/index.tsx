@@ -66,7 +66,7 @@ function Hero() {
         <div className="flex flex-col">
           <div className="flex items-center justify-between border-b border-border pb-4">
             <Tick>[ INDEX / 00 — PERSONAL PRACTICE ]</Tick>
-            <Tick className="hidden sm:block">EST. 2019 / EN</Tick>
+            <span className="tick-label hidden sm:block">EST. 2019 / EN</span>
           </div>
 
           <Reveal>
