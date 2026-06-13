@@ -166,7 +166,7 @@ function AboutMe() {
   return (
     <section id="about" className="border-b border-border bg-surface">
       <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32">
-        <SectionLabel id="SECTION 02" right="ORIGIN · CAPABILITIES">About Me</SectionLabel>
+        <SectionLabel id="SECTION 07" right="ORIGIN · CAPABILITIES">About Me</SectionLabel>
 
         <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_2fr] lg:gap-16">
           <Reveal>
