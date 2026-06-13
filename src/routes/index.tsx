@@ -36,12 +36,11 @@ function Home() {
         <Hero />
         <Marquee />
         <Introduction />
-        <Capabilities />
         <SelectedWork />
         <Results />
         <Process />
         <Investment />
-        <About />
+        <AboutMe />
         <Content />
         <FAQ />
         <Contact />
