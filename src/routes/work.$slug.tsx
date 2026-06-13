@@ -1,0 +1,98 @@
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { Nav } from "../components/site/Nav";
+import { SectionLabel } from "../components/site/SectionLabel";
+import { Reveal } from "../components/site/Reveal";
+import { projects } from "../lib/site-data";
+
+export const Route = createFileRoute("/work/$slug")({
+  loader: ({ params }) => {
+    const project = projects.find((p) => p.slug === params.slug);
+    if (!project) throw notFound();
+    return { project };
+  },
+  head: ({ loaderData, params }) => ({
+    meta: [
+      { title: `${loaderData?.project.title ?? "Case Study"} — Kestine Andrew's` },
+      { name: "description", content: loaderData?.project.summary ?? "Case study" },
+      { property: "og:title", content: `${loaderData?.project.title} — Case Study` },
+      { property: "og:description", content: loaderData?.project.summary ?? "" },
+      { property: "og:type", content: "article" },
+      { property: "og:url", content: `/work/${params.slug}` },
+    ],
+    links: [{ rel: "canonical", href: `/work/${params.slug}` }],
+  }),
+  notFoundComponent: () => (
+    <div className="min-h-dvh bg-background"><Nav /><div className="mx-auto max-w-[1400px] px-8 pt-40 text-center"><p className="tick-label">[ NOT FOUND ]</p><h1 className="display-xl mt-4">Case Study Missing</h1><Link to="/" className="mt-8 inline-block border border-foreground px-6 py-3 text-xs uppercase tracking-[0.2em]">← Return Home</Link></div></div>
+  ),
+  component: CaseStudy,
+});
+
+const blocks = [
+  { id: "CS/01", title: "Challenge",   body: "What was at stake, what was unclear, and what success had to look like before any work began." },
+  { id: "CS/02", title: "Research",    body: "Stakeholder interviews, market and competitor mapping, audit of existing systems and a clear definition of constraints." },
+  { id: "CS/03", title: "Strategy",    body: "A written direction — positioning, voice, audience, technical posture — that every later decision had to defend." },
+  { id: "CS/04", title: "Design",      body: "Visual system, typography, layout grids, motion language and the editorial rhythm of the final surfaces." },
+  { id: "CS/05", title: "Development", body: "Production engineering: architecture, performance budget, accessibility, deployment and the operating handover." },
+  { id: "CS/06", title: "Outcome",     body: "Measured results, qualitative impact and the parts of the system designed to keep compounding." },
+];
+
+function CaseStudy() {
+  const { project } = Route.useLoaderData();
+  return (
+    <div className="min-h-dvh bg-background">
+      <Nav />
+      <main className="pt-24">
+        <section className="border-b border-border blueprint">
+          <div className="mx-auto max-w-[1400px] px-5 py-16 sm:px-8 sm:py-24">
+            <Link to="/" className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-muted-foreground hover:text-primary">
+              <ArrowLeft className="h-4 w-4" /> All Work
+            </Link>
+            <div className="mt-10 flex flex-wrap items-end justify-between gap-6 border-b border-border pb-6">
+              <p className="tick-label">[CASE STUDY · {project.num}] · {project.category} · {project.year}</p>
+              <p className="tick-label">CLIENT — CONFIDENTIAL</p>
+            </div>
+            <Reveal>
+              <h1 className="display-xl mt-10">{project.title}</h1>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <p className="mt-8 max-w-2xl text-base text-muted-foreground sm:text-lg">{project.summary}</p>
+            </Reveal>
+          </div>
+        </section>
+
+        <section className="border-b border-border">
+          <div className="mx-auto max-w-[1400px] px-5 py-16 sm:px-8">
+            <div className="aspect-[16/8] w-full border border-border" style={{ background: `linear-gradient(135deg, ${project.color}, #1B1B1B)` }} aria-label="Project cover">
+              <div className="h-full w-full opacity-50 blueprint mix-blend-overlay" />
+            </div>
+          </div>
+        </section>
+
+        <section className="border-b border-border">
+          <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8">
+            <SectionLabel id="CASE / STRUCTURE" right="06 BLOCKS">Anatomy</SectionLabel>
+            <div className="mt-12 grid gap-px bg-border md:grid-cols-2">
+              {blocks.map((b, i) => (
+                <Reveal key={b.id} delay={(i % 2) * 0.05} className="bg-background p-8 sm:p-10">
+                  <p className="tick-label">[{b.id}]</p>
+                  <h3 className="mt-6 font-display text-2xl font-bold uppercase">{b.title}</h3>
+                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{b.body}</p>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="border-b border-border bg-primary text-primary-foreground">
+          <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-6 px-5 py-16 sm:px-8 sm:py-24">
+            <h2 className="display-lg max-w-2xl">Want a system like this?</h2>
+            <Link to="/" hash="contact" className="group inline-flex items-center gap-3 border border-primary-foreground bg-primary-foreground px-6 py-4 text-xs uppercase tracking-[0.22em] text-primary hover:bg-background hover:text-foreground hover:border-background">
+              Start A Project <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+}
