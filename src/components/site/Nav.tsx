@@ -3,11 +3,10 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 
 const links = [
-  { href: "#capabilities", label: "Capabilities" },
+  { href: "#about",        label: "About Me" },
   { href: "#work",         label: "Work" },
   { href: "#process",      label: "Process" },
   { href: "#investment",   label: "Investment" },
-  { href: "#about",        label: "About" },
   { href: "#faq",          label: "FAQ" },
 ];
 
