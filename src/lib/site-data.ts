@@ -1,11 +1,9 @@
 export const capabilities = [
-  { code: "C/01", title: "Brand Identity Design", desc: "Strategic visual systems — logos, marks, type, color and guidelines that translate ambition into a recognizable brand.", outcomes: ["Brand recognition", "Market positioning", "Visual consistency"], deliverables: ["Logo system", "Type & color", "Brand book"] },
-  { code: "C/02", title: "Web Design", desc: "Editorial, conversion-focused websites engineered for clarity, hierarchy and a measurable business outcome.", outcomes: ["Higher conversions", "Stronger narrative", "Premium perception"], deliverables: ["UI design", "Design system", "Responsive layouts"] },
-  { code: "C/03", title: "Web Development", desc: "Production-grade websites and apps built with modern stacks, optimized for speed, SEO and maintainability.", outcomes: ["Sub-second loads", "Top SEO scores", "Easy updates"], deliverables: ["Custom build", "CMS integration", "Performance budget"] },
-  { code: "C/04", title: "Mobile Applications", desc: "Native-feeling cross-platform apps with refined UX and dependable engineering for iOS and Android.", outcomes: ["Engaged users", "Reliable releases", "Scalable code"], deliverables: ["iOS / Android", "Design + dev", "App store assets"] },
-  { code: "C/05", title: "Software Engineering", desc: "Bespoke internal tools, APIs and platforms — built like infrastructure, designed like product.", outcomes: ["Operational leverage", "Custom workflows", "Long-term value"], deliverables: ["Backend systems", "Dashboards", "Integrations"] },
-  { code: "C/06", title: "Motion Design", desc: "Brand motion, product micro-interactions and editorial sequences that give your work a heartbeat.", outcomes: ["Memorable launches", "Higher retention", "Premium feel"], deliverables: ["Brand reels", "UI motion", "Campaign edits"] },
-  { code: "C/07", title: "VR Development", desc: "Immersive experiences for product, training and storytelling — engineered for headset-grade performance.", outcomes: ["New channels", "Deeper immersion", "Future-ready brand"], deliverables: ["WebXR / Unity", "3D environments", "Interaction design"] },
+  { code: "C/01", title: "Brand Identity Design", desc: "Strategic visual systems — logos, marks, type, color and guidelines that translate ambition into a recognizable brand.", outcomes: ["Brand recognition", "Market positioning", "Visual consistency"], deliverables: ["Logo system", "Type & color", "Brand book"], upcoming: false },
+  { code: "C/02", title: "Web Development", desc: "Production-grade websites and apps built with modern stacks, optimized for speed, SEO and maintainability.", outcomes: ["Sub-second loads", "Top SEO scores", "Easy updates"], deliverables: ["Custom build", "CMS integration", "Performance budget"], upcoming: false },
+  { code: "C/03", title: "Mobile Applications", desc: "Native-feeling cross-platform apps with refined UX and dependable engineering for iOS and Android.", outcomes: ["Engaged users", "Reliable releases", "Scalable code"], deliverables: ["iOS / Android", "Design + dev", "App store assets"], upcoming: false },
+  { code: "C/04", title: "Software Engineering", desc: "Bespoke internal tools, APIs and platforms — built like infrastructure, designed like product.", outcomes: ["Operational leverage", "Custom workflows", "Long-term value"], deliverables: ["Backend systems", "Dashboards", "Integrations"], upcoming: false },
+  { code: "C/05", title: "Motion Design", desc: "Brand motion, product micro-interactions and editorial sequences that give your work a heartbeat. A new capability joining the practice soon.", outcomes: ["Memorable launches", "Higher retention", "Premium feel"], deliverables: ["Brand reels", "UI motion", "Campaign edits"], upcoming: true },
 ];
 
 export const projects = [
@@ -36,8 +34,7 @@ export const investment = [
   { service: "Brand Identity",      range: "$2,500 — $6,000+",  note: "Strategy, identity system, guidelines." },
   { service: "Website Development", range: "$500 — $5,000+",    note: "Editorial sites to full custom builds." },
   { service: "Software Development",range: "$3,000 — $10,000+", note: "Tools, dashboards, APIs and platforms." },
-  { service: "Motion Design",       range: "Custom Quote",       note: "Brand reels, product motion, campaigns." },
-  { service: "VR Projects",         range: "Custom Quote",       note: "WebXR and Unity-based immersive work." },
+  { service: "Motion Design",       range: "Coming Soon",        note: "A new capability joining the practice." },
 ];
 
 export const faqs = [
