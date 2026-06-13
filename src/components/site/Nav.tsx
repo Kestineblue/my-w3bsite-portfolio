@@ -1,0 +1,74 @@
+import { Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
+
+const links = [
+  { href: "#capabilities", label: "Capabilities" },
+  { href: "#work",         label: "Work" },
+  { href: "#process",      label: "Process" },
+  { href: "#investment",   label: "Investment" },
+  { href: "#about",        label: "About" },
+  { href: "#faq",          label: "FAQ" },
+];
+
+export function Nav() {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors ${
+        scrolled ? "border-border bg-background/85 backdrop-blur" : "border-transparent bg-transparent"
+      }`}
+    >
+      <div className="mx-auto flex h-14 max-w-[1400px] items-center justify-between px-5 sm:px-8">
+        <Link to="/" className="group flex items-center gap-3" aria-label="Kestine Andrew's — Home">
+          <span className="grid h-7 w-7 place-items-center bg-primary text-[10px] font-bold text-primary-foreground" aria-hidden>K</span>
+          <span className="font-display text-sm font-bold uppercase tracking-wider">Kestine Andrew's</span>
+          <span className="hidden text-[10px] uppercase tracking-[0.22em] text-muted-foreground sm:inline">/ Noteworthy Dev</span>
+        </Link>
+
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
+          {links.map((l) => (
+            <a key={l.href} href={l.href} className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-foreground">
+              {l.label}
+            </a>
+          ))}
+        </nav>
+
+        <a href="#contact" className="hidden border border-foreground bg-foreground px-4 py-2 text-[11px] uppercase tracking-[0.2em] text-background transition hover:border-primary hover:bg-primary hover:text-primary-foreground lg:inline-block">
+          Book a Call →
+        </a>
+
+        <button onClick={() => setOpen(true)} aria-label="Open menu" className="lg:hidden">
+          <Menu className="h-6 w-6" />
+        </button>
+      </div>
+
+      {open && (
+        <div className="fixed inset-0 z-50 bg-background blueprint">
+          <div className="mx-auto flex h-14 max-w-[1400px] items-center justify-between px-5">
+            <span className="font-display text-sm font-bold uppercase tracking-wider">Menu</span>
+            <button onClick={() => setOpen(false)} aria-label="Close menu"><X className="h-6 w-6" /></button>
+          </div>
+          <nav className="mx-auto mt-6 flex max-w-[1400px] flex-col px-5">
+            {links.map((l) => (
+              <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="border-b border-border py-5 font-display text-2xl uppercase tracking-tight">
+                {l.label}
+              </a>
+            ))}
+            <a href="#contact" onClick={() => setOpen(false)} className="mt-8 inline-block w-fit border border-primary bg-primary px-5 py-3 text-xs uppercase tracking-[0.2em] text-primary-foreground">
+              Book a Call →
+            </a>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}
