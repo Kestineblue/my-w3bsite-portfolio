@@ -354,41 +354,6 @@ function Investment() {
   );
 }
 
-/* ---------- ABOUT ---------- */
-function About() {
-  return (
-    <section id="about" className="border-b border-border bg-surface">
-      <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32">
-        <SectionLabel id="SECTION 07" right="ORIGIN / TRAJECTORY">About</SectionLabel>
-
-        <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_2fr] lg:gap-16">
-          <Reveal>
-            <div className="sticky top-24 space-y-6">
-              <p className="font-display text-xs uppercase tracking-[0.22em] text-muted-foreground">Practitioner</p>
-              <p className="display-lg">Kestine Andrew's</p>
-              <p className="text-sm text-muted-foreground">Designer · Engineer · Maker. Independent practice serving founders, studios and operators who care about how things are built.</p>
-              <ul className="space-y-2 border-t border-border pt-6 text-sm">
-                <li className="flex justify-between"><span className="tick-label">Discipline</span> <span>Design + Engineering</span></li>
-                <li className="flex justify-between"><span className="tick-label">Modus</span> <span>Systems Thinking</span></li>
-                <li className="flex justify-between"><span className="tick-label">Bias</span> <span>Execution</span></li>
-              </ul>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <div className="space-y-8 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              <p><span className="text-foreground">It started with a pencil.</span> Drawing was the first system I learned — proportion, weight, repetition. Creativity wasn't a feeling, it was a craft you practiced.</p>
-              <p>Graphic design was the natural next step. I learned how visual systems hold a brand together, how a single grid can produce a hundred consistent surfaces, how restraint reads as confidence.</p>
-              <p><span className="text-foreground">Software was inevitable.</span> The same instincts — composition, hierarchy, repetition — translated cleanly into code. Components became my new typography; architecture became my new layout.</p>
-              <p>Today I operate at the seam between the two: <span className="text-foreground">brands that ship as software</span>, software that earns trust like a brand. Every decision is measured against a business outcome, and every detail is built like it will last for a decade.</p>
-              <p className="border-l-2 border-primary pl-5 text-foreground">Attention to detail. Discipline. Execution. The same three things, every project.</p>
-            </div>
-          </Reveal>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 /* ---------- CONTENT / YouTube ---------- */
 function Content() {
