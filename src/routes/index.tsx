@@ -161,19 +161,56 @@ function Introduction() {
   );
 }
 
-/* ---------- CAPABILITIES ---------- */
-function Capabilities() {
+/* ---------- ABOUT ME (bio + capabilities) ---------- */
+function AboutMe() {
   return (
-    <section id="capabilities" className="border-b border-border">
+    <section id="about" className="border-b border-border bg-surface">
       <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32">
-        <SectionLabel id="SECTION 02" right="CAPABILITIES / 07">What I Build</SectionLabel>
+        <SectionLabel id="SECTION 02" right="ORIGIN · CAPABILITIES">About Me</SectionLabel>
 
-        <div className="mt-12 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <Reveal>
+            <div className="sticky top-24 space-y-6">
+              <p className="font-display text-xs uppercase tracking-[0.22em] text-muted-foreground">Practitioner</p>
+              <p className="display-lg">Kestine Andrew's</p>
+              <p className="text-sm text-muted-foreground">Designer · Engineer · Maker. Independent practice serving founders, studios and operators who care about how things are built.</p>
+              <ul className="space-y-2 border-t border-border pt-6 text-sm">
+                <li className="flex justify-between"><span className="tick-label">Discipline</span> <span>Design + Engineering</span></li>
+                <li className="flex justify-between"><span className="tick-label">Modus</span> <span>Systems Thinking</span></li>
+                <li className="flex justify-between"><span className="tick-label">Bias</span> <span>Execution</span></li>
+              </ul>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <div className="space-y-8 text-base leading-relaxed text-muted-foreground sm:text-lg">
+              <p><span className="text-foreground">It started with a pencil.</span> Drawing was the first system I learned — proportion, weight, repetition. Creativity wasn't a feeling, it was a craft you practiced.</p>
+              <p>Graphic design was the natural next step. I learned how visual systems hold a brand together, how a single grid can produce a hundred consistent surfaces, how restraint reads as confidence.</p>
+              <p><span className="text-foreground">Software was inevitable.</span> The same instincts — composition, hierarchy, repetition — translated cleanly into code. Components became my new typography; architecture became my new layout.</p>
+              <p>Today I operate at the seam between the two: <span className="text-foreground">brands that ship as software</span>, software that earns trust like a brand.</p>
+              <p className="border-l-2 border-primary pl-5 text-foreground">Attention to detail. Discipline. Execution. The same three things, every project.</p>
+            </div>
+          </Reveal>
+        </div>
+
+        <div className="mt-24 flex items-center justify-between border-b border-border pb-4">
+          <p className="tick-label flex items-center gap-3">
+            <span className="inline-block h-1.5 w-1.5 bg-primary" aria-hidden />
+            [ CAPABILITIES / {capabilities.length.toString().padStart(2, "0")} ] What I Build
+          </p>
+          <p className="tick-label hidden sm:block">FIVE DISCIPLINES</p>
+        </div>
+
+        <div className="mt-8 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3">
           {capabilities.map((c, i) => (
             <Reveal key={c.code} delay={(i % 3) * 0.05} className="group relative flex flex-col bg-background p-8 transition-colors hover:bg-surface">
               <div className="flex items-center justify-between">
                 <Tick>[{c.code}]</Tick>
-                <Plus className="h-3 w-3 text-muted-foreground/60 transition group-hover:rotate-90 group-hover:text-primary" />
+                {c.upcoming ? (
+                  <span className="border border-primary px-2 py-0.5 text-[9px] uppercase tracking-[0.22em] text-primary">Upcoming</span>
+                ) : (
+                  <Plus className="h-3 w-3 text-muted-foreground/60 transition group-hover:rotate-90 group-hover:text-primary" />
+                )}
               </div>
               <h3 className="mt-8 font-display text-2xl font-bold uppercase leading-none">{c.title}</h3>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{c.desc}</p>
@@ -190,7 +227,7 @@ function Capabilities() {
               </div>
 
               <a href="#contact" className="mt-8 inline-flex items-center justify-between border-t border-border pt-5 text-[11px] uppercase tracking-[0.22em] text-foreground transition group-hover:text-primary">
-                Discuss this capability <ArrowUpRight className="h-4 w-4" />
+                {c.upcoming ? "Join the waitlist" : "Discuss this capability"} <ArrowUpRight className="h-4 w-4" />
               </a>
             </Reveal>
           ))}
