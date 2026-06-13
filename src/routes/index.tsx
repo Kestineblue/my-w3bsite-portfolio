@@ -96,19 +96,6 @@ function Hero() {
             </div>
           </Reveal>
 
-          <div className="mt-14 grid grid-cols-2 gap-6 border-t border-border pt-8 sm:grid-cols-4">
-            {[
-              ["LAT", "Independent"],
-              ["ROLE", "Designer / Dev"],
-              ["FOCUS", "Brand · Product"],
-              ["STATUS", "Booking Q3 — Q4"],
-            ].map(([k, v]) => (
-              <div key={k}>
-                <Tick>{k}</Tick>
-                <p className="mt-2 font-display text-sm uppercase">{v}</p>
-              </div>
-            ))}
-          </div>
         </div>
 
         <Reveal delay={0.15} className="relative">
