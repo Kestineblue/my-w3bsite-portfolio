@@ -52,31 +52,34 @@ function Home() {
 /* ---------- HERO ---------- */
 function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-border blueprint pt-24">
+    <section className="relative overflow-hidden border-b border-[#1B1B1B]/40 bg-[#F4011B] pt-24 text-[#E7E7E7]">
+      <div className="pointer-events-none absolute inset-0 opacity-30">
+        <div className="absolute inset-0" style={{ backgroundImage: "linear-gradient(to right, rgba(231,231,231,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(231,231,231,0.08) 1px, transparent 1px)", backgroundSize: "56px 56px" }} />
+      </div>
       <div className="pointer-events-none absolute inset-0">
-        <Plus className="absolute left-8 top-24 h-3 w-3 text-muted-foreground/40" />
-        <Plus className="absolute right-8 top-24 h-3 w-3 text-muted-foreground/40" />
-        <Plus className="absolute bottom-8 left-8 h-3 w-3 text-muted-foreground/40" />
-        <Plus className="absolute bottom-8 right-8 h-3 w-3 text-muted-foreground/40" />
+        <Plus className="absolute left-8 top-24 h-3 w-3 text-[#E7E7E7]/60" />
+        <Plus className="absolute right-8 top-24 h-3 w-3 text-[#E7E7E7]/60" />
+        <Plus className="absolute bottom-8 left-8 h-3 w-3 text-[#E7E7E7]/60" />
+        <Plus className="absolute bottom-8 right-8 h-3 w-3 text-[#E7E7E7]/60" />
       </div>
 
-      <div className="mx-auto grid max-w-[1400px] gap-10 px-5 pb-16 pt-10 sm:px-8 lg:grid-cols-[1.4fr_1fr] lg:gap-12 lg:pb-24 lg:pt-16">
+      <div className="relative mx-auto grid max-w-[1400px] gap-10 px-5 pb-16 pt-10 sm:px-8 lg:grid-cols-[1.4fr_1fr] lg:gap-12 lg:pb-24 lg:pt-16">
         <div className="flex flex-col">
-          <div className="flex items-center justify-between border-b border-border pb-4">
-            <Tick>[ INDEX / 00 — PERSONAL PRACTICE ]</Tick>
-            <span className="tick-label hidden sm:block">EST. 2019 / EN</span>
+          <div className="flex items-center justify-between border-b border-[#E7E7E7]/30 pb-4">
+            <span className="text-[0.72rem] uppercase tracking-[0.18em] text-[#E7E7E7]/80">[ INDEX / 00 — PERSONAL PRACTICE ]</span>
+            <span className="hidden text-[0.72rem] uppercase tracking-[0.18em] text-[#E7E7E7]/80 sm:block">EST. 2019 / EN</span>
           </div>
 
           <Reveal>
-            <h1 className="display-xl mt-10">
+            <h1 className="display-xl mt-10 text-[#E7E7E7]">
               Building Brands.<br />
               Designing Systems.<br />
-              <span className="text-primary">Shipping Software.</span>
+              <span className="text-[#1B1B1B]">Shipping Software.</span>
             </h1>
           </Reveal>
 
           <Reveal delay={0.1}>
-            <p className="mt-10 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="mt-10 max-w-xl text-base leading-relaxed text-[#E7E7E7]/85 sm:text-lg">
               I help ambitious companies build stronger brands, better digital products,
               and scalable software solutions — designed, engineered and shipped with care.
             </p>
@@ -84,11 +87,11 @@ function Hero() {
 
           <Reveal delay={0.2}>
             <div className="mt-10 flex flex-wrap gap-3">
-              <a href="#contact" className="group inline-flex items-center gap-3 border border-primary bg-primary px-6 py-4 text-xs uppercase tracking-[0.22em] text-primary-foreground transition hover:bg-foreground hover:border-foreground hover:text-background">
+              <a href="#contact" className="group inline-flex items-center gap-3 border border-[#1B1B1B] bg-[#1B1B1B] px-6 py-4 text-xs uppercase tracking-[0.22em] text-[#E7E7E7] transition hover:bg-[#E7E7E7] hover:border-[#E7E7E7] hover:text-[#1B1B1B]">
                 <Calendar className="h-4 w-4" /> Book Discovery Call
                 <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
-              <a href="#work" className="group inline-flex items-center gap-3 border border-foreground px-6 py-4 text-xs uppercase tracking-[0.22em] text-foreground transition hover:bg-foreground hover:text-background">
+              <a href="#work" className="group inline-flex items-center gap-3 border border-[#E7E7E7] px-6 py-4 text-xs uppercase tracking-[0.22em] text-[#E7E7E7] transition hover:bg-[#E7E7E7] hover:text-[#1B1B1B]">
                 View Projects <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
               </a>
             </div>
@@ -97,19 +100,19 @@ function Hero() {
         </div>
 
         <Reveal delay={0.15} className="relative">
-          <div className="relative aspect-[4/5] w-full border border-border bg-surface">
+          <div className="relative aspect-[4/5] w-full border border-[#1B1B1B]/40 bg-[#1B1B1B]">
             <img src={portrait} alt="Halftone portrait of Kestine Andrew's" width={1024} height={1280} className="h-full w-full object-cover mix-blend-screen opacity-90 grayscale contrast-125" />
-            <div className="absolute inset-0 ring-1 ring-inset ring-primary/30" />
-            <div className="absolute -left-px -top-px flex items-center gap-2 bg-primary px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-primary-foreground">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary-foreground" /> Available
+            <div className="absolute inset-0 ring-1 ring-inset ring-[#E7E7E7]/30" />
+            <div className="absolute -left-px -top-px flex items-center gap-2 bg-[#1B1B1B] px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-[#E7E7E7]">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#F4011B]" /> Available
             </div>
-            <div className="absolute -bottom-px -right-px bg-foreground px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-background">
+            <div className="absolute -bottom-px -right-px bg-[#E7E7E7] px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-[#1B1B1B]">
               K · A / 2026
             </div>
           </div>
           <div className="mt-3 flex items-center justify-between">
-            <Tick>SUBJECT — K. ANDREW'S</Tick>
-            <Tick>K · A / 2026</Tick>
+            <span className="text-[0.72rem] uppercase tracking-[0.18em] text-[#E7E7E7]/80">SUBJECT — K. ANDREW'S</span>
+            <span className="text-[0.72rem] uppercase tracking-[0.18em] text-[#E7E7E7]/80">K · A / 2026</span>
           </div>
         </Reveal>
       </div>
