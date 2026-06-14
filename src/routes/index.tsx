@@ -67,7 +67,7 @@ function Hero() {
         <div className="flex flex-col">
           <div className="flex items-center justify-between border-b border-[#E7E7E7]/30 pb-4">
             <span className="text-[0.72rem] uppercase tracking-[0.18em] text-[#E7E7E7]/80">[ INDEX / 00 — PERSONAL PRACTICE ]</span>
-            <span className="hidden text-[0.72rem] uppercase tracking-[0.18em] text-[#E7E7E7]/80 sm:block">EST. 2019 / EN</span>
+            <span className="hidden text-[0.72rem] uppercase tracking-[0.18em] text-[#E7E7E7]/80 sm:block">EST. 2022 / EN</span>
           </div>
 
           <Reveal>
@@ -87,7 +87,7 @@ function Hero() {
 
           <Reveal delay={0.2}>
             <div className="mt-10 flex flex-wrap gap-3">
-              <a href="#contact" className="group inline-flex items-center gap-3 border border-[#1B1B1B] bg-[#1B1B1B] px-6 py-4 text-xs uppercase tracking-[0.22em] text-[#E7E7E7] transition hover:bg-[#E7E7E7] hover:border-[#E7E7E7] hover:text-[#1B1B1B]">
+              <a href="#contact" className="glow-cta group inline-flex items-center gap-3 border border-[#1B1B1B] bg-[#1B1B1B] px-6 py-4 text-xs uppercase tracking-[0.22em] text-[#E7E7E7] transition-all duration-300 hover:bg-[#E7E7E7] hover:border-[#E7E7E7] hover:text-[#1B1B1B]">
                 <Calendar className="h-4 w-4" /> Book Discovery Call
                 <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
@@ -101,7 +101,7 @@ function Hero() {
 
         <Reveal delay={0.15} className="relative">
           <div className="relative aspect-[4/5] w-full border border-[#1B1B1B]/40 bg-[#1B1B1B]">
-            <img src={portrait} alt="Halftone portrait of Kestine Andrew's" width={1024} height={1280} className="h-full w-full object-cover mix-blend-screen opacity-90 grayscale contrast-125" />
+            <img src={portrait} alt="Portrait of Kestine Andrew's" width={1024} height={1280} loading="eager" decoding="async" className="h-full w-full object-cover" />
             <div className="absolute inset-0 ring-1 ring-inset ring-[#E7E7E7]/30" />
             <div className="absolute -left-px -top-px flex items-center gap-2 bg-[#1B1B1B] px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-[#E7E7E7]">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#F4011B]" /> Available
