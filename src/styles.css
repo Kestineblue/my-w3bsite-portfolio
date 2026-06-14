@@ -87,6 +87,8 @@
     transition: filter 180ms ease, opacity 180ms ease;
   }
   ::selection { background: #F4011B; color: #fff; }
+  .glow-cta { box-shadow: 0 0 0 rgba(244,1,27,0); transition: box-shadow 300ms ease, transform 300ms ease, background-color 300ms ease, color 300ms ease, border-color 300ms ease; }
+  .glow-cta:hover { box-shadow: 0 0 24px rgba(244,1,27,0.55), 0 0 48px rgba(244,1,27,0.25); }
   h1,h2,h3,h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
 }
 
