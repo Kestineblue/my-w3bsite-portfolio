@@ -1,6 +1,21 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Sun, Moon } from "lucide-react";
+
+function useTheme() {
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  useEffect(() => {
+    const stored = (typeof localStorage !== "undefined" && localStorage.getItem("theme")) as "dark" | "light" | null;
+    if (stored) setTheme(stored);
+  }, []);
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle("light", theme === "light");
+    root.classList.toggle("dark", theme === "dark");
+    try { localStorage.setItem("theme", theme); } catch {}
+  }, [theme]);
+  return { theme, toggle: () => setTheme((t) => (t === "dark" ? "light" : "dark")) };
+}
 
 const links = [
   { href: "#about",        label: "About Me" },
@@ -13,6 +28,7 @@ const links = [
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const { theme, toggle } = useTheme();
 
   useEffect(() => {
     document.documentElement.classList.toggle("menu-open", open);
@@ -47,13 +63,21 @@ export function Nav() {
           ))}
         </nav>
 
-        <a href="#contact" className="hidden border border-foreground bg-foreground px-4 py-2 text-[11px] uppercase tracking-[0.2em] text-background transition hover:border-primary hover:bg-primary hover:text-primary-foreground lg:inline-block">
-          Book a Call →
-        </a>
-
-        <button onClick={() => setOpen(true)} aria-label="Open menu" className="lg:hidden">
-          <Menu className="h-6 w-6" />
-        </button>
+        <div className="flex items-center gap-3">
+          <button
+            onClick={toggle}
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            className="grid h-9 w-9 place-items-center border border-border text-foreground transition hover:border-primary hover:text-primary"
+          >
+            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
+          <a href="#contact" className="hidden border border-foreground bg-foreground px-4 py-2 text-[11px] uppercase tracking-[0.2em] text-background transition hover:border-primary hover:bg-primary hover:text-primary-foreground lg:inline-block">
+            Book a Call →
+          </a>
+          <button onClick={() => setOpen(true)} aria-label="Open menu" className="lg:hidden">
+            <Menu className="h-6 w-6" />
+          </button>
+        </div>
       </div>
 
       {open && (

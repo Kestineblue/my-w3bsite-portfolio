@@ -39,17 +39,29 @@
 }
 
 :root {
-  /* Dark-first industrial palette */
-  --background: oklch(0.18 0 0);   /* #1B1B1B */
-  --foreground: oklch(0.93 0 0);   /* #E7E7E7 */
-  --surface:    oklch(0.22 0 0);
-  --surface-2:  oklch(0.55 0 0);   /* #7C7C7C */
-  --muted:      oklch(0.26 0 0);
-  --muted-foreground: oklch(0.70 0 0);
-  --border:     oklch(0.30 0 0);
-  --primary:    oklch(0.58 0.24 27); /* #F4011B-ish red */
-  --primary-foreground: oklch(0.97 0 0);
+  /* Dark-first industrial palette — only #1B1B1B, #E7E7E7, #7C7C7C, #F4011B */
+  --background: #1B1B1B;
+  --foreground: #E7E7E7;
+  --surface:    #1B1B1B;
+  --surface-2:  #7C7C7C;
+  --muted:      #1B1B1B;
+  --muted-foreground: #7C7C7C;
+  --border:     #7C7C7C;
+  --primary:    #F4011B;
+  --primary-foreground: #E7E7E7;
   --radius: 0px;
+}
+
+.light {
+  --background: #E7E7E7;
+  --foreground: #1B1B1B;
+  --surface:    #E7E7E7;
+  --surface-2:  #7C7C7C;
+  --muted:      #E7E7E7;
+  --muted-foreground: #7C7C7C;
+  --border:     #7C7C7C;
+  --primary:    #F4011B;
+  --primary-foreground: #E7E7E7;
 }
 
 .dark { color-scheme: dark; }
