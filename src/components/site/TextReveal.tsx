@@ -1,9 +1,8 @@
-import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 
 /**
- * Enerblock-style text reveal: each line slides up from beneath an
- * overflow-hidden mask with a subtle stagger.
+ * Enerblock-style line mask reveal. Pure CSS — no framer-motion.
+ * Each line slides up from beneath an overflow-hidden mask on mount.
  */
 export function TextReveal({
   lines,
@@ -31,18 +30,15 @@ export function TextReveal({
           className="block overflow-hidden"
           style={{ paddingBottom: "0.08em" }}
         >
-          <motion.span
-            className={"block will-change-transform " + (lineClassName ?? "")}
-            initial={{ y: "110%" }}
-            animate={{ y: "0%" }}
-            transition={{
-              duration,
-              delay: delay + i * stagger,
-              ease: [0.22, 1, 0.36, 1],
+          <span
+            className={"text-reveal-line block " + (lineClassName ?? "")}
+            style={{
+              animationDuration: `${duration}s`,
+              animationDelay: `${delay + i * stagger}s`,
             }}
           >
             {line}
-          </motion.span>
+          </span>
         </span>
       ))}
     </Tag>

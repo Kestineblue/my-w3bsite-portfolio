@@ -90,6 +90,22 @@
   .glow-cta { box-shadow: 0 0 0 rgba(244,1,27,0); transition: box-shadow 300ms ease, transform 300ms ease, background-color 300ms ease, color 300ms ease, border-color 300ms ease; }
   .glow-cta:hover { box-shadow: 0 0 24px rgba(244,1,27,0.55), 0 0 48px rgba(244,1,27,0.25); }
   h1,h2,h3,h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
+
+  @keyframes text-reveal-up {
+    from { transform: translateY(110%); }
+    to   { transform: translateY(0); }
+  }
+  .text-reveal-line {
+    display: block;
+    will-change: transform;
+    transform: translateY(110%);
+    animation-name: text-reveal-up;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-fill-mode: forwards;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .text-reveal-line { animation: none; transform: none; }
+  }
 }
 
 @utility blueprint {
