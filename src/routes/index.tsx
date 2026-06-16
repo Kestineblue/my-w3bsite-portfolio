@@ -5,6 +5,7 @@ import portrait from "../assets/portrait.jpg";
 import { Nav } from "../components/site/Nav";
 import { SectionLabel } from "../components/site/SectionLabel";
 import { Reveal } from "../components/site/Reveal";
+import { TextReveal } from "../components/site/TextReveal";
 import { Counter } from "../components/site/Counter";
 import {
   capabilities, projects, results, process, investment, faqs,
