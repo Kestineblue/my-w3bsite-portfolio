@@ -71,20 +71,29 @@ function Hero() {
             <span className="hidden text-[0.72rem] uppercase tracking-[0.18em] text-[#E7E7E7]/80 sm:block">EST. 2022 / EN</span>
           </div>
 
-          <Reveal>
-            <h1 className="display-xl mt-10 text-[#E7E7E7]">
-              Building Brands.<br />
-              Designing Systems.<br />
-              <span className="text-[#1B1B1B]">Shipping Software.</span>
-            </h1>
-          </Reveal>
+          <TextReveal
+            as="h1"
+            className="display-xl mt-10 text-[#E7E7E7]"
+            lines={[
+              "Building Brands.",
+              "Designing Systems.",
+              <span className="text-[#1B1B1B]">Shipping Software.</span>,
+            ]}
+            stagger={0.12}
+          />
 
-          <Reveal delay={0.1}>
-            <p className="mt-10 max-w-xl text-base leading-relaxed text-[#E7E7E7]/85 sm:text-lg">
-              I help ambitious companies build stronger brands, better digital products,
-              and scalable software solutions — designed, engineered and shipped with care.
-            </p>
-          </Reveal>
+          <TextReveal
+            as="p"
+            className="mt-10 max-w-xl text-base leading-relaxed text-[#E7E7E7]/85 sm:text-lg"
+            delay={0.35}
+            stagger={0.06}
+            duration={0.8}
+            lines={[
+              "I help ambitious companies build stronger brands, better digital products,",
+              "and scalable software solutions — designed, engineered and shipped with care.",
+            ]}
+          />
+
 
           <Reveal delay={0.2}>
             <div className="mt-10 flex flex-wrap gap-3">
