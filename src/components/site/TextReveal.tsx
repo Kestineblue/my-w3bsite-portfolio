@@ -34,8 +34,7 @@ export function TextReveal({
           <motion.span
             className={"block will-change-transform " + (lineClassName ?? "")}
             initial={{ y: "110%" }}
-            whileInView={{ y: "0%" }}
-            viewport={{ once: true, margin: "-10%" }}
+            animate={{ y: "0%" }}
             transition={{
               duration,
               delay: delay + i * stagger,
