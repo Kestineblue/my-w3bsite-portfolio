@@ -8,7 +8,7 @@ import { Reveal } from "../components/site/Reveal";
 import { TextReveal } from "../components/site/TextReveal";
 import { Counter } from "../components/site/Counter";
 import {
-  capabilities, projects, results, process, investment, faqs,
+  capabilities, projects, results, process, faqs,
 } from "../lib/site-data";
 
 export const Route = createFileRoute("/")({
@@ -35,12 +35,11 @@ function Home() {
       <Nav />
       <main id="main">
         <Hero />
-        <AboutMe />
         <Marquee />
         <SelectedWork />
-        <Results />
+        <AboutMe />
         <Process />
-        <Investment />
+        <Results />
         <Content />
         <FAQ />
         <Contact />
@@ -87,10 +86,10 @@ function Hero() {
             className="mt-10 max-w-xl text-base leading-relaxed text-[#E7E7E7]/85 sm:text-lg"
             delay={0.35}
             stagger={0.06}
-            duration={0.8}
+            duration={0.7}
             lines={[
-              "I help ambitious companies build stronger brands, better digital products,",
-              "and scalable software solutions — designed, engineered and shipped with care.",
+              "Brands, products and software —",
+              "designed, built and shipped with care.",
             ]}
           />
 
@@ -156,9 +155,9 @@ function AboutMe() {
         <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_2fr] lg:gap-16">
           <Reveal>
             <div className="sticky top-24 space-y-6">
-              <p className="font-display text-xs uppercase tracking-[0.22em] text-muted-foreground">A personal practice</p>
+              <p className="font-display text-xs uppercase tracking-[0.22em] text-muted-foreground">Personal practice</p>
               <p className="display-lg">Kestine Andrew's</p>
-              <p className="text-sm text-muted-foreground">Designer · Engineer · Maker. A studio-minded practice serving founders, studios and operators who care about how things are built.</p>
+              <p className="text-sm text-muted-foreground">Designer and engineer. I build brands and software for founders and studios.</p>
               <ul className="space-y-2 border-t border-border pt-6 text-sm">
                 <li className="flex justify-between"><span className="tick-label">Discipline</span> <span>Design + Engineering</span></li>
                 <li className="flex justify-between"><span className="tick-label">Modus</span> <span>Systems Thinking</span></li>
@@ -170,15 +169,13 @@ function AboutMe() {
           <Reveal delay={0.1}>
             <div className="space-y-8 text-base leading-relaxed text-muted-foreground sm:text-lg">
               <p className="display-lg !text-[clamp(2rem,4.5vw,4rem)] !leading-[0.98] text-foreground">
-                I'm Kestine — a designer and software engineer who treats every project like infrastructure.
-                <span className="text-muted-foreground"> Strategy first, systems always, shipped with discipline.</span>
+                I treat every project like infrastructure.
+                <span className="text-muted-foreground"> Strategy first. Systems always. Shipped with discipline.</span>
               </p>
-              <p>I build brands that earn trust, digital products that move people to act, and software that quietly compounds value over years. The work is precise because the process is.</p>
-              <p><span className="text-foreground">It started with a pencil.</span> Drawing was the first system I learned — proportion, weight, repetition. Creativity wasn't a feeling, it was a craft you practiced.</p>
-              <p>Graphic design was the natural next step. I learned how visual systems hold a brand together, how a single grid can produce a hundred consistent surfaces, how restraint reads as confidence.</p>
-              <p><span className="text-foreground">Software was inevitable.</span> The same instincts — composition, hierarchy, repetition — translated cleanly into code. Components became my new typography; architecture became my new layout.</p>
-              <p>Today I operate at the seam between the two: <span className="text-foreground">brands that ship as software</span>, software that earns trust like a brand.</p>
-              <p className="border-l-2 border-primary pl-5 text-foreground">Attention to detail. Discipline. Execution. The same three things, every project.</p>
+              <p>I build brands that earn trust and software that compounds value. The work is precise because the process is.</p>
+              <p><span className="text-foreground">Design taught me systems.</span> Grids, hierarchy, repetition. Restraint reading as confidence.</p>
+              <p><span className="text-foreground">Code extended them.</span> Components became my typography; architecture became my layout.</p>
+              <p className="border-l-2 border-primary pl-5 text-foreground">Detail. Discipline. Execution. Every project.</p>
             </div>
           </Reveal>
         </div>
@@ -317,34 +314,6 @@ function Process() {
   );
 }
 
-/* ---------- INVESTMENT ---------- */
-function Investment() {
-  return (
-    <section id="investment" className="border-b border-border">
-      <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32">
-        <SectionLabel id="SECTION 06" right="USD / FIXED SCOPE">Investment</SectionLabel>
-
-        <div className="mt-12 overflow-hidden border border-border">
-          {investment.map((row, i) => (
-            <Reveal key={row.service}>
-              <div className={`grid grid-cols-[1fr_auto] items-baseline gap-6 px-6 py-7 sm:grid-cols-[1.2fr_1fr_auto] sm:gap-10 sm:px-10 ${i ? "border-t border-border" : ""} hover:bg-surface transition-colors`}>
-                <h3 className="font-display text-xl font-bold uppercase sm:text-2xl">{row.service}</h3>
-                <p className="hidden text-sm text-muted-foreground sm:block">{row.note}</p>
-                <p className="text-right font-display text-lg font-bold uppercase text-primary sm:text-xl">{row.range}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-
-        <p className="mt-6 text-xs uppercase tracking-[0.22em] text-muted-foreground">
-          * Final pricing depends on project scope and complexity.
-        </p>
-      </div>
-    </section>
-  );
-}
-
-
 /* ---------- CONTENT / YouTube ---------- */
 function Content() {
   const videos = [
@@ -449,8 +418,7 @@ function Contact() {
 
         <Reveal delay={0.1}>
           <p className="mt-10 max-w-xl text-base text-primary-foreground/85 sm:text-lg">
-            Tell me about your company, your timeline and what you want to build.
-            Every project starts with a conversation.
+            Tell me what you want to build. Every project starts with a conversation.
           </p>
         </Reveal>
 
@@ -492,7 +460,7 @@ function Footer() {
             <span className="grid h-7 w-7 place-items-center bg-primary text-[10px] font-bold text-primary-foreground">K</span>
             <span className="font-display text-sm font-bold uppercase tracking-wider">Kestine Andrew's</span>
           </div>
-          <p className="mt-4 max-w-sm text-xs text-muted-foreground">Noteworthy Dev · Noteworthy Designer. Personal practice operating like a studio.</p>
+          <p className="mt-4 max-w-sm text-xs text-muted-foreground">A personal practice. Project-centered design and engineering.</p>
         </div>
         <div>
           <p className="tick-label">Practice</p>
@@ -505,7 +473,7 @@ function Footer() {
         <div>
           <p className="tick-label">Studio</p>
           <ul className="mt-3 space-y-2 text-sm">
-            <li><a href="#investment" className="hover:text-primary">Investment</a></li>
+            <li><a href="#results" className="hover:text-primary">Results</a></li>
             <li><a href="#contact" className="hover:text-primary">Contact</a></li>
             <li><a href="#faq" className="hover:text-primary">FAQ</a></li>
           </ul>

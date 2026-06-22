@@ -4,10 +4,9 @@ import { Menu, X } from "lucide-react";
 import logo from "../../assets/logo.png";
 
 const links = [
-  { href: "#about",        label: "About Me" },
   { href: "#work",         label: "Work" },
+  { href: "#about",        label: "About" },
   { href: "#process",      label: "Process" },
-  { href: "#investment",   label: "Investment" },
   { href: "#faq",          label: "FAQ" },
 ];
 
