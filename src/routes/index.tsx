@@ -418,8 +418,7 @@ function Contact() {
 
         <Reveal delay={0.1}>
           <p className="mt-10 max-w-xl text-base text-primary-foreground/85 sm:text-lg">
-            Tell me about your company, your timeline and what you want to build.
-            Every project starts with a conversation.
+            Tell me what you want to build. Every project starts with a conversation.
           </p>
         </Reveal>
 
@@ -474,7 +473,7 @@ function Footer() {
         <div>
           <p className="tick-label">Studio</p>
           <ul className="mt-3 space-y-2 text-sm">
-            <li><a href="#investment" className="hover:text-primary">Investment</a></li>
+            <li><a href="#results" className="hover:text-primary">Results</a></li>
             <li><a href="#contact" className="hover:text-primary">Contact</a></li>
             <li><a href="#faq" className="hover:text-primary">FAQ</a></li>
           </ul>
