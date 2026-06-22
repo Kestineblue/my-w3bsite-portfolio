@@ -460,7 +460,7 @@ function Footer() {
             <span className="grid h-7 w-7 place-items-center bg-primary text-[10px] font-bold text-primary-foreground">K</span>
             <span className="font-display text-sm font-bold uppercase tracking-wider">Kestine Andrew's</span>
           </div>
-          <p className="mt-4 max-w-sm text-xs text-muted-foreground">Noteworthy Dev · Noteworthy Designer. Personal practice operating like a studio.</p>
+          <p className="mt-4 max-w-sm text-xs text-muted-foreground">A personal practice. Project-centered design and engineering.</p>
         </div>
         <div>
           <p className="tick-label">Practice</p>
