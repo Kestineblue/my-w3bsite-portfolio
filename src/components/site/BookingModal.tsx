@@ -67,7 +67,7 @@ export function BookingModal({ open, onClose }: Props) {
       red_flags: evalResult.flags.map((f) => `[${f.level}] ${f.message}`),
       verdict: evalResult.verdict,
       score: evalResult.score,
-      answers: a as unknown as Record<string, unknown>,
+      answers: JSON.parse(JSON.stringify(a)),
     });
     setSubmitting(false);
     if (e) { setError(e.message); return; }
