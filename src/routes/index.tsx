@@ -63,7 +63,7 @@ function Hero() {
         <Plus className="absolute bottom-8 right-8 h-3 w-3 text-[#E7E7E7]/60" />
       </div>
 
-      <div className="relative mx-auto grid max-w-[1400px] gap-10 px-5 pb-16 pt-10 sm:px-8 lg:grid-cols-[1.4fr_1fr] lg:gap-12 lg:pb-24 lg:pt-16">
+      <div className="relative mx-auto max-w-[1400px] px-5 pb-16 pt-10 sm:px-8 lg:pb-24 lg:pt-16">
         <div className="flex flex-col">
           <div className="flex items-center justify-between border-b border-[#E7E7E7]/30 pb-4">
             <span className="text-[0.72rem] uppercase tracking-[0.18em] text-[#E7E7E7]/80">[ INDEX / 00 — PERSONAL PRACTICE ]</span>
@@ -108,22 +108,6 @@ function Hero() {
 
         </div>
 
-        <Reveal delay={0.15} className="relative">
-          <div className="relative aspect-[4/5] w-full border border-[#1B1B1B]/40 bg-[#1B1B1B]">
-            <img src={portrait} alt="Portrait of Kestine Andrew's" width={1024} height={1280} loading="eager" decoding="async" className="h-full w-full object-cover" />
-            <div className="absolute inset-0 ring-1 ring-inset ring-[#E7E7E7]/30" />
-            <div className="absolute -left-px -top-px flex items-center gap-2 bg-[#1B1B1B] px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-[#E7E7E7]">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#F4011B]" /> Available
-            </div>
-            <div className="absolute -bottom-px -right-px bg-[#E7E7E7] px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-[#1B1B1B]">
-              K · A / 2026
-            </div>
-          </div>
-          <div className="mt-3 flex items-center justify-between">
-            <span className="text-[0.72rem] uppercase tracking-[0.18em] text-[#E7E7E7]/80">SUBJECT — K. ANDREW'S</span>
-            <span className="text-[0.72rem] uppercase tracking-[0.18em] text-[#E7E7E7]/80">K · A / 2026</span>
-          </div>
-        </Reveal>
       </div>
     </section>
   );
@@ -155,6 +139,15 @@ function AboutMe() {
         <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_2fr] lg:gap-16">
           <Reveal>
             <div className="sticky top-24 space-y-6">
+              <div className="relative aspect-[4/5] w-full overflow-hidden border border-border bg-foreground">
+                <img src={portrait} alt="Portrait of Kestine Andrew" width={1024} height={1280} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                <div className="absolute -left-px -top-px flex items-center gap-2 bg-foreground px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-background">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" /> Available
+                </div>
+                <div className="absolute -bottom-px -right-px bg-background px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-foreground">
+                  K · A / 2026
+                </div>
+              </div>
               <p className="font-display text-xs uppercase tracking-[0.22em] text-muted-foreground">Personal practice</p>
               <p className="display-lg">Kestine Andrew's</p>
               <p className="text-sm text-muted-foreground">Designer and engineer. I build brands and software for founders and studios.</p>
