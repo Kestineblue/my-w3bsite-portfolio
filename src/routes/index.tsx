@@ -63,7 +63,7 @@ function Hero() {
         <Plus className="absolute bottom-8 right-8 h-3 w-3 text-[#E7E7E7]/60" />
       </div>
 
-      <div className="relative mx-auto grid max-w-[1400px] gap-10 px-5 pb-16 pt-10 sm:px-8 lg:grid-cols-[1.4fr_1fr] lg:gap-12 lg:pb-24 lg:pt-16">
+      <div className="relative mx-auto max-w-[1400px] px-5 pb-16 pt-10 sm:px-8 lg:pb-24 lg:pt-16">
         <div className="flex flex-col">
           <div className="flex items-center justify-between border-b border-[#E7E7E7]/30 pb-4">
             <span className="text-[0.72rem] uppercase tracking-[0.18em] text-[#E7E7E7]/80">[ INDEX / 00 — PERSONAL PRACTICE ]</span>
