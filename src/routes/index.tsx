@@ -1,15 +1,20 @@
 import { Link } from "@tanstack/react-router";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, ArrowRight, Plus, Mail, Calendar, Play } from "lucide-react";
+import { createContext, useContext, useState } from "react";
 import portrait from "../assets/portrait.jpg";
 import { Nav } from "../components/site/Nav";
 import { SectionLabel } from "../components/site/SectionLabel";
 import { Reveal } from "../components/site/Reveal";
 import { TextReveal } from "../components/site/TextReveal";
 import { Counter } from "../components/site/Counter";
+import { BookingModal } from "../components/site/BookingModal";
 import {
   capabilities, projects, results, process, faqs,
 } from "../lib/site-data";
+
+const BookingCtx = createContext<() => void>(() => {});
+export const useOpenBooking = () => useContext(BookingCtx);
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -30,9 +35,12 @@ function Tick({ children }: { children: React.ReactNode }) {
 }
 
 function Home() {
+  const [bookingOpen, setBookingOpen] = useState(false);
   return (
+    <BookingCtx.Provider value={() => setBookingOpen(true)}>
     <div className="min-h-dvh bg-background text-foreground">
       <Nav />
+      <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />
       <main id="main">
         <Hero />
         <Marquee />
