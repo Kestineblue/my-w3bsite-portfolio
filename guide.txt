@@ -1,0 +1,160 @@
+# KESTINE ANDREW'S PORTFOLIO — LOCAL RUN GUIDE
+
+Everything you need to run this project locally, front-end and back-end, hassle-free.
+
+
+## WHAT THIS PROJECT IS
+
+A premium personal portfolio website for Kestine Andrew's (Noteworthy Dev / Noteworthy Designer).
+
+- **Framework:** TanStack Start (full-stack React + Vite)
+- **Styling:** Tailwind CSS v4
+- **Animations:** Framer Motion
+- **Icons:** Lucide React
+- **Fonts:** Tektur (headings) + IBM Plex Mono (body)
+- **Runtime target:** Edge / serverless (Cloudflare Worker-compatible)
+
+The front-end and back-end run from the same Vite dev server. There is no separate backend server to start.
+
+
+## PREREQUISITES
+
+Install these once on your machine:
+
+1. **Node.js** — version 20 LTS or newer recommended.
+   Download: https://nodejs.org/
+
+2. **Bun** — the project is configured to use Bun as the package manager and runtime.
+   Install: https://bun.sh/docs/installation
+   
+   Common one-liner (macOS / Linux):
+   ```bash
+   curl -fsSL https://bun.sh/install | bash
+   ```
+   
+   After installing, restart your terminal and verify:
+   ```bash
+   bun --version
+   ```
+
+3. **Git** (optional, for cloning or pushing to a repo).
+
+
+## FOLDER TO CD INTO
+
+After extracting the ZIP, open a terminal and navigate to the project root:
+
+```bash
+cd portfolio-site
+```
+
+All commands below are run from inside `portfolio-site/`.
+
+
+## INSTALL DEPENDENCIES
+
+Run this once after extracting the project:
+
+```bash
+bun install
+```
+
+This installs all front-end and back-end dependencies into a local `node_modules/` folder.
+
+
+## RUN THE DEVELOPMENT SERVER
+
+This command starts the full-stack app (front-end + back-end/server functions) locally:
+
+```bash
+bun dev
+```
+
+The app will open automatically, or visit:
+
+```
+http://localhost:8080
+```
+
+Hot-reload is enabled: changes to files are reflected instantly in the browser.
+
+
+## AVAILABLE SCRIPTS
+
+All scripts are defined in `package.json`:
+
+| Command           | What it does                                              |
+|-------------------|-----------------------------------------------------------|
+| `bun dev`         | Start the local dev server with SSR/server functions      |
+| `bun build`       | Build the app for production                              |
+| `bun build:dev`   | Build the app in development mode                         |
+| `bun preview`     | Preview the production build locally                      |
+| `bun lint`        | Run ESLint on the codebase                                |
+| `bun format`      | Format the codebase with Prettier                           |
+
+
+## PROJECT STRUCTURE
+
+```
+portfolio-site/
+├── public/                    # Static assets (favicon, robots.txt, etc.)
+├── src/
+│   ├── assets/                # Images and media (logo, portrait, etc.)
+│   ├── components/            # Reusable UI components
+│   │   └── site/              # Portfolio-specific components
+│   ├── integrations/          # Third-party integrations (Supabase, etc.)
+│   ├── lib/                   # Utility code and data files
+│   │   └── site-data.ts       # All portfolio content/copies
+│   ├── routes/                # TanStack Start routes
+│   │   ├── __root.tsx         # Root layout, SEO, fonts
+│   │   ├── index.tsx          # Homepage (all sections)
+│   │   ├── work.$slug.tsx    # Case study route
+│   │   └── sitemap.xml.ts     # Dynamic sitemap
+│   ├── server.ts              # SSR/Worker entry wrapper
+│   ├── start.ts               # TanStack Start instance config
+│   ├── styles.css             # Global theme, colors, utilities
+│   └── utils/                 # Helper functions
+├── guide.txt                  # This file
+├── package.json               # Dependencies and scripts
+├── tsconfig.json              # TypeScript config
+├── vite.config.ts             # Vite / TanStack Start config
+└── README.md                  # If present
+```
+
+
+## BUILD FOR PRODUCTION
+
+```bash
+bun build
+```
+
+The output is prepared for an edge/serverless environment. To preview it locally:
+
+```bash
+bun preview
+```
+
+
+## IMPORTANT NOTES
+
+- **No separate backend server is needed.** TanStack Start's server functions handle back-end logic inside the same Vite process.
+- **No environment variables are required** for the current public portfolio site. If you later add Supabase, payments, or forms, create a `.env` file and add keys there (do not commit it to Git).
+- **Use `bun` consistently.** Avoid mixing `npm`/`pnpm` with Bun to prevent lockfile conflicts.
+- The project is designed for a Lighthouse performance score > 95. Keep images optimized and avoid heavy third-party scripts if extending the site.
+
+
+## QUICK START CHECKLIST
+
+1. Install Node.js + Bun.
+2. Extract the ZIP file.
+3. Open terminal and run `cd portfolio-site`.
+4. Run `bun install`.
+5. Run `bun dev`.
+6. Open `http://localhost:8080` in your browser.
+
+
+## NEED HELP?
+
+- TanStack Start docs: https://tanstack.com/start
+- Tailwind CSS v4 docs: https://tailwindcss.com/docs
+- Bun docs: https://bun.sh/docs
