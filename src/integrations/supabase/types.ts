@@ -14,7 +14,57 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      bookings: {
+        Row: {
+          answers: Json
+          budget: string | null
+          company: string | null
+          created_at: string
+          email: string
+          id: string
+          name: string
+          notified: boolean
+          red_flags: string[] | null
+          scope: string | null
+          score: number
+          service: string
+          timeline: string | null
+          verdict: string
+        }
+        Insert: {
+          answers?: Json
+          budget?: string | null
+          company?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          name: string
+          notified?: boolean
+          red_flags?: string[] | null
+          scope?: string | null
+          score?: number
+          service: string
+          timeline?: string | null
+          verdict: string
+        }
+        Update: {
+          answers?: Json
+          budget?: string | null
+          company?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          name?: string
+          notified?: boolean
+          red_flags?: string[] | null
+          scope?: string | null
+          score?: number
+          service?: string
+          timeline?: string | null
+          verdict?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
