@@ -1,15 +1,20 @@
 import { Link } from "@tanstack/react-router";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, ArrowRight, Plus, Mail, Calendar, Play } from "lucide-react";
+import { createContext, useContext, useState } from "react";
 import portrait from "../assets/portrait.jpg";
 import { Nav } from "../components/site/Nav";
 import { SectionLabel } from "../components/site/SectionLabel";
 import { Reveal } from "../components/site/Reveal";
 import { TextReveal } from "../components/site/TextReveal";
 import { Counter } from "../components/site/Counter";
+import { BookingModal } from "../components/site/BookingModal";
 import {
   capabilities, projects, results, process, faqs,
 } from "../lib/site-data";
+
+const BookingCtx = createContext<() => void>(() => {});
+export const useOpenBooking = () => useContext(BookingCtx);
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -30,9 +35,12 @@ function Tick({ children }: { children: React.ReactNode }) {
 }
 
 function Home() {
+  const [bookingOpen, setBookingOpen] = useState(false);
   return (
+    <BookingCtx.Provider value={() => setBookingOpen(true)}>
     <div className="min-h-dvh bg-background text-foreground">
       <Nav />
+      <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />
       <main id="main">
         <Hero />
         <Marquee />
@@ -46,6 +54,7 @@ function Home() {
       </main>
       <Footer />
     </div>
+    </BookingCtx.Provider>
   );
 }
 
@@ -96,10 +105,10 @@ function Hero() {
 
           <Reveal delay={0.2}>
             <div className="mt-10 flex flex-wrap gap-3">
-              <a href="#contact" className="glow-cta group inline-flex items-center gap-3 border border-[#1B1B1B] bg-[#1B1B1B] px-6 py-4 text-xs uppercase tracking-[0.22em] text-[#E7E7E7] transition-all duration-300 hover:bg-[#E7E7E7] hover:border-[#E7E7E7] hover:text-[#1B1B1B]">
+              <button onClick={useOpenBooking()} className="glow-cta group inline-flex items-center gap-3 border border-[#1B1B1B] bg-[#1B1B1B] px-6 py-4 text-xs uppercase tracking-[0.22em] text-[#E7E7E7] transition-all duration-300 hover:bg-[#E7E7E7] hover:border-[#E7E7E7] hover:text-[#1B1B1B]">
                 <Calendar className="h-4 w-4" /> Book Discovery Call
                 <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
+              </button>
               <a href="#work" className="group inline-flex items-center gap-3 border border-[#E7E7E7] px-6 py-4 text-xs uppercase tracking-[0.22em] text-[#E7E7E7] transition hover:bg-[#E7E7E7] hover:text-[#1B1B1B]">
                 View Projects <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
               </a>
@@ -417,10 +426,10 @@ function Contact() {
 
         <Reveal delay={0.2}>
           <div className="mt-12 flex flex-wrap gap-3">
-            <a href="https://cal.com/" target="_blank" rel="noreferrer" className="group inline-flex items-center gap-3 border border-primary-foreground bg-primary-foreground px-7 py-5 text-xs uppercase tracking-[0.22em] text-primary transition hover:bg-background hover:text-foreground hover:border-background">
+            <button onClick={useOpenBooking()} className="group inline-flex items-center gap-3 border border-primary-foreground bg-primary-foreground px-7 py-5 text-xs uppercase tracking-[0.22em] text-primary transition hover:bg-background hover:text-foreground hover:border-background">
               <Calendar className="h-4 w-4" /> Book A Call <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
-            <a href="mailto:hello@noteworthy.dev" className="group inline-flex items-center gap-3 border border-primary-foreground px-7 py-5 text-xs uppercase tracking-[0.22em] text-primary-foreground transition hover:bg-primary-foreground hover:text-primary">
+            </button>
+            <a href="mailto:mebunekestine23@gmail.com" className="group inline-flex items-center gap-3 border border-primary-foreground px-7 py-5 text-xs uppercase tracking-[0.22em] text-primary-foreground transition hover:bg-primary-foreground hover:text-primary">
               <Mail className="h-4 w-4" /> Send Email <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>
@@ -457,7 +466,7 @@ function Footer() {
         </div>
         <div>
           <p className="tick-label">Practice</p>
-          <ul className="mt-3 space-y-2 text-sm">
+          <ul className="mt-3 space-y-2 text-sm text-foreground/60">
             <li><a href="#about" className="hover:text-primary">About Me</a></li>
             <li><a href="#work" className="hover:text-primary">Work</a></li>
             <li><a href="#process" className="hover:text-primary">Process</a></li>
@@ -465,7 +474,7 @@ function Footer() {
         </div>
         <div>
           <p className="tick-label">Studio</p>
-          <ul className="mt-3 space-y-2 text-sm">
+          <ul className="mt-3 space-y-2 text-sm text-foreground/60">
             <li><a href="#results" className="hover:text-primary">Results</a></li>
             <li><a href="#contact" className="hover:text-primary">Contact</a></li>
             <li><a href="#faq" className="hover:text-primary">FAQ</a></li>
@@ -473,12 +482,12 @@ function Footer() {
         </div>
         <div>
           <p className="tick-label">Socials</p>
-          <ul className="mt-3 space-y-2 text-sm">
-            <li><a href="mailto:hello@noteworthy.dev" className="hover:text-primary">Email</a></li>
-            <li><a href="#" className="hover:text-primary">LinkedIn</a></li>
-            <li><a href="#" className="hover:text-primary">TikTok</a></li>
-            <li><a href="#" className="hover:text-primary">YouTube</a></li>
-            <li><a href="#" className="hover:text-primary">Instagram</a></li>
+          <ul className="mt-3 space-y-2 text-sm text-foreground/60">
+            <li><a href="mailto:mebunekestine23@gmail.com" className="hover:text-primary">Email</a></li>
+            <li><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" className="hover:text-primary">LinkedIn</a></li>
+            <li><a href="https://www.tiktok.com/" target="_blank" rel="noreferrer" className="hover:text-primary">TikTok</a></li>
+            <li><a href="https://www.youtube.com/" target="_blank" rel="noreferrer" className="hover:text-primary">YouTube</a></li>
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noreferrer" className="hover:text-primary">Instagram</a></li>
           </ul>
         </div>
       </div>
