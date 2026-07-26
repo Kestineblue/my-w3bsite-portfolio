@@ -108,22 +108,6 @@ function Hero() {
 
         </div>
 
-        <Reveal delay={0.15} className="relative">
-          <div className="relative aspect-[4/5] w-full border border-[#1B1B1B]/40 bg-[#1B1B1B]">
-            <img src={portrait} alt="Portrait of Kestine Andrew's" width={1024} height={1280} loading="eager" decoding="async" className="h-full w-full object-cover" />
-            <div className="absolute inset-0 ring-1 ring-inset ring-[#E7E7E7]/30" />
-            <div className="absolute -left-px -top-px flex items-center gap-2 bg-[#1B1B1B] px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-[#E7E7E7]">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#F4011B]" /> Available
-            </div>
-            <div className="absolute -bottom-px -right-px bg-[#E7E7E7] px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-[#1B1B1B]">
-              K · A / 2026
-            </div>
-          </div>
-          <div className="mt-3 flex items-center justify-between">
-            <span className="text-[0.72rem] uppercase tracking-[0.18em] text-[#E7E7E7]/80">SUBJECT — K. ANDREW'S</span>
-            <span className="text-[0.72rem] uppercase tracking-[0.18em] text-[#E7E7E7]/80">K · A / 2026</span>
-          </div>
-        </Reveal>
       </div>
     </section>
   );
