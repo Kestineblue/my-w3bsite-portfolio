@@ -119,7 +119,20 @@ export function BookingModal({ open, onClose }: Props) {
                     ? "Your inquiry was received. If you adjust the flagged items and reply, we can move forward."
                     : "Your inquiry was received but isn't a fit right now. Best of luck with the build."}
                 </p>
-                <button onClick={onClose} className="glow-cta mt-8 inline-flex items-center gap-3 border border-foreground bg-foreground px-6 py-3 text-xs uppercase tracking-[0.22em] text-background">Close <Check className="h-4 w-4" /></button>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  {result?.verdict !== "declined" && (
+                    <a
+                      href={`https://wa.me/237680266954?text=${encodeURIComponent(
+                        `Hi Kestine — I just submitted a ${service.label} inquiry. Name: ${a.name}. Email: ${a.email}. Budget: $${a.budget.toLocaleString()} · ${a.timelineWeeks}w.`
+                      )}`}
+                      target="_blank" rel="noreferrer"
+                      className="glow-cta inline-flex items-center gap-3 border border-primary bg-primary px-6 py-3 text-xs uppercase tracking-[0.22em] text-primary-foreground"
+                    >
+                      Ping On WhatsApp
+                    </a>
+                  )}
+                  <button onClick={onClose} className="inline-flex items-center gap-3 border border-foreground bg-foreground px-6 py-3 text-xs uppercase tracking-[0.22em] text-background">Close <Check className="h-4 w-4" /></button>
+                </div>
               </Screen>
             ) : result ? (
               <ResultScreen result={result} onBack={() => setResult(null)} onSubmit={submit} submitting={submitting} error={error} />
