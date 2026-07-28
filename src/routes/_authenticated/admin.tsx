@@ -1,0 +1,181 @@
+import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { ArrowLeft, LogOut, MessageCircle, Loader2, Check, ShieldAlert, AlertTriangle } from "lucide-react";
+
+const OWNER_WHATSAPP = "237680266954"; // digits only, country code first
+
+export const Route = createFileRoute("/_authenticated/admin")({
+  head: () => ({
+    meta: [
+      { title: "Dashboard — Kestine Andrew's" },
+      { name: "robots", content: "noindex,nofollow" },
+    ],
+  }),
+  component: AdminPage,
+});
+
+type Booking = {
+  id: string;
+  name: string;
+  email: string;
+  company: string | null;
+  service: string;
+  budget: string | null;
+  timeline: string | null;
+  scope: string | null;
+  red_flags: string[] | null;
+  verdict: string;
+  score: number;
+  notified: boolean;
+  created_at: string;
+  answers: Record<string, unknown>;
+};
+
+function AdminPage() {
+  const navigate = useNavigate();
+  const [rows, setRows] = useState<Booking[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [filter, setFilter] = useState<"all" | "fit" | "adjust" | "declined">("all");
+  const [openId, setOpenId] = useState<string | null>(null);
+
+  const load = async () => {
+    // Ensure admin claim (idempotent) — grants role to owner email
+    await supabase.rpc("claim_admin");
+    const { data, error } = await supabase
+      .from("bookings")
+      .select("*")
+      .order("created_at", { ascending: false });
+    if (error) { setError(error.message); return; }
+    setRows(data as Booking[]);
+  };
+
+  useEffect(() => { load(); }, []);
+
+  const signOut = async () => {
+    await supabase.auth.signOut();
+    navigate({ to: "/auth", replace: true });
+  };
+
+  const toggleNotified = async (b: Booking) => {
+    const { error } = await supabase.from("bookings").update({ notified: !b.notified }).eq("id", b.id);
+    if (!error) setRows((r) => r?.map((x) => x.id === b.id ? { ...x, notified: !b.notified } : x) ?? null);
+  };
+
+  const waLink = (b: Booking) => {
+    const msg = [
+      `New booking — ${b.verdict.toUpperCase()} (${b.score}/100)`,
+      `${b.name} <${b.email}>${b.company ? ` · ${b.company}` : ""}`,
+      `Service: ${b.service}`,
+      `Budget: ${b.budget ?? "—"} · Timeline: ${b.timeline ?? "—"}`,
+      b.scope ? `Scope: ${b.scope}` : "",
+      b.red_flags?.length ? `Flags:\n${b.red_flags.join("\n")}` : "",
+    ].filter(Boolean).join("\n");
+    return `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  };
+
+  const filtered = rows?.filter((r) => filter === "all" || r.verdict === filter) ?? [];
+
+  return (
+    <div className="min-h-dvh bg-background blueprint text-foreground">
+      <div className="mx-auto max-w-[1400px] px-5 py-10 sm:px-8">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="tick-label">[ OWNER / DASHBOARD ]</p>
+            <h1 className="display-lg mt-2">Bookings</h1>
+          </div>
+          <div className="flex items-center gap-3">
+            <Link to="/" className="tick-label inline-flex items-center gap-2 !text-muted-foreground hover:!text-foreground">
+              <ArrowLeft className="h-3 w-3" /> Site
+            </Link>
+            <button onClick={signOut} className="inline-flex items-center gap-2 border border-border px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-foreground hover:border-foreground">
+              <LogOut className="h-3 w-3" /> Sign Out
+            </button>
+          </div>
+        </div>
+
+        <div className="mt-8 flex flex-wrap gap-2">
+          {(["all", "fit", "adjust", "declined"] as const).map((k) => (
+            <button key={k} onClick={() => setFilter(k)}
+              className={`border px-4 py-2 text-[11px] uppercase tracking-[0.18em] ${filter === k ? "border-primary bg-primary text-primary-foreground" : "border-border text-foreground hover:border-foreground"}`}>
+              {k} {rows && k !== "all" ? `(${rows.filter((r) => r.verdict === k).length})` : rows && k === "all" ? `(${rows.length})` : ""}
+            </button>
+          ))}
+        </div>
+
+        {error && <p className="mt-6 text-xs text-primary">Error: {error}. If this says permission denied, sign out and sign in again to claim admin.</p>}
+
+        {!rows ? (
+          <div className="mt-16 flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" /> Loading…</div>
+        ) : filtered.length === 0 ? (
+          <p className="mt-16 text-sm text-muted-foreground">No bookings yet.</p>
+        ) : (
+          <div className="mt-8 grid gap-3">
+            {filtered.map((b) => {
+              const open = openId === b.id;
+              const badge = b.verdict === "fit" ? "bg-foreground text-background" : b.verdict === "adjust" ? "bg-primary/10 border border-primary text-foreground" : "bg-primary text-primary-foreground";
+              const Icon = b.verdict === "fit" ? Check : b.verdict === "adjust" ? AlertTriangle : ShieldAlert;
+              return (
+                <div key={b.id} className="border border-border bg-background/60">
+                  <button onClick={() => setOpenId(open ? null : b.id)} className="grid w-full grid-cols-[auto_1fr_auto] items-center gap-4 px-4 py-3 text-left hover:bg-foreground/5">
+                    <span className={`inline-flex items-center gap-2 px-2 py-1 text-[10px] uppercase tracking-[0.18em] ${badge}`}>
+                      <Icon className="h-3 w-3" /> {b.verdict} · {b.score}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="truncate font-display text-sm uppercase">{b.name} <span className="text-muted-foreground">— {b.service}</span></p>
+                      <p className="truncate text-xs text-muted-foreground">{b.email} · {b.budget ?? "—"} · {b.timeline ?? "—"}</p>
+                    </div>
+                    <span className="tick-label !text-muted-foreground">{new Date(b.created_at).toLocaleDateString()}</span>
+                  </button>
+
+                  {open && (
+                    <div className="border-t border-border px-4 py-4 text-sm">
+                      {b.company && <Row k="Company" v={b.company} />}
+                      {b.scope && <Row k="Scope" v={b.scope} />}
+                      {b.red_flags && b.red_flags.length > 0 && (
+                        <div className="mt-3">
+                          <p className="tick-label">Red flags</p>
+                          <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
+                            {b.red_flags.map((f, i) => <li key={i}>• {f}</li>)}
+                          </ul>
+                        </div>
+                      )}
+                      <details className="mt-3">
+                        <summary className="tick-label cursor-pointer">Full answers</summary>
+                        <pre className="mt-2 overflow-auto border border-border bg-foreground/5 p-3 text-[11px] text-foreground/80">{JSON.stringify(b.answers, null, 2)}</pre>
+                      </details>
+
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        <a href={waLink(b)} target="_blank" rel="noreferrer"
+                          className="inline-flex items-center gap-2 border border-foreground bg-foreground px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-background">
+                          <MessageCircle className="h-3 w-3" /> Send to WhatsApp
+                        </a>
+                        <a href={`mailto:${b.email}?subject=Re: ${encodeURIComponent(b.service)} inquiry`}
+                          className="inline-flex items-center gap-2 border border-border px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-foreground hover:border-foreground">
+                          Reply by email
+                        </a>
+                        <button onClick={() => toggleNotified(b)}
+                          className={`inline-flex items-center gap-2 border px-4 py-2 text-[11px] uppercase tracking-[0.22em] ${b.notified ? "border-primary bg-primary/10 text-foreground" : "border-border text-foreground hover:border-foreground"}`}>
+                          {b.notified ? "✓ Handled" : "Mark handled"}
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Row({ k, v }: { k: string; v: string }) {
+  return (
+    <div className="mt-2 grid grid-cols-[120px_1fr] gap-3">
+      <span className="tick-label">{k}</span>
+      <span className="text-sm text-foreground/80">{v}</span>
+    </div>
+  );
+}
