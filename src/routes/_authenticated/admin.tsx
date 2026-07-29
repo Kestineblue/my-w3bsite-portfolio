@@ -87,7 +87,8 @@ function AdminPage() {
 
   const patch = async (b: Booking, changes: Partial<Booking>) => {
     setRows((r) => r?.map((x) => (x.id === b.id ? { ...x, ...changes } : x)) ?? null);
-    const { error } = await supabase.from("bookings").update(changes).eq("id", b.id);
+    const { answers: _omit, ...dbChanges } = changes;
+    const { error } = await supabase.from("bookings").update(dbChanges).eq("id", b.id);
     if (error) setError(error.message);
   };
 
