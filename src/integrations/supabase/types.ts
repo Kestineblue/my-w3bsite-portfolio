@@ -17,10 +17,13 @@ export type Database = {
       bookings: {
         Row: {
           answers: Json
+          approved: boolean
           budget: string | null
           company: string | null
+          contacted_at: string | null
           created_at: string
           email: string
+          handled_at: string | null
           id: string
           name: string
           notified: boolean
@@ -28,15 +31,20 @@ export type Database = {
           scope: string | null
           score: number
           service: string
+          status: Database["public"]["Enums"]["booking_status"]
           timeline: string | null
           verdict: string
+          viewed_at: string | null
         }
         Insert: {
           answers?: Json
+          approved?: boolean
           budget?: string | null
           company?: string | null
+          contacted_at?: string | null
           created_at?: string
           email: string
+          handled_at?: string | null
           id?: string
           name: string
           notified?: boolean
@@ -44,15 +52,20 @@ export type Database = {
           scope?: string | null
           score?: number
           service: string
+          status?: Database["public"]["Enums"]["booking_status"]
           timeline?: string | null
           verdict: string
+          viewed_at?: string | null
         }
         Update: {
           answers?: Json
+          approved?: boolean
           budget?: string | null
           company?: string | null
+          contacted_at?: string | null
           created_at?: string
           email?: string
+          handled_at?: string | null
           id?: string
           name?: string
           notified?: boolean
@@ -60,8 +73,10 @@ export type Database = {
           scope?: string | null
           score?: number
           service?: string
+          status?: Database["public"]["Enums"]["booking_status"]
           timeline?: string | null
           verdict?: string
+          viewed_at?: string | null
         }
         Relationships: []
       }
@@ -102,6 +117,7 @@ export type Database = {
     }
     Enums: {
       app_role: "admin" | "user"
+      booking_status: "new" | "viewed" | "contacted" | "handled"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -230,6 +246,7 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin", "user"],
+      booking_status: ["new", "viewed", "contacted", "handled"],
     },
   },
 } as const
