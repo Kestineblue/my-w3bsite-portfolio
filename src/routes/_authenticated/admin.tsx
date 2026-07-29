@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { ArrowLeft, LogOut, MessageCircle, Loader2, Check, ShieldAlert, AlertTriangle, FileDown } from "lucide-react";
+import { ArrowLeft, LogOut, MessageCircle, Loader2, Check, ShieldAlert, AlertTriangle, FileDown, Lock, Unlock, Eye, PhoneCall } from "lucide-react";
 import { downloadBookingPdf } from "@/lib/booking/pdf";
 
 const OWNER_WHATSAPP = "237680266954"; // digits only, country code first
@@ -16,6 +16,17 @@ export const Route = createFileRoute("/_authenticated/admin")({
   component: AdminPage,
 });
 
+type BookingStatus = "new" | "viewed" | "contacted" | "handled";
+
+const STATUS_META: Record<BookingStatus, { label: string; cls: string }> = {
+  new: { label: "New", cls: "border-primary text-primary" },
+  viewed: { label: "Viewed", cls: "border-border text-muted-foreground" },
+  contacted: { label: "Contacted", cls: "border-foreground text-foreground" },
+  handled: { label: "Handled", cls: "border-foreground bg-foreground text-background" },
+};
+
+const fmt = (v: string | null) => (v ? new Date(v).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "—");
+
 type Booking = {
   id: string;
   name: string;
@@ -29,6 +40,11 @@ type Booking = {
   verdict: string;
   score: number;
   notified: boolean;
+  status: BookingStatus;
+  approved: boolean;
+  viewed_at: string | null;
+  contacted_at: string | null;
+  handled_at: string | null;
   created_at: string;
   answers: Record<string, unknown>;
 };
@@ -38,6 +54,7 @@ function AdminPage() {
   const [rows, setRows] = useState<Booking[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState<"all" | "fit" | "adjust" | "declined">("all");
+  const [statusFilter, setStatusFilter] = useState<"all" | BookingStatus>("all");
   const [openId, setOpenId] = useState<string | null>(null);
   const [pdfId, setPdfId] = useState<string | null>(null);
 
@@ -68,9 +85,37 @@ function AdminPage() {
     navigate({ to: "/auth", replace: true });
   };
 
-  const toggleNotified = async (b: Booking) => {
-    const { error } = await supabase.from("bookings").update({ notified: !b.notified }).eq("id", b.id);
-    if (!error) setRows((r) => r?.map((x) => x.id === b.id ? { ...x, notified: !b.notified } : x) ?? null);
+  const patch = async (b: Booking, changes: Partial<Booking>) => {
+    setRows((r) => r?.map((x) => (x.id === b.id ? { ...x, ...changes } : x)) ?? null);
+    const { error } = await supabase.from("bookings").update(changes).eq("id", b.id);
+    if (error) setError(error.message);
+  };
+
+  const setStatus = (b: Booking, status: BookingStatus) => {
+    const now = new Date().toISOString();
+    const changes: Partial<Booking> = { status };
+    if (status === "viewed" && !b.viewed_at) changes.viewed_at = now;
+    if (status === "contacted") {
+      changes.contacted_at = now;
+      if (!b.viewed_at) changes.viewed_at = now;
+    }
+    if (status === "handled") {
+      changes.handled_at = now;
+      changes.notified = true;
+      if (!b.viewed_at) changes.viewed_at = now;
+    }
+    if (status === "new") {
+      changes.viewed_at = null; changes.contacted_at = null; changes.handled_at = null; changes.notified = false;
+    }
+    return patch(b, changes);
+  };
+
+  const toggleApproved = (b: Booking) => patch(b, { approved: !b.approved });
+
+  const openRow = (b: Booking) => {
+    const next = openId === b.id ? null : b.id;
+    setOpenId(next);
+    if (next && b.status === "new") setStatus(b, "viewed");
   };
 
   const waLink = (b: Booking) => {
@@ -85,7 +130,7 @@ function AdminPage() {
     return `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(msg)}`;
   };
 
-  const filtered = rows?.filter((r) => filter === "all" || r.verdict === filter) ?? [];
+  const filtered = rows?.filter((r) => (filter === "all" || r.verdict === filter) && (statusFilter === "all" || r.status === statusFilter)) ?? [];
 
   return (
     <div className="min-h-dvh bg-background blueprint text-foreground">
@@ -114,6 +159,16 @@ function AdminPage() {
           ))}
         </div>
 
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span className="tick-label !text-muted-foreground mr-1">Stage</span>
+          {(["all", "new", "viewed", "contacted", "handled"] as const).map((k) => (
+            <button key={k} onClick={() => setStatusFilter(k)}
+              className={`border px-3 py-1.5 text-[10px] uppercase tracking-[0.18em] ${statusFilter === k ? "border-foreground bg-foreground text-background" : "border-border text-muted-foreground hover:border-foreground hover:text-foreground"}`}>
+              {k}{rows && k !== "all" ? ` (${rows.filter((r) => r.status === k).length})` : ""}
+            </button>
+          ))}
+        </div>
+
         {error && <p className="mt-6 text-xs text-primary">Error: {error}. If this says permission denied, sign out and sign in again to claim admin.</p>}
 
         {!rows ? (
@@ -128,7 +183,7 @@ function AdminPage() {
               const Icon = b.verdict === "fit" ? Check : b.verdict === "adjust" ? AlertTriangle : ShieldAlert;
               return (
                 <div key={b.id} className="border border-border bg-background/60">
-                  <button onClick={() => setOpenId(open ? null : b.id)} className="grid w-full grid-cols-[auto_1fr_auto] items-center gap-4 px-4 py-3 text-left hover:bg-foreground/5">
+                  <button onClick={() => openRow(b)} className="grid w-full grid-cols-[auto_1fr_auto] items-center gap-4 px-4 py-3 text-left hover:bg-foreground/5">
                     <span className={`inline-flex items-center gap-2 px-2 py-1 text-[10px] uppercase tracking-[0.18em] ${badge}`}>
                       <Icon className="h-3 w-3" /> {b.verdict} · {b.score}
                     </span>
@@ -136,7 +191,13 @@ function AdminPage() {
                       <p className="truncate font-display text-sm uppercase">{b.name} <span className="text-muted-foreground">— {b.service}</span></p>
                       <p className="truncate text-xs text-muted-foreground">{b.email} · {b.budget ?? "—"} · {b.timeline ?? "—"}</p>
                     </div>
-                    <span className="tick-label !text-muted-foreground">{new Date(b.created_at).toLocaleDateString()}</span>
+                    <span className="flex items-center gap-2">
+                      <span className={`hidden border px-2 py-1 text-[10px] uppercase tracking-[0.18em] sm:inline ${STATUS_META[b.status].cls}`}>{STATUS_META[b.status].label}</span>
+                      <span className={`inline-flex items-center gap-1 border px-2 py-1 text-[10px] uppercase tracking-[0.18em] ${b.approved ? "border-foreground text-foreground" : "border-border text-muted-foreground"}`}>
+                        {b.approved ? <Unlock className="h-3 w-3" /> : <Lock className="h-3 w-3" />}
+                      </span>
+                      <span className="tick-label !text-muted-foreground">{new Date(b.created_at).toLocaleDateString()}</span>
+                    </span>
                   </button>
 
                   {open && (
@@ -156,8 +217,40 @@ function AdminPage() {
                         <pre className="mt-2 overflow-auto border border-border bg-foreground/5 p-3 text-[11px] text-foreground/80">{JSON.stringify(b.answers, null, 2)}</pre>
                       </details>
 
+                      <div className="mt-4 border border-border p-3">
+                        <p className="tick-label">Lifecycle</p>
+                        <div className="mt-3 grid gap-2 sm:grid-cols-4">
+                          <Stamp k="Created" v={fmt(b.created_at)} />
+                          <Stamp k="Viewed" v={fmt(b.viewed_at)} />
+                          <Stamp k="Contacted" v={fmt(b.contacted_at)} />
+                          <Stamp k="Handled" v={fmt(b.handled_at)} />
+                        </div>
+                        <div className="mt-4 flex flex-wrap gap-2">
+                          {(["new", "viewed", "contacted", "handled"] as const).map((st) => (
+                            <button key={st} onClick={() => setStatus(b, st)}
+                              className={`inline-flex items-center gap-2 border px-3 py-1.5 text-[10px] uppercase tracking-[0.18em] ${b.status === st ? "border-foreground bg-foreground text-background" : "border-border text-muted-foreground hover:border-foreground hover:text-foreground"}`}>
+                              {st === "viewed" ? <Eye className="h-3 w-3" /> : st === "contacted" ? <PhoneCall className="h-3 w-3" /> : st === "handled" ? <Check className="h-3 w-3" /> : null}
+                              {st}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border border-border p-3">
+                        <div>
+                          <p className="tick-label">Credential access</p>
+                          <p className="mt-1 text-xs text-muted-foreground">
+                            {b.approved ? "Approved — cleared to receive your WhatsApp / Zoom details." : "Locked — client cannot see your contact channels."}
+                          </p>
+                        </div>
+                        <button onClick={() => toggleApproved(b)}
+                          className={`inline-flex items-center gap-2 border px-4 py-2 text-[11px] uppercase tracking-[0.22em] ${b.approved ? "border-foreground bg-foreground text-background" : "border-primary text-primary hover:bg-primary hover:text-primary-foreground"}`}>
+                          {b.approved ? <><Unlock className="h-3 w-3" /> Approved</> : <><Lock className="h-3 w-3" /> Approve access</>}
+                        </button>
+                      </div>
+
                       <div className="mt-4 flex flex-wrap gap-2">
-                        <a href={waLink(b)} target="_blank" rel="noreferrer"
+                        <a href={waLink(b)} target="_blank" rel="noreferrer" onClick={() => setStatus(b, "contacted")}
                           className="inline-flex items-center gap-2 border border-foreground bg-foreground px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-background">
                           <MessageCircle className="h-3 w-3" /> Send to WhatsApp
                         </a>
@@ -169,10 +262,6 @@ function AdminPage() {
                           className="inline-flex items-center gap-2 border border-border px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-foreground hover:border-foreground">
                           Reply by email
                         </a>
-                        <button onClick={() => toggleNotified(b)}
-                          className={`inline-flex items-center gap-2 border px-4 py-2 text-[11px] uppercase tracking-[0.22em] ${b.notified ? "border-primary bg-primary/10 text-foreground" : "border-border text-foreground hover:border-foreground"}`}>
-                          {b.notified ? "✓ Handled" : "Mark handled"}
-                        </button>
                       </div>
                     </div>
                   )}
@@ -182,6 +271,15 @@ function AdminPage() {
           </div>
         )}
       </div>
+    </div>
+  );
+}
+
+function Stamp({ k, v }: { k: string; v: string }) {
+  return (
+    <div className="border border-border/60 p-2">
+      <p className="tick-label !text-[9px]">{k}</p>
+      <p className="mt-1 text-[11px] text-foreground/80">{v}</p>
     </div>
   );
 }
