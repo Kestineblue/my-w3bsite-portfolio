@@ -10,6 +10,11 @@ export type BookingPdfData = {
   red_flags: string[] | null;
   verdict: string;
   score: number;
+  status?: string;
+  approved?: boolean;
+  viewed_at?: string | null;
+  contacted_at?: string | null;
+  handled_at?: string | null;
   created_at: string;
   answers: Record<string, unknown>;
 };
@@ -160,7 +165,16 @@ export async function downloadBookingPdf(b: BookingPdfData) {
   }
 
   y += 4;
-  sectionTitle("04", "Full Questionnaire");
+  sectionTitle("04", "Lifecycle");
+  field("Stage", (b.status ?? "new").toUpperCase());
+  field("Access", b.approved ? "APPROVED — credentials released" : "LOCKED — credentials withheld");
+  field("Created", new Date(b.created_at).toLocaleString());
+  field("Viewed", b.viewed_at ? new Date(b.viewed_at).toLocaleString() : "—");
+  field("Contacted", b.contacted_at ? new Date(b.contacted_at).toLocaleString() : "—");
+  field("Handled", b.handled_at ? new Date(b.handled_at).toLocaleString() : "—");
+
+  y += 4;
+  sectionTitle("05", "Full Questionnaire");
   const entries = Object.entries(b.answers ?? {});
   if (entries.length === 0) {
     doc.setFont("courier", "normal");

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { X, ArrowRight, ArrowLeft, Check, AlertTriangle, ShieldAlert, Loader2 } from "lucide-react";
+import { X, ArrowRight, ArrowLeft, Check, AlertTriangle, ShieldAlert, Loader2, Lock } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import {
   SERVICES, evaluate,
@@ -114,26 +114,38 @@ export function BookingModal({ open, onClose }: Props) {
                 <h3 className="mt-4 display-lg">Thanks, {a.name.split(" ")[0]}.</h3>
                 <p className="mt-4 max-w-md text-sm text-muted-foreground">
                   {result?.verdict === "fit"
-                    ? "You're a fit. I'll be in touch within 48 hours to schedule the discovery call."
+                    ? "You're a fit. Your submission is queued for review — once approved you'll receive my direct line and call link."
                     : result?.verdict === "adjust"
-                    ? "Your inquiry was received. If you adjust the flagged items and reply, we can move forward."
+                    ? "Your inquiry was received. If you adjust the flagged items and reply, it can move to approval."
                     : "Your inquiry was received but isn't a fit right now. Best of luck with the build."}
                 </p>
+
+                <div className="mt-8 border border-border bg-foreground/[0.03] p-5">
+                  <p className="tick-label flex items-center gap-2">
+                    <Lock className="h-3 w-3" /> [ CONTACT CHANNELS — LOCKED ]
+                  </p>
+                  <ul className="mt-4 space-y-2 text-xs text-muted-foreground">
+                    <li className="flex items-center justify-between gap-4 border-b border-border/60 pb-2">
+                      <span>WhatsApp direct line</span><span className="font-mono">•••• •• ••••</span>
+                    </li>
+                    <li className="flex items-center justify-between gap-4 border-b border-border/60 pb-2">
+                      <span>Zoom discovery room</span><span className="font-mono">••••••••••</span>
+                    </li>
+                    <li className="flex items-center justify-between gap-4">
+                      <span>Calendar slot</span><span className="font-mono">••••••••</span>
+                    </li>
+                  </ul>
+                  <p className="mt-4 text-[11px] leading-relaxed text-muted-foreground/80">
+                    Channels unlock after manual approval. Approved leads get contacted at{" "}
+                    <span className="text-foreground">{a.email}</span> within 48 hours.
+                  </p>
+                </div>
+
                 <div className="mt-8 flex flex-wrap gap-3">
-                  {result?.verdict !== "declined" && (
-                    <a
-                      href={`https://wa.me/237680266954?text=${encodeURIComponent(
-                        `Hi Kestine — I just submitted a ${service.label} inquiry. Name: ${a.name}. Email: ${a.email}. Budget: $${a.budget.toLocaleString()} · ${a.timelineWeeks}w.`
-                      )}`}
-                      target="_blank" rel="noreferrer"
-                      className="glow-cta inline-flex items-center gap-3 border border-primary bg-primary px-6 py-3 text-xs uppercase tracking-[0.22em] text-primary-foreground"
-                    >
-                      Ping On WhatsApp
-                    </a>
-                  )}
                   <button onClick={onClose} className="inline-flex items-center gap-3 border border-foreground bg-foreground px-6 py-3 text-xs uppercase tracking-[0.22em] text-background">Close <Check className="h-4 w-4" /></button>
                 </div>
               </Screen>
+
             ) : result ? (
               <ResultScreen result={result} onBack={() => setResult(null)} onSubmit={submit} submitting={submitting} error={error} />
             ) : (
