@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { X, ArrowRight, ArrowLeft, Check, AlertTriangle, ShieldAlert, Loader2 } from "lucide-react";
+import { X, ArrowRight, ArrowLeft, Check, AlertTriangle, ShieldAlert, Loader2, Lock } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import {
   SERVICES, evaluate,
