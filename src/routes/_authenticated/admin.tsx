@@ -1,7 +1,8 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { ArrowLeft, LogOut, MessageCircle, Loader2, Check, ShieldAlert, AlertTriangle } from "lucide-react";
+import { ArrowLeft, LogOut, MessageCircle, Loader2, Check, ShieldAlert, AlertTriangle, FileDown } from "lucide-react";
+import { downloadBookingPdf } from "@/lib/booking/pdf";
 
 const OWNER_WHATSAPP = "237680266954"; // digits only, country code first
 
@@ -38,6 +39,16 @@ function AdminPage() {
   const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState<"all" | "fit" | "adjust" | "declined">("all");
   const [openId, setOpenId] = useState<string | null>(null);
+  const [pdfId, setPdfId] = useState<string | null>(null);
+
+  const savePdf = async (b: Booking) => {
+    setPdfId(b.id);
+    try {
+      await downloadBookingPdf(b);
+    } finally {
+      setPdfId(null);
+    }
+  };
 
   const load = async () => {
     // Ensure admin claim (idempotent) — grants role to owner email
@@ -150,6 +161,10 @@ function AdminPage() {
                           className="inline-flex items-center gap-2 border border-foreground bg-foreground px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-background">
                           <MessageCircle className="h-3 w-3" /> Send to WhatsApp
                         </a>
+                        <button onClick={() => savePdf(b)} disabled={pdfId === b.id}
+                          className="inline-flex items-center gap-2 border border-border px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-foreground hover:border-foreground disabled:opacity-50">
+                          {pdfId === b.id ? <Loader2 className="h-3 w-3 animate-spin" /> : <FileDown className="h-3 w-3" />} Download PDF
+                        </button>
                         <a href={`mailto:${b.email}?subject=Re: ${encodeURIComponent(b.service)} inquiry`}
                           className="inline-flex items-center gap-2 border border-border px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-foreground hover:border-foreground">
                           Reply by email
