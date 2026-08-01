@@ -39,7 +39,7 @@ function Home() {
   return (
     <BookingCtx.Provider value={() => setBookingOpen(true)}>
     <div className="min-h-dvh bg-background text-foreground">
-      <Nav />
+      <Nav onBook={() => setBookingOpen(true)} />
       <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />
       <main id="main">
         <Hero />
@@ -60,8 +60,10 @@ function Home() {
 
 /* ---------- HERO ---------- */
 function Hero() {
+  const openBooking = useOpenBooking();
   return (
     <section className="relative overflow-hidden border-b border-[#1B1B1B]/40 bg-[#F4011B] pt-24 text-[#E7E7E7]">
+
       <div className="pointer-events-none absolute inset-0 opacity-30">
         <div className="absolute inset-0" style={{ backgroundImage: "linear-gradient(to right, rgba(231,231,231,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(231,231,231,0.08) 1px, transparent 1px)", backgroundSize: "56px 56px" }} />
       </div>
@@ -105,7 +107,7 @@ function Hero() {
 
           <Reveal delay={0.2}>
             <div className="mt-10 flex flex-wrap gap-3">
-              <button onClick={useOpenBooking()} className="glow-cta group inline-flex items-center gap-3 border border-[#1B1B1B] bg-[#1B1B1B] px-6 py-4 text-xs uppercase tracking-[0.22em] text-[#E7E7E7] transition-all duration-300 hover:bg-[#E7E7E7] hover:border-[#E7E7E7] hover:text-[#1B1B1B]">
+              <button type="button" onClick={openBooking} className="glow-cta group inline-flex items-center gap-3 border border-[#1B1B1B] bg-[#1B1B1B] px-6 py-4 text-xs uppercase tracking-[0.22em] text-[#E7E7E7] transition-all duration-300 hover:bg-[#E7E7E7] hover:border-[#E7E7E7] hover:text-[#1B1B1B]">
                 <Calendar className="h-4 w-4" /> Book Discovery Call
                 <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
@@ -140,7 +142,9 @@ function Marquee() {
 
 /* ---------- ABOUT ME (bio + capabilities) ---------- */
 function AboutMe() {
+  const openBooking = useOpenBooking();
   return (
+
     <section id="about" className="border-b border-border bg-surface">
       <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32">
         <SectionLabel id="SECTION 01" right="WHO · WHY · WHAT / CAPABILITIES">About Me</SectionLabel>
@@ -215,9 +219,10 @@ function AboutMe() {
                 </div>
               </div>
 
-              <a href="#contact" className="mt-8 inline-flex items-center justify-between border-t border-border pt-5 text-[11px] uppercase tracking-[0.22em] text-foreground transition group-hover:text-primary">
+              <button type="button" onClick={openBooking} className="mt-8 inline-flex items-center justify-between border-t border-border pt-5 text-[11px] uppercase tracking-[0.22em] text-foreground transition group-hover:text-primary">
                 {c.upcoming ? "Join the waitlist" : "Discuss this capability"} <ArrowUpRight className="h-4 w-4" />
-              </a>
+              </button>
+
             </Reveal>
           ))}
         </div>
@@ -351,9 +356,10 @@ function Content() {
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-6 border-t border-border pt-8">
           <p className="max-w-xl text-sm text-muted-foreground">A YouTube channel documenting the design, engineering and shipping of real projects. New episodes drop monthly.</p>
-          <a href="#contact" className="inline-flex items-center gap-3 border border-foreground px-5 py-3 text-[11px] uppercase tracking-[0.22em] hover:bg-foreground hover:text-background">
+          <a href="https://www.youtube.com/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 border border-foreground px-5 py-3 text-[11px] uppercase tracking-[0.22em] hover:bg-foreground hover:text-background">
             See Channel <ArrowUpRight className="h-4 w-4" />
           </a>
+
         </div>
       </div>
     </section>
@@ -396,7 +402,9 @@ function FAQ() {
 
 /* ---------- CONTACT ---------- */
 function Contact() {
+  const openBooking = useOpenBooking();
   return (
+
     <section id="contact" className="relative border-b border-border bg-primary text-primary-foreground">
       <div className="absolute inset-0 opacity-30 mix-blend-overlay" aria-hidden>
         <div className="h-full w-full" style={{
@@ -426,7 +434,7 @@ function Contact() {
 
         <Reveal delay={0.2}>
           <div className="mt-12 flex flex-wrap gap-3">
-            <button onClick={useOpenBooking()} className="group inline-flex items-center gap-3 border border-primary-foreground bg-primary-foreground px-7 py-5 text-xs uppercase tracking-[0.22em] text-primary transition hover:bg-background hover:text-foreground hover:border-background">
+            <button type="button" onClick={openBooking} className="group inline-flex items-center gap-3 border border-primary-foreground bg-primary-foreground px-7 py-5 text-xs uppercase tracking-[0.22em] text-primary transition hover:bg-background hover:text-foreground hover:border-background">
               <Calendar className="h-4 w-4" /> Book A Call <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
             <a href="mailto:mebunekestine23@gmail.com" className="group inline-flex items-center gap-3 border border-primary-foreground px-7 py-5 text-xs uppercase tracking-[0.22em] text-primary-foreground transition hover:bg-primary-foreground hover:text-primary">
@@ -494,7 +502,9 @@ function Footer() {
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-3 px-5 py-5 sm:px-8">
           <p className="tick-label">© {new Date().getFullYear()} KESTINE ANDREW'S — ALL SYSTEMS RESERVED</p>
-          <p className="tick-label">v1.0.0 / BUILD STABLE</p>
+          {/* Discreet owner entry point — looks like a build tag to visitors. */}
+          <Link to="/auth" aria-label="Owner access" className="tick-label transition-colors hover:!text-primary">v1.0.0 / BUILD STABLE</Link>
+
         </div>
       </div>
     </footer>

@@ -1,8 +1,9 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { ArrowLeft, LogOut, MessageCircle, Loader2, Check, ShieldAlert, AlertTriangle, FileDown, Lock, Unlock, Eye, PhoneCall } from "lucide-react";
+import { ArrowLeft, LogOut, MessageCircle, Check, ShieldAlert, AlertTriangle, FileDown, Lock, Unlock, Eye, PhoneCall } from "lucide-react";
 import { downloadBookingPdf } from "@/lib/booking/pdf";
+import { DotLoader } from "@/components/site/DotLoader";
 
 const OWNER_WHATSAPP = "237680266954"; // digits only, country code first
 
@@ -173,7 +174,7 @@ function AdminPage() {
         {error && <p className="mt-6 text-xs text-primary">Error: {error}. If this says permission denied, sign out and sign in again to claim admin.</p>}
 
         {!rows ? (
-          <div className="mt-16 flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" /> Loading…</div>
+          <div className="mt-16"><DotLoader label="Loading bookings" /></div>
         ) : filtered.length === 0 ? (
           <p className="mt-16 text-sm text-muted-foreground">No bookings yet.</p>
         ) : (
@@ -257,7 +258,7 @@ function AdminPage() {
                         </a>
                         <button onClick={() => savePdf(b)} disabled={pdfId === b.id}
                           className="inline-flex items-center gap-2 border border-border px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-foreground hover:border-foreground disabled:opacity-50">
-                          {pdfId === b.id ? <Loader2 className="h-3 w-3 animate-spin" /> : <FileDown className="h-3 w-3" />} Download PDF
+                          {pdfId === b.id ? <DotLoader /> : <FileDown className="h-3 w-3" />} Download PDF
                         </button>
                         <a href={`mailto:${b.email}?subject=Re: ${encodeURIComponent(b.service)} inquiry`}
                           className="inline-flex items-center gap-2 border border-border px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-foreground hover:border-foreground">

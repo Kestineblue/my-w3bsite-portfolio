@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { X, ArrowRight, ArrowLeft, Check, AlertTriangle, ShieldAlert, Loader2, Lock } from "lucide-react";
+import { X, ArrowRight, ArrowLeft, Check, AlertTriangle, ShieldAlert, Lock } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { DotLoader } from "@/components/site/DotLoader";
+import { notifyWhatsApp } from "@/lib/booking/notify.functions";
 import {
   SERVICES, evaluate,
   type BookingAnswers, type Eligibility, type ServiceKey,
 } from "@/lib/booking/eligibility";
+
 
 type Props = { open: boolean; onClose: () => void };
 
@@ -69,9 +72,26 @@ export function BookingModal({ open, onClose }: Props) {
       score: evalResult.score,
       answers: JSON.parse(JSON.stringify(a)),
     });
+    if (e) { setSubmitting(false); setError(e.message); return; }
+
+    // Fire-and-forget owner ping; never blocks or fails the submission.
+    try {
+      await notifyWhatsApp({
+        data: {
+          name: a.name, email: a.email, company: a.company || null,
+          service: service.label,
+          budget: `$${a.budget.toLocaleString()}`,
+          timeline: `${a.timelineWeeks} weeks`,
+          verdict: evalResult.verdict,
+          score: evalResult.score,
+          flags: evalResult.flags.map((f) => `[${f.level}] ${f.message}`),
+        },
+      });
+    } catch { /* notification is best-effort */ }
+
     setSubmitting(false);
-    if (e) { setError(e.message); return; }
     setSubmitted(true);
+
   };
 
   if (!open) return null;
@@ -337,10 +357,10 @@ function ResultScreen({ result, onBack, onSubmit, submitting, error }: { result:
         <button onClick={onBack} className="inline-flex items-center gap-2 border border-border px-5 py-3 text-[11px] uppercase tracking-[0.22em] text-foreground hover:border-foreground">
           <ArrowLeft className="h-4 w-4" /> Adjust Answers
         </button>
-        <button onClick={onSubmit} disabled={submitting} className="glow-cta inline-flex items-center gap-3 border border-primary bg-primary px-5 py-3 text-[11px] uppercase tracking-[0.22em] text-primary-foreground disabled:opacity-50">
-          {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
-          {result.verdict === "declined" ? "Submit Anyway" : "Send Inquiry"}
+        <button onClick={onSubmit} disabled={submitting} className="glow-cta inline-flex items-center gap-3 border border-primary bg-primary px-5 py-3 text-[11px] uppercase tracking-[0.22em] text-primary-foreground disabled:opacity-70">
+          {submitting ? <DotLoader tone="invert" label="Transmitting" /> : <><Check className="h-4 w-4" />{result.verdict === "declined" ? "Submit Anyway" : "Send Inquiry"}</>}
         </button>
+
       </div>
     </Screen>
   );

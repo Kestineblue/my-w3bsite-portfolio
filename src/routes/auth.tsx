@@ -1,7 +1,8 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { ArrowLeft, Loader2 } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import { DotLoader } from "@/components/site/DotLoader";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -77,8 +78,7 @@ function AuthPage() {
 
           <button type="submit" disabled={busy}
             className="glow-cta inline-flex w-full items-center justify-center gap-2 border border-primary bg-primary px-5 py-3 text-[11px] uppercase tracking-[0.22em] text-primary-foreground disabled:opacity-50">
-            {busy && <Loader2 className="h-4 w-4 animate-spin" />}
-            {mode === "signin" ? "Sign In" : "Create Account"}
+            {busy ? <DotLoader tone="invert" label="Working" /> : mode === "signin" ? "Sign In" : "Create Account"}
           </button>
         </form>
 
