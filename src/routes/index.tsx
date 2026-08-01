@@ -217,9 +217,10 @@ function AboutMe() {
                 </div>
               </div>
 
-              <a href="#contact" className="mt-8 inline-flex items-center justify-between border-t border-border pt-5 text-[11px] uppercase tracking-[0.22em] text-foreground transition group-hover:text-primary">
+              <button type="button" onClick={openBooking} className="mt-8 inline-flex items-center justify-between border-t border-border pt-5 text-[11px] uppercase tracking-[0.22em] text-foreground transition group-hover:text-primary">
                 {c.upcoming ? "Join the waitlist" : "Discuss this capability"} <ArrowUpRight className="h-4 w-4" />
-              </a>
+              </button>
+
             </Reveal>
           ))}
         </div>
