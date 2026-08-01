@@ -502,7 +502,9 @@ function Footer() {
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-3 px-5 py-5 sm:px-8">
           <p className="tick-label">© {new Date().getFullYear()} KESTINE ANDREW'S — ALL SYSTEMS RESERVED</p>
-          <p className="tick-label">v1.0.0 / BUILD STABLE</p>
+          {/* Discreet owner entry point — looks like a build tag to visitors. */}
+          <Link to="/auth" aria-label="Owner access" className="tick-label transition-colors hover:!text-primary">v1.0.0 / BUILD STABLE</Link>
+
         </div>
       </div>
     </footer>
