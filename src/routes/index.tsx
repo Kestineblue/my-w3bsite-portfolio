@@ -107,7 +107,7 @@ function Hero() {
 
           <Reveal delay={0.2}>
             <div className="mt-10 flex flex-wrap gap-3">
-              <button onClick={useOpenBooking()} className="glow-cta group inline-flex items-center gap-3 border border-[#1B1B1B] bg-[#1B1B1B] px-6 py-4 text-xs uppercase tracking-[0.22em] text-[#E7E7E7] transition-all duration-300 hover:bg-[#E7E7E7] hover:border-[#E7E7E7] hover:text-[#1B1B1B]">
+              <button type="button" onClick={openBooking} className="glow-cta group inline-flex items-center gap-3 border border-[#1B1B1B] bg-[#1B1B1B] px-6 py-4 text-xs uppercase tracking-[0.22em] text-[#E7E7E7] transition-all duration-300 hover:bg-[#E7E7E7] hover:border-[#E7E7E7] hover:text-[#1B1B1B]">
                 <Calendar className="h-4 w-4" /> Book Discovery Call
                 <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
