@@ -39,7 +39,7 @@ function Home() {
   return (
     <BookingCtx.Provider value={() => setBookingOpen(true)}>
     <div className="min-h-dvh bg-background text-foreground">
-      <Nav />
+      <Nav onBook={() => setBookingOpen(true)} />
       <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />
       <main id="main">
         <Hero />
