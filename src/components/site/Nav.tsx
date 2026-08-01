@@ -10,9 +10,10 @@ const links = [
   { href: "#faq",          label: "FAQ" },
 ];
 
-export function Nav() {
+export function Nav({ onBook }: { onBook?: () => void }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+
 
   useEffect(() => {
     document.documentElement.classList.toggle("menu-open", open);
