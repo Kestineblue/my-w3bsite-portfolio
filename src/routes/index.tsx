@@ -401,7 +401,9 @@ function FAQ() {
 
 /* ---------- CONTACT ---------- */
 function Contact() {
+  const openBooking = useOpenBooking();
   return (
+
     <section id="contact" className="relative border-b border-border bg-primary text-primary-foreground">
       <div className="absolute inset-0 opacity-30 mix-blend-overlay" aria-hidden>
         <div className="h-full w-full" style={{
