@@ -60,7 +60,9 @@ function Home() {
 
 /* ---------- HERO ---------- */
 function Hero() {
-  return (
+  const openBooking = useOpenBooking();
+  return
+
     <section className="relative overflow-hidden border-b border-[#1B1B1B]/40 bg-[#F4011B] pt-24 text-[#E7E7E7]">
       <div className="pointer-events-none absolute inset-0 opacity-30">
         <div className="absolute inset-0" style={{ backgroundImage: "linear-gradient(to right, rgba(231,231,231,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(231,231,231,0.08) 1px, transparent 1px)", backgroundSize: "56px 56px" }} />
