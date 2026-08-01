@@ -72,9 +72,26 @@ export function BookingModal({ open, onClose }: Props) {
       score: evalResult.score,
       answers: JSON.parse(JSON.stringify(a)),
     });
+    if (e) { setSubmitting(false); setError(e.message); return; }
+
+    // Fire-and-forget owner ping; never blocks or fails the submission.
+    try {
+      await notifyWhatsApp({
+        data: {
+          name: a.name, email: a.email, company: a.company || null,
+          service: service.label,
+          budget: `$${a.budget.toLocaleString()}`,
+          timeline: `${a.timelineWeeks} weeks`,
+          verdict: evalResult.verdict,
+          score: evalResult.score,
+          flags: evalResult.flags.map((f) => `[${f.level}] ${f.message}`),
+        },
+      });
+    } catch { /* notification is best-effort */ }
+
     setSubmitting(false);
-    if (e) { setError(e.message); return; }
     setSubmitted(true);
+
   };
 
   if (!open) return null;
