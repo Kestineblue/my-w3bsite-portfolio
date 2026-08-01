@@ -48,12 +48,14 @@ export function Nav({ onBook }: { onBook?: () => void }) {
         </nav>
 
         <div className="flex items-center gap-3">
-          <a
-            href="#contact"
+          <button
+            type="button"
+            onClick={() => (onBook ? onBook() : (window.location.href = "/#contact"))}
             className="glow-cta hidden border border-foreground bg-foreground px-4 py-2 text-[11px] uppercase tracking-[0.2em] text-background transition-all duration-300 hover:border-primary hover:bg-primary hover:text-primary-foreground lg:inline-block"
           >
             Book a Call →
-          </a>
+          </button>
+
           <button onClick={() => setOpen(true)} aria-label="Open menu" className="lg:hidden">
             <Menu className="h-6 w-6" />
           </button>
