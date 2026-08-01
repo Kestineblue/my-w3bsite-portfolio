@@ -433,7 +433,7 @@ function Contact() {
 
         <Reveal delay={0.2}>
           <div className="mt-12 flex flex-wrap gap-3">
-            <button onClick={useOpenBooking()} className="group inline-flex items-center gap-3 border border-primary-foreground bg-primary-foreground px-7 py-5 text-xs uppercase tracking-[0.22em] text-primary transition hover:bg-background hover:text-foreground hover:border-background">
+            <button type="button" onClick={openBooking} className="group inline-flex items-center gap-3 border border-primary-foreground bg-primary-foreground px-7 py-5 text-xs uppercase tracking-[0.22em] text-primary transition hover:bg-background hover:text-foreground hover:border-background">
               <Calendar className="h-4 w-4" /> Book A Call <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
             <a href="mailto:mebunekestine23@gmail.com" className="group inline-flex items-center gap-3 border border-primary-foreground px-7 py-5 text-xs uppercase tracking-[0.22em] text-primary-foreground transition hover:bg-primary-foreground hover:text-primary">
