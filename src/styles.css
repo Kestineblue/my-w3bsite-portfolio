@@ -143,3 +143,14 @@
   text-transform: uppercase;
   font-size: clamp(2rem, 5vw, 4.25rem);
 }
+
+@keyframes dot-pulse {
+  0%, 100% { opacity: 0.25; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-3px); }
+}
+.dot-pulse {
+  animation: dot-pulse 0.9s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dot-pulse { animation-duration: 2s; }
+}
