@@ -142,7 +142,9 @@ function Marquee() {
 
 /* ---------- ABOUT ME (bio + capabilities) ---------- */
 function AboutMe() {
+  const openBooking = useOpenBooking();
   return (
+
     <section id="about" className="border-b border-border bg-surface">
       <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32">
         <SectionLabel id="SECTION 01" right="WHO · WHY · WHAT / CAPABILITIES">About Me</SectionLabel>
