@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { X, ArrowRight, ArrowLeft, Check, AlertTriangle, ShieldAlert, Loader2, Lock } from "lucide-react";
+import { X, ArrowRight, ArrowLeft, Check, AlertTriangle, ShieldAlert, Lock } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { DotLoader } from "@/components/site/DotLoader";
+import { notifyWhatsApp } from "@/lib/booking/notify.functions";
 import {
   SERVICES, evaluate,
   type BookingAnswers, type Eligibility, type ServiceKey,
 } from "@/lib/booking/eligibility";
+
 
 type Props = { open: boolean; onClose: () => void };
 
