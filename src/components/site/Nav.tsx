@@ -76,9 +76,14 @@ export function Nav({ onBook }: { onBook?: () => void }) {
                   {l.label}
                 </a>
               ))}
-              <a href="#contact" onClick={() => setOpen(false)} className="glow-cta mt-8 inline-block w-fit border border-primary bg-primary px-5 py-3 text-xs uppercase tracking-[0.2em] text-primary-foreground transition-all duration-300">
+              <button
+                type="button"
+                onClick={() => { setOpen(false); onBook ? onBook() : (window.location.href = "/#contact"); }}
+                className="glow-cta mt-8 inline-block w-fit border border-primary bg-primary px-5 py-3 text-xs uppercase tracking-[0.2em] text-primary-foreground transition-all duration-300"
+              >
                 Book a Call →
-              </a>
+              </button>
+
             </nav>
           </div>
         </div>
