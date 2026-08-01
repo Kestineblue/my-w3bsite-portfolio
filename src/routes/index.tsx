@@ -356,9 +356,10 @@ function Content() {
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-6 border-t border-border pt-8">
           <p className="max-w-xl text-sm text-muted-foreground">A YouTube channel documenting the design, engineering and shipping of real projects. New episodes drop monthly.</p>
-          <a href="#contact" className="inline-flex items-center gap-3 border border-foreground px-5 py-3 text-[11px] uppercase tracking-[0.22em] hover:bg-foreground hover:text-background">
+          <a href="https://www.youtube.com/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 border border-foreground px-5 py-3 text-[11px] uppercase tracking-[0.22em] hover:bg-foreground hover:text-background">
             See Channel <ArrowUpRight className="h-4 w-4" />
           </a>
+
         </div>
       </div>
     </section>
