@@ -61,7 +61,8 @@ function Home() {
 /* ---------- HERO ---------- */
 function Hero() {
   const openBooking = useOpenBooking();
-  return
+  return (
+
 
     <section className="relative overflow-hidden border-b border-[#1B1B1B]/40 bg-[#F4011B] pt-24 text-[#E7E7E7]">
       <div className="pointer-events-none absolute inset-0 opacity-30">
