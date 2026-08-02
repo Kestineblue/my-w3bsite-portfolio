@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, ArrowRight, Plus, Mail, Calendar, Play } from "lucide-react";
-import { createContext, useContext, useState } from "react";
+import { useState } from "react";
 import portrait from "../assets/portrait.jpg";
 import { Nav } from "../components/site/Nav";
 import { SectionLabel } from "../components/site/SectionLabel";
@@ -13,8 +13,6 @@ import {
   capabilities, projects, results, process, faqs,
 } from "../lib/site-data";
 
-const BookingCtx = createContext<() => void>(() => {});
-export const useOpenBooking = () => useContext(BookingCtx);
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -37,30 +35,28 @@ function Tick({ children }: { children: React.ReactNode }) {
 function Home() {
   const [bookingOpen, setBookingOpen] = useState(false);
   return (
-    <BookingCtx.Provider value={() => setBookingOpen(true)}>
     <div className="min-h-dvh bg-background text-foreground">
       <Nav onBook={() => setBookingOpen(true)} />
       <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />
       <main id="main">
-        <Hero />
+        <Hero onBook={() => setBookingOpen(true)} />
         <Marquee />
         <SelectedWork />
-        <AboutMe />
+        <AboutMe onBook={() => setBookingOpen(true)} />
         <Process />
         <Results />
         <Content />
         <FAQ />
-        <Contact />
+        <Contact onBook={() => setBookingOpen(true)} />
       </main>
       <Footer />
     </div>
-    </BookingCtx.Provider>
   );
 }
 
 /* ---------- HERO ---------- */
-function Hero() {
-  const openBooking = useOpenBooking();
+function Hero({ onBook }: { onBook: () => void }) {
+  const openBooking = onBook;
   return (
     <section className="relative overflow-hidden border-b border-[#1B1B1B]/40 bg-[#F4011B] pt-24 text-[#E7E7E7]">
 
@@ -141,8 +137,8 @@ function Marquee() {
 }
 
 /* ---------- ABOUT ME (bio + capabilities) ---------- */
-function AboutMe() {
-  const openBooking = useOpenBooking();
+function AboutMe({ onBook }: { onBook: () => void }) {
+  const openBooking = onBook;
   return (
 
     <section id="about" className="border-b border-border bg-surface">
@@ -401,8 +397,8 @@ function FAQ() {
 }
 
 /* ---------- CONTACT ---------- */
-function Contact() {
-  const openBooking = useOpenBooking();
+function Contact({ onBook }: { onBook: () => void }) {
+  const openBooking = onBook;
   return (
 
     <section id="contact" className="relative border-b border-border bg-primary text-primary-foreground">
