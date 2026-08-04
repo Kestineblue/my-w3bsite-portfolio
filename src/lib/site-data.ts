@@ -15,7 +15,7 @@ export const projects = [
 export const results = [
   { value: "20+",  label: "Brands Created" },
   { value: "50+",  label: "Design Deliverables" },
-  { value: "10+",  label: "Software Projects" },
+  { value: "6+",  label: "Software Projects" },
   { value: "100%", label: "Custom Solutions" },
 ];
 
