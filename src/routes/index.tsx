@@ -81,9 +81,9 @@ function Hero({ onBook }: { onBook: () => void }) {
             as="h1"
             className="display-xl mt-10 text-[#E7E7E7]"
             lines={[
-              "Building Brands.",
-              "Designing Systems.",
-              <span className="text-[#1B1B1B]">Shipping Software.</span>,
+              "BUILDING SOFTWARES.",
+              "CRAFTING BRANDS.",
+              <span className="text-[#1B1B1B]">THROUGH SYSTEMS.</span>,
             ]}
             stagger={0.12}
           />
@@ -95,8 +95,8 @@ function Hero({ onBook }: { onBook: () => void }) {
             stagger={0.06}
             duration={0.7}
             lines={[
-              "Brands, products and software —",
-              "designed, built and shipped with care.",
+              "Softwares, products and brands —",
+              "designed, built and shipped with\u00a0 .",
             ]}
           />
 
@@ -121,7 +121,7 @@ function Hero({ onBook }: { onBook: () => void }) {
 }
 
 function Marquee() {
-  const items = ["NOTEWORTHY DEV", "BRAND IDENTITY", "MOTION GRAPHICS", "WEB DEVELOPMENT", "SOFTWARE ENGINEERING", "MOBILE APPS", "NOTEWORTHY DESIGNER"];
+  const items = ["NOTEWORTHY DEV", "BRAND IDENTITY", "\n", "WEB DEVELOPMENT", "SOFTWARE ENGINEERING", "MOBILE APPS", "NOTEWORTHY DESIGNER"];
   return (
     <div className="overflow-hidden border-b border-border bg-foreground py-3 text-background">
       <div className="flex animate-[scroll_38s_linear_infinite] gap-12 whitespace-nowrap [--gap:3rem] [animation-direction:normal]">
@@ -159,9 +159,9 @@ function AboutMe({ onBook }: { onBook: () => void }) {
               </div>
               <p className="font-display text-xs uppercase tracking-[0.22em] text-muted-foreground">Personal practice</p>
               <p className="display-lg">Kestine Andrew's</p>
-              <p className="text-sm text-muted-foreground">Designer and engineer. I build brands and software for founders and studios.</p>
+              <p className="text-sm text-muted-foreground">Engineer and designer. I build softwares,brands and websites for small and established businesses.</p>
               <ul className="space-y-2 border-t border-border pt-6 text-sm">
-                <li className="flex justify-between"><span className="tick-label">Discipline</span> <span>Design + Engineering</span></li>
+                <li className="flex justify-between"><span className="tick-label">Discipline</span> <span>Engineering + Design</span></li>
                 <li className="flex justify-between"><span className="tick-label">Modus</span> <span>Systems Thinking</span></li>
                 <li className="flex justify-between"><span className="tick-label">Bias</span> <span>Execution</span></li>
               </ul>
@@ -171,13 +171,19 @@ function AboutMe({ onBook }: { onBook: () => void }) {
           <Reveal delay={0.1}>
             <div className="space-y-8 text-base leading-relaxed text-muted-foreground sm:text-lg">
               <p className="display-lg !text-[clamp(2rem,4.5vw,4rem)] !leading-[0.98] text-foreground">
-                I treat every project like infrastructure.
-                <span className="text-muted-foreground"> Strategy first. Systems always. Shipped with discipline.</span>
+                EVERY PROJECT FOLLOWS 3 STEPS.
+                <span className="text-muted-foreground">&nbsp;DISCOVERY FIRST. THEN STRATEGY. AND EXECUTION.</span>
               </p>
-              <p>I build brands that earn trust and software that compounds value. The work is precise because the process is.</p>
-              <p><span className="text-foreground">Design taught me systems.</span> Grids, hierarchy, repetition. Restraint reading as confidence.</p>
-              <p><span className="text-foreground">Code extended them.</span> Components became my typography; architecture became my layout.</p>
-              <p className="border-l-2 border-primary pl-5 text-foreground">Detail. Discipline. Execution. Every project.</p>
+              <p>I build value driven brands with unique personalities and softwares with guaranteed results, user satisfaction and security. My work is precise because my process is.</p>
+              <p>
+                <span className="text-foreground">Design taught me the power of frameworks.</span>&nbsp;From client discovery&nbsp;
+                call, to project strategy and Careful execution. this ensures&nbsp;
+                value driven results and costumer satisfaction.
+              </p>
+              <p>
+                <span className="text-foreground">Building software has shown me.</span>&nbsp;your product is only as good as the user says it is,which is why i make sure to pick the right technologies and frameworks before building, prioritize security, make sure the platform is built to scale.
+              </p>
+              <p className="border-l-2 border-primary pl-5 text-foreground">Detail. Strategy. Execution. For every project.</p>
             </div>
           </Reveal>
         </div>
@@ -423,8 +429,9 @@ function Contact({ onBook }: { onBook: () => void }) {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <p className="mt-10 max-w-xl text-base text-primary-foreground/85 sm:text-lg">
-            Tell me what you want to build. Every project starts with a conversation.
+          <p className="mt-10 max-w-xl text-base text-primary-foreground/85 sm:text-lg whitespace-pre-line">
+            Have a project?, reach out below let's talk.
+            {"\n"}You're an enquiry away from your dream product/brand
           </p>
         </Reveal>
 
