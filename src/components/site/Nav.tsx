@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import wordmark from "../../assets/wordmark.png.asset.json";
@@ -13,6 +13,14 @@ const links = [
 export function Nav({ onBook }: { onBook?: () => void }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isHome = pathname === "/";
+  const hrefFor = (hash: string) => (isHome ? hash : `/${hash}`);
+  const goBook = () => {
+    if (isHome && onBook) onBook();
+    else window.location.href = "/?book=1";
+  };
+
 
 
   useEffect(() => {
@@ -40,7 +48,7 @@ export function Nav({ onBook }: { onBook?: () => void }) {
 
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-foreground">
+            <a key={l.href} href={hrefFor(l.href)} className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-foreground">
               {l.label}
             </a>
           ))}
@@ -49,7 +57,7 @@ export function Nav({ onBook }: { onBook?: () => void }) {
         <div className="flex items-center gap-3">
           <button
             type="button"
-            onClick={() => (onBook ? onBook() : (window.location.href = "/#contact"))}
+            onClick={goBook}
             className="glow-cta hidden border border-foreground bg-foreground px-4 py-2 text-[11px] uppercase tracking-[0.2em] text-background transition-all duration-300 hover:border-primary hover:bg-primary hover:text-primary-foreground lg:inline-block"
           >
             Book a Call →
@@ -71,13 +79,13 @@ export function Nav({ onBook }: { onBook?: () => void }) {
             </div>
             <nav className="mx-auto mt-6 flex max-w-[1400px] flex-col px-5 pb-12">
               {links.map((l) => (
-                <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="border-b border-border py-5 font-display text-2xl uppercase tracking-tight">
+                <a key={l.href} href={hrefFor(l.href)} onClick={() => setOpen(false)} className="border-b border-border py-5 font-display text-2xl uppercase tracking-tight">
                   {l.label}
                 </a>
               ))}
               <button
                 type="button"
-                onClick={() => { setOpen(false); onBook ? onBook() : (window.location.href = "/#contact"); }}
+                onClick={() => { setOpen(false); goBook(); }}
                 className="glow-cta mt-8 inline-block w-fit border border-primary bg-primary px-5 py-3 text-xs uppercase tracking-[0.2em] text-primary-foreground transition-all duration-300"
               >
                 Book a Call →
