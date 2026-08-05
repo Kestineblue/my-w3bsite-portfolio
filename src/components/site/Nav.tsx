@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import wordmark from "../../assets/wordmark.png.asset.json";
@@ -13,6 +13,14 @@ const links = [
 export function Nav({ onBook }: { onBook?: () => void }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isHome = pathname === "/";
+  const hrefFor = (hash: string) => (isHome ? hash : `/${hash}`);
+  const goBook = () => {
+    if (isHome && onBook) onBook();
+    else window.location.href = "/?book=1";
+  };
+
 
 
   useEffect(() => {
