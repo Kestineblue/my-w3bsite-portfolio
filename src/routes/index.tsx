@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, ArrowRight, Plus, Mail, Calendar, Play } from "lucide-react";
 import { useState } from "react";
 import portrait from "../assets/portrait.jpg";
+import wordmark from "../assets/wordmark.png.asset.json";
 import { Nav } from "../components/site/Nav";
 import { SectionLabel } from "../components/site/SectionLabel";
 import { Reveal } from "../components/site/Reveal";
