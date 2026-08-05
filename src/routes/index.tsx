@@ -470,7 +470,7 @@ function Footer() {
     <footer className="bg-background">
       <div className="mx-auto grid max-w-[1400px] gap-10 px-5 py-12 sm:px-8 sm:grid-cols-[2fr_1fr_1fr_1fr]">
         <div>
-          <img src={wordmark.url} alt="Kestine Andrew's" className="h-9 w-auto object-contain dark:invert-0 invert" />
+          <img src={wordmark.url} alt="Kestine Andrew's" className="h-9 w-auto object-contain" />
           <p className="mt-4 max-w-sm text-xs text-muted-foreground">A personal practice. Project-centered design and engineering.</p>
         </div>
         <div>
