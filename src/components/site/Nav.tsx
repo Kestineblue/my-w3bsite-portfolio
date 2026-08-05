@@ -34,9 +34,8 @@ export function Nav({ onBook }: { onBook?: () => void }) {
       }`}
     >
       <div className="mx-auto flex h-14 max-w-[1400px] items-center justify-between px-5 sm:px-8">
-        <Link to="/" className="group flex items-center gap-3" aria-label="Kestine Andrew's — Home">
-          <img src={logo} alt="Kestine Andrew's logo" className="h-8 w-8 object-contain" />
-          <span className="font-display text-sm font-bold uppercase tracking-wider">Kestine Andrew's</span>
+        <Link to="/" className="group flex items-center" aria-label="Kestine Andrew's — Home">
+          <img src={wordmark.url} alt="Kestine Andrew's" className="h-8 w-auto object-contain" />
         </Link>
 
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
