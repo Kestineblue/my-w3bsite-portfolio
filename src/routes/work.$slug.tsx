@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound, useSearch } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Nav } from "../components/site/Nav";
 import { SectionLabel } from "../components/site/SectionLabel";
