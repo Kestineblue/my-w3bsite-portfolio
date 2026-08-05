@@ -48,7 +48,7 @@ export function Nav({ onBook }: { onBook?: () => void }) {
 
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-foreground">
+            <a key={l.href} href={hrefFor(l.href)} className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-foreground">
               {l.label}
             </a>
           ))}
