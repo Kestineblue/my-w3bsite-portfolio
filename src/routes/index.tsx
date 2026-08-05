@@ -33,7 +33,8 @@ function Tick({ children }: { children: React.ReactNode }) {
 }
 
 function Home() {
-  const [bookingOpen, setBookingOpen] = useState(false);
+  const search = useSearch({ from: "/" });
+  const [bookingOpen, setBookingOpen] = useState(search.book === "1");
   return (
     <div className="min-h-dvh bg-background text-foreground">
       <Nav onBook={() => setBookingOpen(true)} />
