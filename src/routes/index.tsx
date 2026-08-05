@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, ArrowRight, Plus, Mail, Calendar, Play } from "lucide-react";
 import { useState } from "react";
 import portrait from "../assets/portrait.jpg";
+import wordmark from "../assets/wordmark.png.asset.json";
 import { Nav } from "../components/site/Nav";
 import { SectionLabel } from "../components/site/SectionLabel";
 import { Reveal } from "../components/site/Reveal";
@@ -470,10 +471,7 @@ function Footer() {
     <footer className="bg-background">
       <div className="mx-auto grid max-w-[1400px] gap-10 px-5 py-12 sm:px-8 sm:grid-cols-[2fr_1fr_1fr_1fr]">
         <div>
-          <div className="flex items-center gap-3">
-            <span className="grid h-7 w-7 place-items-center bg-primary text-[10px] font-bold text-primary-foreground">K</span>
-            <span className="font-display text-sm font-bold uppercase tracking-wider">Kestine Andrew's</span>
-          </div>
+          <img src={wordmark.url} alt="Kestine Andrew's" className="h-9 w-auto object-contain" />
           <p className="mt-4 max-w-sm text-xs text-muted-foreground">A personal practice. Project-centered design and engineering.</p>
         </div>
         <div>
