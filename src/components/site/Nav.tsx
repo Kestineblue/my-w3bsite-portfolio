@@ -79,13 +79,13 @@ export function Nav({ onBook }: { onBook?: () => void }) {
             </div>
             <nav className="mx-auto mt-6 flex max-w-[1400px] flex-col px-5 pb-12">
               {links.map((l) => (
-                <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="border-b border-border py-5 font-display text-2xl uppercase tracking-tight">
+                <a key={l.href} href={hrefFor(l.href)} onClick={() => setOpen(false)} className="border-b border-border py-5 font-display text-2xl uppercase tracking-tight">
                   {l.label}
                 </a>
               ))}
               <button
                 type="button"
-                onClick={() => { setOpen(false); onBook ? onBook() : (window.location.href = "/#contact"); }}
+                onClick={() => { setOpen(false); goBook(); }}
                 className="glow-cta mt-8 inline-block w-fit border border-primary bg-primary px-5 py-3 text-xs uppercase tracking-[0.2em] text-primary-foreground transition-all duration-300"
               >
                 Book a Call →
