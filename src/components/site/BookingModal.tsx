@@ -4,10 +4,12 @@ import { X, ArrowRight, ArrowLeft, Check, AlertTriangle, ShieldAlert, Lock } fro
 import { supabase } from "@/integrations/supabase/client";
 import { DotLoader } from "@/components/site/DotLoader";
 import { notifyWhatsApp } from "@/lib/booking/notify.functions";
+import formLogo from "@/assets/form-logo.png.asset.json";
 import {
   SERVICES, evaluate,
   type BookingAnswers, type Eligibility, type ServiceKey,
 } from "@/lib/booking/eligibility";
+
 
 
 type Props = { open: boolean; onClose: () => void };
