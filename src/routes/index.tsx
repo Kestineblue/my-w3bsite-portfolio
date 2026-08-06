@@ -1,5 +1,5 @@
-import { Link, useSearch } from "@tanstack/react-router";
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
+
 import { ArrowUpRight, ArrowRight, Plus, Mail, Calendar, Play } from "lucide-react";
 import { useState } from "react";
 import portrait from "../assets/portrait.jpg";
@@ -34,8 +34,9 @@ function Tick({ children }: { children: React.ReactNode }) {
 }
 
 function Home() {
-  const search = useSearch({ from: "/" });
+  const search = Route.useSearch();
   const [bookingOpen, setBookingOpen] = useState(search.book === "1");
+
   return (
     <div className="min-h-dvh bg-background text-foreground">
       <Nav onBook={() => setBookingOpen(true)} />
