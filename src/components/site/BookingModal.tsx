@@ -108,7 +108,7 @@ export function BookingModal({ open, onClose }: Props) {
         {/* Header */}
         <div className="flex items-center justify-between border-b border-border px-6 py-4">
           <div className="flex items-center gap-3">
-            <span className="grid h-6 w-6 place-items-center bg-primary text-[10px] font-bold text-primary-foreground">K</span>
+            <img src={formLogo.url} alt="Kestine Andrew's" className="h-8 w-auto" />
             <div>
               <p className="tick-label">[ INTAKE / DISCOVERY ]</p>
               <p className="font-display text-xs uppercase tracking-[0.22em]">Book A Call</p>
@@ -116,6 +116,7 @@ export function BookingModal({ open, onClose }: Props) {
           </div>
           <button onClick={onClose} aria-label="Close" className="p-1 text-muted-foreground hover:text-foreground"><X className="h-5 w-5" /></button>
         </div>
+
 
         {/* Progress */}
         {!submitted && !result && (
