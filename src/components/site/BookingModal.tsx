@@ -99,7 +99,13 @@ export function BookingModal({ open, onClose }: Props) {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[2000] flex items-stretch justify-center overflow-y-auto bg-[#1B1B1B]/90 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div
+      className="fixed inset-0 z-[2000] flex items-stretch justify-center overflow-y-auto bg-[#1B1B1B]/90 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="intake-title"
+      onKeyDown={(e) => { if (e.key === "Escape") onClose(); }}
+    >
       <motion.div
         initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
@@ -111,7 +117,7 @@ export function BookingModal({ open, onClose }: Props) {
             <img src={formLogo.url} alt="Kestine Andrew's" className="h-8 w-auto" />
             <div>
               <p className="tick-label">[ INTAKE / DISCOVERY ]</p>
-              <p className="font-display text-xs uppercase tracking-[0.22em]">Book A Call</p>
+              <p id="intake-title" className="font-display text-xs uppercase tracking-[0.22em]">Book A Call</p>
             </div>
           </div>
           <button onClick={onClose} aria-label="Close" className="p-1 text-muted-foreground hover:text-foreground"><X className="h-5 w-5" /></button>

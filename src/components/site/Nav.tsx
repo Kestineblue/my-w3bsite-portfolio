@@ -29,6 +29,13 @@ export function Nav({ onBook }: { onBook?: () => void }) {
   }, [open]);
 
   useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -41,6 +48,12 @@ export function Nav({ onBook }: { onBook?: () => void }) {
         scrolled ? "border-border bg-background/95" : "border-transparent bg-transparent"
       }`}
     >
+      <a
+        href={isHome ? "#main" : "/#main"}
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[1002] focus:border focus:border-foreground focus:bg-background focus:px-4 focus:py-2 focus:text-[11px] focus:uppercase focus:tracking-[0.2em] focus:text-foreground"
+      >
+        Skip to content
+      </a>
       <div className="mx-auto flex h-14 max-w-[1400px] items-center justify-between px-5 sm:px-8">
         <Link to="/" className="group flex items-center" aria-label="Kestine Andrew's — Home">
           <img src={wordmark.url} alt="Kestine Andrew's" className="h-8 w-auto object-contain" />
@@ -63,21 +76,28 @@ export function Nav({ onBook }: { onBook?: () => void }) {
             Book a Call →
           </button>
 
-          <button onClick={() => setOpen(true)} aria-label="Open menu" className="lg:hidden">
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label="Open menu"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center lg:hidden"
+          >
             <Menu className="h-6 w-6" />
           </button>
         </div>
       </div>
 
       {open && (
-        <div className="fixed inset-0 z-[1001] overscroll-contain overflow-y-auto bg-background text-foreground shadow-2xl">
+        <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" className="fixed inset-0 z-[1001] overscroll-contain overflow-y-auto bg-background text-foreground shadow-2xl">
           <div className="fixed inset-0 bg-background/95" aria-hidden />
           <div className="relative min-h-dvh">
             <div className="mx-auto flex h-14 max-w-[1400px] items-center justify-between px-5">
               <span className="font-display text-sm font-bold uppercase tracking-wider">Menu</span>
-              <button onClick={() => setOpen(false)} aria-label="Close menu"><X className="h-6 w-6" /></button>
+              <button type="button" autoFocus onClick={() => setOpen(false)} aria-label="Close menu" className="inline-flex min-h-11 min-w-11 items-center justify-center"><X className="h-6 w-6" /></button>
             </div>
-            <nav className="mx-auto mt-6 flex max-w-[1400px] flex-col px-5 pb-12">
+            <nav aria-label="Mobile" className="mx-auto mt-6 flex max-w-[1400px] flex-col px-5 pb-12">
               {links.map((l) => (
                 <a key={l.href} href={hrefFor(l.href)} onClick={() => setOpen(false)} className="border-b border-border py-5 font-display text-2xl uppercase tracking-tight">
                   {l.label}

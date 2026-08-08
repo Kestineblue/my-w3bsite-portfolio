@@ -171,12 +171,38 @@ function AdminPage() {
           ))}
         </div>
 
-        {error && <p className="mt-6 text-xs text-primary">Error: {error}. If this says permission denied, sign out and sign in again to claim admin.</p>}
+        {error && (
+          <div className="mt-6 border border-primary p-4">
+            <p className="text-xs text-primary">Error: {error}</p>
+            <p className="mt-1 text-xs text-muted-foreground">If this says permission denied, sign out and sign in again to claim admin.</p>
+            <button
+              onClick={() => { setError(null); setRows(null); load(); }}
+              className="mt-3 border border-border px-4 py-2 text-[11px] uppercase tracking-[0.22em] hover:border-foreground"
+            >
+              Retry
+            </button>
+          </div>
+        )}
 
         {!rows ? (
-          <div className="mt-16"><DotLoader label="Loading bookings" /></div>
+          <div className="mt-16" role="status" aria-live="polite"><DotLoader label="Loading bookings" /></div>
         ) : filtered.length === 0 ? (
-          <p className="mt-16 text-sm text-muted-foreground">No bookings yet.</p>
+          <div className="mt-16 border border-dashed border-border p-8 text-center">
+            <p className="tick-label">[ EMPTY ]</p>
+            <p className="mt-3 text-sm text-muted-foreground">
+              {rows.length === 0
+                ? "No bookings yet. Enquiries from the intake form will land here."
+                : "No bookings match these filters."}
+            </p>
+            {rows.length > 0 && (
+              <button
+                onClick={() => { setFilter("all"); setStatusFilter("all"); }}
+                className="mt-4 border border-border px-4 py-2 text-[11px] uppercase tracking-[0.22em] hover:border-foreground"
+              >
+                Clear filters
+              </button>
+            )}
+          </div>
         ) : (
           <div className="mt-8 grid gap-3">
             {filtered.map((b) => {

@@ -14,7 +14,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-dvh items-center justify-center bg-background blueprint px-4">
+    <main className="flex min-h-dvh items-center justify-center bg-background blueprint px-4">
       <div className="max-w-md text-center">
         <p className="tick-label">[ ERROR / 404 ]</p>
         <h1 className="display-xl mt-4 text-foreground">404</h1>
@@ -28,7 +28,7 @@ function NotFoundComponent() {
           ← Return Home
         </Link>
       </div>
-    </div>
+    </main>
   );
 }
 

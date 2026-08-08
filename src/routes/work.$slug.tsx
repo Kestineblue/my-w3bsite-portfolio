@@ -23,7 +23,10 @@ export const Route = createFileRoute("/work/$slug")({
     links: [{ rel: "canonical", href: `/work/${params.slug}` }],
   }),
   notFoundComponent: () => (
-    <div className="min-h-dvh bg-background"><Nav /><div className="mx-auto max-w-[1400px] px-8 pt-40 text-center"><p className="tick-label">[ NOT FOUND ]</p><h1 className="display-xl mt-4">Case Study Missing</h1><Link to="/" className="mt-8 inline-block border border-foreground px-6 py-3 text-xs uppercase tracking-[0.2em]">← Return Home</Link></div></div>
+    <div className="min-h-dvh bg-background"><Nav /><main className="mx-auto max-w-[1400px] px-8 pt-40 text-center"><p className="tick-label">[ NOT FOUND ]</p><h1 className="display-xl mt-4">Case Study Missing</h1><p className="mt-4 text-sm text-muted-foreground">This project doesn't exist or has been retired.</p><Link to="/" className="mt-8 inline-block border border-foreground px-6 py-3 text-xs uppercase tracking-[0.2em]">← Return Home</Link></main></div>
+  ),
+  errorComponent: () => (
+    <div className="min-h-dvh bg-background"><Nav /><main className="mx-auto max-w-[1400px] px-8 pt-40 text-center"><p className="tick-label">[ SYSTEM / FAULT ]</p><h1 className="display-xl mt-4">Case Study Failed To Load</h1><Link to="/" className="mt-8 inline-block border border-foreground px-6 py-3 text-xs uppercase tracking-[0.2em]">← Return Home</Link></main></div>
   ),
   component: CaseStudy,
 });
