@@ -76,10 +76,16 @@ export function Nav({ onBook }: { onBook?: () => void }) {
             Book a Call →
           </button>
 
-          <button onClick={() => setOpen(true)} aria-label="Open menu" className="lg:hidden">
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label="Open menu"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center lg:hidden"
+          >
             <Menu className="h-6 w-6" />
           </button>
-        </div>
       </div>
 
       {open && (
