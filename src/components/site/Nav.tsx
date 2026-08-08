@@ -48,6 +48,12 @@ export function Nav({ onBook }: { onBook?: () => void }) {
         scrolled ? "border-border bg-background/95" : "border-transparent bg-transparent"
       }`}
     >
+      <a
+        href={isHome ? "#main" : "/#main"}
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[1002] focus:border focus:border-foreground focus:bg-background focus:px-4 focus:py-2 focus:text-[11px] focus:uppercase focus:tracking-[0.2em] focus:text-foreground"
+      >
+        Skip to content
+      </a>
       <div className="mx-auto flex h-14 max-w-[1400px] items-center justify-between px-5 sm:px-8">
         <Link to="/" className="group flex items-center" aria-label="Kestine Andrew's — Home">
           <img src={wordmark.url} alt="Kestine Andrew's" className="h-8 w-auto object-contain" />
