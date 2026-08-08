@@ -95,9 +95,9 @@ export function Nav({ onBook }: { onBook?: () => void }) {
           <div className="relative min-h-dvh">
             <div className="mx-auto flex h-14 max-w-[1400px] items-center justify-between px-5">
               <span className="font-display text-sm font-bold uppercase tracking-wider">Menu</span>
-              <button onClick={() => setOpen(false)} aria-label="Close menu"><X className="h-6 w-6" /></button>
+              <button type="button" autoFocus onClick={() => setOpen(false)} aria-label="Close menu" className="inline-flex min-h-11 min-w-11 items-center justify-center"><X className="h-6 w-6" /></button>
             </div>
-            <nav className="mx-auto mt-6 flex max-w-[1400px] flex-col px-5 pb-12">
+            <nav aria-label="Mobile" className="mx-auto mt-6 flex max-w-[1400px] flex-col px-5 pb-12">
               {links.map((l) => (
                 <a key={l.href} href={hrefFor(l.href)} onClick={() => setOpen(false)} className="border-b border-border py-5 font-display text-2xl uppercase tracking-tight">
                   {l.label}
