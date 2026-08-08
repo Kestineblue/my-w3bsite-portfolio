@@ -16,6 +16,9 @@ import {
 
 
 export const Route = createFileRoute("/")({
+  validateSearch: (search: Record<string, unknown>): { book?: string } => ({
+    book: typeof search.book === "string" ? search.book : undefined,
+  }),
   head: () => ({
     meta: [
       { title: "Kestine Andrew's — Building Brands, Designing Systems, Shipping Software" },
