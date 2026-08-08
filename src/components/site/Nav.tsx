@@ -86,10 +86,11 @@ export function Nav({ onBook }: { onBook?: () => void }) {
           >
             <Menu className="h-6 w-6" />
           </button>
+        </div>
       </div>
 
       {open && (
-        <div className="fixed inset-0 z-[1001] overscroll-contain overflow-y-auto bg-background text-foreground shadow-2xl">
+        <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" className="fixed inset-0 z-[1001] overscroll-contain overflow-y-auto bg-background text-foreground shadow-2xl">
           <div className="fixed inset-0 bg-background/95" aria-hidden />
           <div className="relative min-h-dvh">
             <div className="mx-auto flex h-14 max-w-[1400px] items-center justify-between px-5">
