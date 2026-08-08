@@ -1,0 +1,295 @@
+================================================================================
+KESTINE ANDREW'S — DJANGO REST BACKEND GUIDE
+Target: Django 5 + Django REST Framework, PostgreSQL, Celery + Redis
+Frontend: React (TanStack Start) currently talking to Lovable Cloud/Supabase
+================================================================================
+
+0. WHY / SCOPE
+--------------------------------------------------------------------------------
+The frontend needs exactly four things from a backend:
+  1. Accept an intake submission (public, unauthenticated, rate-limited).
+  2. Auto-send that submission to the owner via WhatsApp + email.
+  3. Let the owner log in and manage the lead lifecycle (private).
+  4. Let an approved lead see the unlocked contact channels.
+Everything else (case studies, copy) stays static in the frontend.
+
+
+1. PROJECT LAYOUT
+--------------------------------------------------------------------------------
+backend/
+  manage.py
+  config/
+    settings/base.py, dev.py, prod.py
+    urls.py
+    celery.py
+  apps/
+    bookings/   models.py serializers.py views.py urls.py scoring.py tasks.py admin.py
+    accounts/   models.py views.py urls.py            (owner auth, JWT)
+    notify/     whatsapp.py email.py templates/email/*.html
+  requirements.txt
+  .env.example
+
+requirements: django, djangorestframework, djangorestframework-simplejwt,
+django-cors-headers, django-environ, psycopg[binary], celery, redis,
+django-ratelimit, requests, gunicorn, whitenoise, sentry-sdk
+
+
+2. DATABASE MODELS
+--------------------------------------------------------------------------------
+apps/bookings/models.py
+
+class Booking(models.Model):
+    class Status(models.TextChoices):
+        NEW='new'; VIEWED='viewed'; HANDLED='handled'; CONTACTED='contacted'; CLOSED='closed'
+    class Verdict(models.TextChoices):
+        FIT='fit'; ADJUST='adjust'; DECLINED='declined'
+
+    id            = UUIDField(primary_key=True, default=uuid4, editable=False)
+    # identity
+    name          = CharField(max_length=120)
+    email         = EmailField()
+    company       = CharField(max_length=160, blank=True, null=True)
+    # project
+    service       = CharField(max_length=40)          # brand|web|app|software|motion
+    service_label = CharField(max_length=80)
+    budget        = CharField(max_length=40, blank=True, null=True)   # display "$5,000"
+    budget_usd    = PositiveIntegerField(default=0)                   # numeric for filtering
+    timeline      = CharField(max_length=40, blank=True, null=True)   # "8 weeks"
+    timeline_weeks= PositiveSmallIntegerField(default=0)
+    scope         = TextField(blank=True, null=True)
+    # evaluation
+    verdict       = CharField(max_length=10, choices=Verdict.choices)
+    score         = PositiveSmallIntegerField(default=0)
+    red_flags     = ArrayField(TextField(), default=list, blank=True)  # or JSONField
+    answers       = JSONField(default=dict)            # full raw questionnaire
+    # lifecycle
+    status        = CharField(max_length=12, choices=Status.choices, default=Status.NEW)
+    approved      = BooleanField(default=False)
+    access_token  = CharField(max_length=64, unique=True, db_index=True)  # secrets.token_urlsafe
+    created_at    = DateTimeField(auto_now_add=True, db_index=True)
+    viewed_at     = DateTimeField(null=True, blank=True)
+    handled_at    = DateTimeField(null=True, blank=True)
+    contacted_at  = DateTimeField(null=True, blank=True)
+    approved_at   = DateTimeField(null=True, blank=True)
+    # source metadata (spam triage)
+    ip_hash       = CharField(max_length=64, blank=True)   # sha256(ip + SECRET), never raw IP
+    user_agent    = CharField(max_length=300, blank=True)
+    class Meta: ordering = ['-created_at']
+
+class NotificationLog(models.Model):
+    booking   = FK(Booking, related_name='notifications', on_delete=CASCADE)
+    channel   = CharField(choices=[('whatsapp','whatsapp'),('email','email')])
+    status    = CharField(choices=[('queued','queued'),('sent','sent'),('failed','failed')])
+    provider_id = CharField(max_length=120, blank=True)
+    error     = TextField(blank=True)
+    attempts  = PositiveSmallIntegerField(default=0)
+    created_at= DateTimeField(auto_now_add=True)
+
+class ContactChannel(models.Model):     # what an approved lead unlocks
+    kind  = CharField(choices=[('whatsapp',..),('zoom',..),('calendar',..),('email',..)])
+    label = CharField(max_length=80)
+    value = CharField(max_length=300)   # phone / meeting link / cal link
+    active= BooleanField(default=True)
+
+Owner account = Django's default User (is_staff=True). No public registration.
+
+
+3. API ENDPOINTS
+--------------------------------------------------------------------------------
+Base: /api/v1
+
+PUBLIC
+  POST /bookings/
+       Auth: none. Throttle: 5/hour/IP + honeypot field + min-fill-time check.
+       Body: { name, email, company?, service, budget_usd, timeline_weeks,
+               scope?, answers:{...full questionnaire...}, website:"" (honeypot) }
+       Server re-runs scoring (never trust client verdict/score).
+       201 -> { id, verdict, score, flags:[{level,message,fix}], access_token,
+                status:"new", approved:false }
+
+  GET  /bookings/status/<access_token>/
+       Auth: none (token = capability). Lets the lead poll their approval.
+       200 -> { status, approved, verdict, score,
+                channels: [] | [{kind,label,value}]  # only when approved=true }
+
+  GET  /health/            -> {"ok":true}
+
+OWNER (JWT, IsAdminUser)
+  POST /auth/token/                 {email,password} -> {access, refresh}
+  POST /auth/token/refresh/         {refresh} -> {access}
+  POST /auth/logout/                blacklist refresh
+  GET  /auth/me/                    -> {id,email,is_staff}
+
+  GET   /bookings/                  ?status=&verdict=&approved=&q=&ordering=-created_at&page=
+                                    -> paginated list (list serializer, no answers blob)
+  GET   /bookings/<id>/             -> full detail; sets viewed_at on first read
+  PATCH /bookings/<id>/             { status?, approved?, notes? }
+                                    setting status stamps handled_at/contacted_at;
+                                    approved=true stamps approved_at and fires
+                                    the "you're approved" email to the lead.
+  POST  /bookings/<id>/resend-notification/  { channel: "whatsapp"|"email" }
+  DELETE/bookings/<id>/
+  GET   /bookings/stats/            -> {total, by_status:{}, by_verdict:{}, this_week}
+  GET   /channels/  POST /channels/  PATCH /channels/<id>/   (manage unlock values)
+
+WEBHOOK
+  POST /webhooks/whatsapp/   Meta delivery/status callbacks.
+       GET on same path answers the hub.challenge verification.
+       Verify X-Hub-Signature-256 HMAC-SHA256 over the RAW body before parsing.
+
+
+4. SCORING (server-side mirror of src/lib/booking/eligibility.ts)
+--------------------------------------------------------------------------------
+apps/bookings/scoring.py — port the same rules so the client can't fake a "fit":
+  SERVICES = {"brand":(500,3), "web":(3000,4), "app":(5000,12),
+              "software":(5000,12), "motion":(500,3)}   # (min_budget, min_weeks)
+  start at 100; crypto -100 (red), trial/spec -60 (red), no-upfront -50 (red),
+  maybe-upfront -15 (amber), budget < floor -> scaled penalty (red if <60% of floor),
+  timeline < min weeks -> red, no brief -> amber, thin problem statement -> amber.
+  verdict: score >= 75 -> fit ; 45–74 -> adjust ; < 45 -> declined.
+Keep one source of truth: export the constants to a JSON file the frontend also
+imports, or accept a small duplication and cover it with tests on both sides.
+
+
+5. AUTO-SEND: WHATSAPP + EMAIL
+--------------------------------------------------------------------------------
+Trigger: in the create view, after the DB commit —
+    transaction.on_commit(lambda: notify_owner.delay(str(booking.id)))
+Never call the provider inline; a provider outage must not fail the submission.
+
+apps/bookings/tasks.py
+  @shared_task(bind=True, autoretry_for=(RequestException,), retry_backoff=True,
+               retry_kwargs={'max_retries':5}, acks_late=True)
+  def notify_owner(self, booking_id): ...
+      builds the summary, calls whatsapp.send_owner(...) and email.send_owner(...),
+      writes a NotificationLog row per channel (idempotent: skip if a 'sent' log
+      already exists for that booking+channel).
+
+WhatsApp (Meta Cloud API)
+  POST https://graph.facebook.com/v20.0/{WHATSAPP_PHONE_NUMBER_ID}/messages
+  Headers: Authorization: Bearer {WHATSAPP_TOKEN}, Content-Type: application/json
+  IMPORTANT: outside a 24h customer-service window Meta only delivers *template*
+  messages. Pre-approve a template named `new_booking` with body variables, then:
+    {"messaging_product":"whatsapp","to":"237680266954","type":"template",
+     "template":{"name":"new_booking","language":{"code":"en"},
+       "components":[{"type":"body","parameters":[
+         {"type":"text","text":"<name>"},{"type":"text","text":"<service>"},
+         {"type":"text","text":"<budget> / <timeline>"},
+         {"type":"text","text":"<verdict> <score>/100"}]}]}}
+  Free-form {"type":"text","text":{"body":...}} works only inside the 24h window.
+  Alternative if template approval is a blocker: Twilio WhatsApp
+  (POST /2010-04-01/Accounts/{SID}/Messages.json, form-encoded, To=whatsapp:+237...).
+
+Email (owner notification + lead confirmation + approval email)
+  Use Django's EMAIL_BACKEND with SMTP, or an API provider (Resend/Postmark/SES).
+  Templates in apps/notify/templates/email/:
+    owner_new_booking.html      -> to OWNER_EMAIL, subject "NEW BOOKING · {verdict} · {name}"
+    lead_received.html          -> to the lead, "We got your enquiry"
+    lead_approved.html          -> to the lead on approved=true; contains the
+                                   unlocked channels + link /booking/{access_token}
+    lead_declined.html          -> optional, polite decline
+  Always send text/plain alongside HTML. Set a real From on your own domain +
+  SPF/DKIM, otherwise these land in spam.
+
+Reliability rules
+  - Idempotency: unique-together (booking, channel, status='sent').
+  - Retry with exponential backoff; after max retries mark 'failed' and surface
+    the row in the admin dashboard with a "Resend" button.
+  - Log provider status + body on failure; never log tokens.
+
+
+6. SAFE INTEGRATION WITH THIS FRONTEND
+--------------------------------------------------------------------------------
+6.1 Config
+  Frontend .env:  VITE_API_BASE_URL=https://api.yourdomain.com/api/v1
+  Never put Django secrets in the frontend. Only the base URL is public.
+
+6.2 CORS / CSRF
+  CORS_ALLOWED_ORIGINS = ["https://yourdomain.com", "http://localhost:8080"]
+  CORS_ALLOW_CREDENTIALS = True only if you use cookie auth.
+  Recommended: JWT in memory + refresh token in an HttpOnly, Secure, SameSite=Lax
+  cookie. If you use cookies for auth you must also send X-CSRFToken on writes.
+  Simpler alternative: access+refresh in memory, re-login on reload.
+
+6.3 Replace the current calls
+  In src/components/site/BookingModal.tsx, swap the
+  `supabase.from("bookings").insert(...)` + `notifyWhatsApp(...)` block for one
+  POST to /bookings/. Do it through a TanStack server function
+  (src/lib/booking/booking.functions.ts) so the browser never holds API creds and
+  the request is same-origin:
+
+    export const submitBooking = createServerFn({ method: "POST" })
+      .inputValidator((d: BookingPayload) => d)
+      .handler(async ({ data }) => {
+        const res = await fetch(`${process.env["API_BASE_URL"]}/bookings/`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json",
+                     "X-Internal-Key": process.env["INTERNAL_API_KEY"]! },
+          body: JSON.stringify(data),
+        });
+        if (!res.ok) throw new Error(await res.text());
+        return res.json();   // { id, verdict, score, flags, access_token }
+      });
+
+  Django then trusts X-Internal-Key (a shared secret, compared with
+  hmac.compare_digest) for server-to-server calls and can throttle anonymous
+  browser calls harder. Store the returned access_token in localStorage so the
+  lead can re-check approval later at /booking/<token>.
+
+  For /admin: replace the Supabase queries with fetch + Authorization: Bearer.
+  Keep the route under _authenticated and add a small auth client
+  (src/lib/api/client.ts) that refreshes the token on 401 and retries once.
+
+6.4 Validation & abuse control
+  - Validate everything again in DRF serializers (max lengths, email, budget
+    bounds 0..10_000_000, timeline 0..260, answers size cap ~32KB).
+  - Honeypot field `website` must be empty; reject if the form was filled in <3s.
+  - django-ratelimit: 5/h per IP on POST /bookings/, 10/m on /auth/token/.
+  - Strip HTML from all free-text before rendering it into email templates.
+  - Store ip_hash, never the raw IP.
+
+6.5 Security checklist
+  DEBUG=False, ALLOWED_HOSTS set, SECURE_SSL_REDIRECT, HSTS, secure cookies,
+  SECRET_KEY from env, DB user with least privilege, admin at a non-default path,
+  Sentry for errors, structured logging with token redaction, daily DB backups.
+
+
+7. ENVIRONMENT VARIABLES
+--------------------------------------------------------------------------------
+  DJANGO_SECRET_KEY=            DJANGO_DEBUG=False
+  DATABASE_URL=postgres://...   REDIS_URL=redis://...
+  ALLOWED_HOSTS=api.yourdomain.com
+  CORS_ALLOWED_ORIGINS=https://yourdomain.com
+  INTERNAL_API_KEY=             (shared with the frontend server runtime)
+  OWNER_EMAIL=mebunekestine23@gmail.com
+  WHATSAPP_TOKEN=               WHATSAPP_PHONE_NUMBER_ID=
+  WHATSAPP_TO=237680266954      WHATSAPP_TEMPLATE=new_booking
+  WHATSAPP_VERIFY_TOKEN=        WHATSAPP_APP_SECRET=
+  EMAIL_HOST= EMAIL_HOST_USER= EMAIL_HOST_PASSWORD= DEFAULT_FROM_EMAIL=
+  SENTRY_DSN=
+
+
+8. LOCAL RUN
+--------------------------------------------------------------------------------
+  cd backend
+  python -m venv .venv && source .venv/bin/activate
+  pip install -r requirements.txt
+  cp .env.example .env         # fill values
+  python manage.py migrate
+  python manage.py createsuperuser
+  python manage.py runserver 8000
+  # second terminal
+  celery -A config worker -l info
+  # frontend
+  cd ..  &&  npm run dev       # VITE_API_BASE_URL -> http://localhost:8000/api/v1
+
+
+9. TESTS TO WRITE
+--------------------------------------------------------------------------------
+  - scoring: one case per rule (crypto, spec work, low budget, short timeline).
+  - POST /bookings/ ignores a client-sent verdict/score.
+  - throttle + honeypot reject.
+  - notify task: retries on 5xx, no duplicate send on re-run.
+  - status endpoint hides channels until approved=true.
+  - non-staff JWT cannot list bookings (403).
+================================================================================
