@@ -66,9 +66,11 @@ function CaseStudy() {
 
         <section className="border-b border-border">
           <div className="mx-auto max-w-[1400px] px-5 py-16 sm:px-8">
-            <div className="aspect-[16/8] w-full border border-border" style={{ background: `linear-gradient(135deg, ${project.color}, #1B1B1B)` }} aria-label="Project cover">
-              <div className="h-full w-full opacity-50 blueprint mix-blend-overlay" />
+            <div className="relative aspect-[16/8] w-full overflow-hidden border border-border" style={{ backgroundColor: "#1B1B1B" }}>
+              <img src={project.cover} alt={`${project.title} — ${project.category} case study cover`} width={1600} height={1000} decoding="async" className="h-full w-full object-cover" />
+              <div className="pointer-events-none absolute inset-0 opacity-30 blueprint mix-blend-overlay" />
             </div>
+
           </div>
         </section>
 

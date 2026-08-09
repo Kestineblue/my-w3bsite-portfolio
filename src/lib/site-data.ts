@@ -5,12 +5,18 @@ export const capabilities = [
   { code: "C/04", title: "Software", desc: "Internal tools, APIs and platforms built like infrastructure.", outcomes: ["Leverage", "Custom workflows", "Long-term value"], deliverables: ["Backends", "Dashboards", "Integrations"], upcoming: false },
 ];
 
+import atlasCover from "../assets/work/atlas-foundry.jpg.asset.json";
+import northwindCover from "../assets/work/northwind-os.jpg.asset.json";
+import halftoneCover from "../assets/work/halftone-co.jpg.asset.json";
+import vectorCover from "../assets/work/vector-fitness.jpg.asset.json";
+
 export const projects = [
-  { slug: "atlas-foundry", num: "P/01", title: "Atlas Foundry", category: "Brand + Web", year: "2025", summary: "Identity and editorial site for a structural engineering studio.", color: "#F4011B" },
-  { slug: "northwind-os",  num: "P/02", title: "Northwind OS",   category: "Software",   year: "2025", summary: "An internal platform replacing seven disconnected tools.", color: "#7C7C7C" },
-  { slug: "halftone-co",   num: "P/03", title: "Halftone & Co.", category: "Brand + Motion", year: "2024", summary: "Identity, motion and launch campaign for a print studio.", color: "#E7E7E7" },
-  { slug: "vector-fitness",num: "P/04", title: "Vector Fitness", category: "Mobile App",  year: "2024", summary: "Cross-platform training app with an adaptive programming engine.", color: "#F4011B" },
+  { slug: "atlas-foundry", num: "P/01", title: "Atlas Foundry", category: "Brand + Web", year: "2025", summary: "Identity and editorial site for a structural engineering studio.", color: "#F4011B", cover: atlasCover.url },
+  { slug: "northwind-os",  num: "P/02", title: "Northwind OS",   category: "Software",   year: "2025", summary: "An internal platform replacing seven disconnected tools.", color: "#7C7C7C", cover: northwindCover.url },
+  { slug: "halftone-co",   num: "P/03", title: "Halftone & Co.", category: "Brand + Motion", year: "2024", summary: "Identity, motion and launch campaign for a print studio.", color: "#E7E7E7", cover: halftoneCover.url },
+  { slug: "vector-fitness",num: "P/04", title: "Vector Fitness", category: "Mobile App",  year: "2024", summary: "Cross-platform training app with an adaptive programming engine.", color: "#F4011B", cover: vectorCover.url },
 ];
+
 
 export const results = [
   { value: "20+",  label: "Brands Created" },
