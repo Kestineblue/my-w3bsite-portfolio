@@ -9,6 +9,19 @@ import atlasCover from "../assets/work/atlas-foundry.jpg.asset.json";
 import northwindCover from "../assets/work/northwind-os.jpg.asset.json";
 import halftoneCover from "../assets/work/halftone-co.jpg.asset.json";
 import vectorCover from "../assets/work/vector-fitness.jpg.asset.json";
+import ht1 from "../assets/work/halftone/sdssq.png.asset.json";
+import ht2 from "../assets/work/halftone/sdsss.png.asset.json";
+import ht3 from "../assets/work/halftone/soap_mockupq.webp.asset.json";
+import ht4 from "../assets/work/halftone/t--shirt-on-the-floor-mockup.webp.asset.json";
+import ht5 from "../assets/work/halftone/zveryy.png.asset.json";
+
+const halftoneGallery = [
+  { url: ht1.url, caption: "Body cream — primary packaging" },
+  { url: ht2.url, caption: "Body cream — light colorway" },
+  { url: ht3.url, caption: "Organic coconut soap — carton & bar emboss" },
+  { url: ht4.url, caption: "Studio apparel — logo application" },
+  { url: ht5.url, caption: "Campaign still — face cream" },
+];
 
 export const projects = [
   { slug: "atlas-foundry", num: "P/01", title: "Atlas Foundry", category: "Brand + Web", year: "2025", summary: "Identity and editorial site for a structural engineering studio.", color: "#F4011B", cover: atlasCover.url },
