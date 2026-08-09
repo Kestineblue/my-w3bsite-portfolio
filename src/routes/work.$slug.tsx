@@ -74,6 +74,29 @@ function CaseStudy() {
           </div>
         </section>
 
+        {project.gallery && project.gallery.length > 0 && (
+          <section className="border-b border-border">
+            <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8">
+              <SectionLabel id="CASE / ARTIFACTS" right={`${String(project.gallery.length).padStart(2, "0")} ITEMS`}>Selected Artifacts</SectionLabel>
+              <div className="mt-12 grid gap-px bg-border sm:grid-cols-2">
+                {project.gallery.map((g, i) => (
+                  <Reveal key={g.url} delay={(i % 2) * 0.05} className="bg-background">
+                    <figure className="flex h-full flex-col">
+                      <div className="aspect-[4/3] w-full overflow-hidden" style={{ backgroundColor: "#1B1B1B" }}>
+                        <img src={g.url} alt={`${project.title} — ${g.caption}`} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-500 hover:scale-[1.02]" />
+                      </div>
+                      <figcaption className="flex items-center justify-between gap-4 border-t border-border p-5">
+                        <span className="text-xs text-muted-foreground">{g.caption}</span>
+                        <span className="tick-label">[{String(i + 1).padStart(2, "0")}]</span>
+                      </figcaption>
+                    </figure>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
         <section className="border-b border-border">
           <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8">
             <SectionLabel id="CASE / STRUCTURE" right="06 BLOCKS">Anatomy</SectionLabel>
