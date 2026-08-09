@@ -333,7 +333,7 @@ function Process() {
 
 /* ---------- CONTENT / YouTube ---------- */
 function Content() {
-  const videos = [
+  const videos: { t: string; len: string; tag: string; id?: string }[] = [
     { t: "Designing An Identity System", len: "12:42", tag: "Brand" },
     { t: "Shipping A SaaS In 30 Days",   len: "18:05", tag: "Build" },
     { t: "Process Behind A Case Study",  len: "09:18", tag: "Process" },
@@ -347,14 +347,21 @@ function Content() {
           {videos.map((v, i) => (
             <Reveal key={v.t} delay={i * 0.05}>
               <div className="group relative flex aspect-video flex-col justify-between bg-background p-6 transition-colors hover:bg-surface">
+                {v.id ? (
+                  <div className="absolute inset-0">
+                    <LiteYouTube id={v.id} title={v.t} />
+                  </div>
+                ) : null}
                 <div className="absolute inset-0 -z-10 blueprint opacity-50" />
                 <div className="flex items-center justify-between">
                   <Tick>[EP / {String(i + 1).padStart(2, "0")}]</Tick>
                   <Tick>{v.tag}</Tick>
                 </div>
-                <div className="self-start grid h-14 w-14 place-items-center border border-foreground transition group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
-                  <Play className="h-5 w-5" />
-                </div>
+                {v.id ? null : (
+                  <div className="self-start grid h-14 w-14 place-items-center border border-foreground transition group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
+                    <Play className="h-5 w-5" />
+                  </div>
+                )}
                 <div className="flex items-end justify-between gap-4">
                   <h3 className="font-display text-lg font-bold uppercase leading-tight">{v.t}</h3>
                   <span className="tick-label">{v.len}</span>
@@ -363,6 +370,7 @@ function Content() {
             </Reveal>
           ))}
         </div>
+
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-6 border-t border-border pt-8">
           <p className="max-w-xl text-sm text-muted-foreground">A YouTube channel documenting the design, engineering and shipping of real projects. New episodes drop monthly.</p>
