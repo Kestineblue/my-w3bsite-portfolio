@@ -10,6 +10,8 @@ import { Reveal } from "../components/site/Reveal";
 import { TextReveal } from "../components/site/TextReveal";
 import { Counter } from "../components/site/Counter";
 import { BookingModal } from "../components/site/BookingModal";
+import { LiteYouTube } from "../components/site/LiteYouTube";
+
 import {
   capabilities, projects, results, process, faqs,
 } from "../lib/site-data";
