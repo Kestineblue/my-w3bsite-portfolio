@@ -261,10 +261,12 @@ function SelectedWork() {
                   <Tick>{p.year}</Tick>
                 </div>
 
-                <div className="relative mt-8 aspect-[16/10] w-full overflow-hidden border border-background/20 group-hover:border-border" style={{ background: `linear-gradient(135deg, ${p.color}, #1B1B1B)` }}>
-                  <div className="absolute inset-0 mix-blend-overlay opacity-40 blueprint" />
+                <div className="relative mt-8 aspect-[16/10] w-full overflow-hidden border border-background/20 group-hover:border-border" style={{ backgroundColor: "#1B1B1B" }}>
+                  <img src={p.cover} alt={`${p.title} — ${p.category} case study cover`} width={1600} height={1000} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+                  <div className="pointer-events-none absolute inset-0 mix-blend-overlay opacity-30 blueprint" />
                   <div className="absolute bottom-3 left-3 bg-background px-2 py-1 text-[10px] uppercase tracking-[0.22em] text-foreground">{p.category}</div>
                 </div>
+
 
                 <div className="mt-8 flex items-end justify-between gap-6">
                   <div>
