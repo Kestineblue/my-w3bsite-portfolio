@@ -336,9 +336,9 @@ function Process() {
 /* ---------- CONTENT / YouTube ---------- */
 function Content() {
   const videos: { t: string; len: string; tag: string; id?: string }[] = [
-    { t: "Designing An Identity System", len: "12:42", tag: "Brand" },
-    { t: "Shipping A SaaS In 30 Days",   len: "18:05", tag: "Build" },
-    { t: "Process Behind A Case Study",  len: "09:18", tag: "Process" },
+    { t: "Designing An Identity System", len: "12:42", tag: "Brand", id: "7fEcIr9Pcv4" },
+    { t: "Shipping A SaaS In 30 Days",   len: "18:05", tag: "Build", id: "4lrLJbGa91Y" },
+    { t: "Process Behind A Case Study",  len: "09:18", tag: "Process", id: "zGaT3ansmPI" },
   ];
   return (
     <section id="content" className="border-b border-border">
@@ -355,7 +355,7 @@ function Content() {
                   </div>
                 ) : null}
                 <div className="absolute inset-0 -z-10 blueprint opacity-50" />
-                <div className="flex items-center justify-between">
+                <div className={`flex items-center justify-between ${v.id ? "pointer-events-none relative z-10" : ""}`}>
                   <Tick>[EP / {String(i + 1).padStart(2, "0")}]</Tick>
                   <Tick>{v.tag}</Tick>
                 </div>
@@ -364,7 +364,7 @@ function Content() {
                     <Play className="h-5 w-5" />
                   </div>
                 )}
-                <div className="flex items-end justify-between gap-4">
+                <div className={`flex items-end justify-between gap-4 ${v.id ? "pointer-events-none relative z-10 bg-background/70 p-2 backdrop-blur-sm" : ""}`}>
                   <h3 className="font-display text-lg font-bold uppercase leading-tight">{v.t}</h3>
                   <span className="tick-label">{v.len}</span>
                 </div>
