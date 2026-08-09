@@ -336,9 +336,9 @@ function Process() {
 /* ---------- CONTENT / YouTube ---------- */
 function Content() {
   const videos: { t: string; len: string; tag: string; id?: string }[] = [
-    { t: "Designing An Identity System", len: "12:42", tag: "Brand" },
-    { t: "Shipping A SaaS In 30 Days",   len: "18:05", tag: "Build" },
-    { t: "Process Behind A Case Study",  len: "09:18", tag: "Process" },
+    { t: "Designing An Identity System", len: "12:42", tag: "Brand", id: "7fEcIr9Pcv4" },
+    { t: "Shipping A SaaS In 30 Days",   len: "18:05", tag: "Build", id: "4lrLJbGa91Y" },
+    { t: "Process Behind A Case Study",  len: "09:18", tag: "Process", id: "zGaT3ansmPI" },
   ];
   return (
     <section id="content" className="border-b border-border">
