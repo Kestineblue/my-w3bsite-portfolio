@@ -79,7 +79,7 @@ function CaseStudy() {
             <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8">
               <SectionLabel id="CASE / ARTIFACTS" right={`${String(project.gallery.length).padStart(2, "0")} ITEMS`}>Selected Artifacts</SectionLabel>
               <div className="mt-12 grid gap-px bg-border sm:grid-cols-2">
-                {project.gallery.map((g, i) => (
+                {project.gallery.map((g: { url: string; caption: string }, i: number) => (
                   <Reveal key={g.url} delay={(i % 2) * 0.05} className="bg-background">
                     <figure className="flex h-full flex-col">
                       <div className="aspect-[4/3] w-full overflow-hidden" style={{ backgroundColor: "#1B1B1B" }}>
