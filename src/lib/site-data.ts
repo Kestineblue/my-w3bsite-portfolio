@@ -9,11 +9,30 @@ import atlasCover from "../assets/work/atlas-foundry.jpg.asset.json";
 import northwindCover from "../assets/work/northwind-os.jpg.asset.json";
 import halftoneCover from "../assets/work/halftone-co.jpg.asset.json";
 import vectorCover from "../assets/work/vector-fitness.jpg.asset.json";
+import ht1 from "../assets/work/halftone/sdssq.png.asset.json";
+import ht2 from "../assets/work/halftone/sdsss.png.asset.json";
+import ht3 from "../assets/work/halftone/soap_mockupq.webp.asset.json";
+import ht4 from "../assets/work/halftone/t--shirt-on-the-floor-mockup.webp.asset.json";
+import ht5 from "../assets/work/halftone/zveryy.png.asset.json";
 
-export const projects = [
+const halftoneGallery = [
+  { url: ht1.url, caption: "Body cream — primary packaging" },
+  { url: ht2.url, caption: "Body cream — light colorway" },
+  { url: ht3.url, caption: "Organic coconut soap — carton & bar emboss" },
+  { url: ht4.url, caption: "Studio apparel — logo application" },
+  { url: ht5.url, caption: "Campaign still — face cream" },
+];
+
+export type Project = {
+  slug: string; num: string; title: string; category: string; year: string;
+  summary: string; color: string; cover: string;
+  gallery?: { url: string; caption: string }[];
+};
+
+export const projects: Project[] = [
   { slug: "atlas-foundry", num: "P/01", title: "Atlas Foundry", category: "Brand + Web", year: "2025", summary: "Identity and editorial site for a structural engineering studio.", color: "#F4011B", cover: atlasCover.url },
   { slug: "northwind-os",  num: "P/02", title: "Northwind OS",   category: "Software",   year: "2025", summary: "An internal platform replacing seven disconnected tools.", color: "#7C7C7C", cover: northwindCover.url },
-  { slug: "halftone-co",   num: "P/03", title: "Halftone & Co.", category: "Brand + Motion", year: "2024", summary: "Identity, motion and launch campaign for a print studio.", color: "#E7E7E7", cover: halftoneCover.url },
+  { slug: "halftone-co",   num: "P/03", title: "Halftone & Co.", category: "Brand + Motion", year: "2024", summary: "Identity, motion and launch campaign for a print studio.", color: "#E7E7E7", cover: halftoneCover.url, gallery: halftoneGallery },
   { slug: "vector-fitness",num: "P/04", title: "Vector Fitness", category: "Mobile App",  year: "2024", summary: "Cross-platform training app with an adaptive programming engine.", color: "#F4011B", cover: vectorCover.url },
 ];
 
