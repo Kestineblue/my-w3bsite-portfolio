@@ -60,6 +60,11 @@ function CaseStudy() {
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-8 max-w-2xl text-base text-muted-foreground sm:text-lg">{project.summary}</p>
+              {project.liveUrl && (
+                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="group mt-8 inline-flex items-center gap-3 border border-foreground px-6 py-4 text-[11px] uppercase tracking-[0.22em] hover:bg-foreground hover:text-background">
+                  Visit Live Site <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              )}
             </Reveal>
           </div>
         </section>
