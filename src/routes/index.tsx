@@ -51,6 +51,8 @@ function Home() {
         <Marquee />
         <SelectedWork />
         <AboutMe onBook={() => setBookingOpen(true)} />
+        <Testimonials />
+
         <Process />
         <Results />
         <Content />
