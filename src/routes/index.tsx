@@ -245,15 +245,22 @@ function AboutMe({ onBook }: { onBook: () => void }) {
 
 /* ---------- TESTIMONIALS ---------- */
 function Testimonials() {
+  const track = [...testimonials, ...testimonials];
   return (
     <section id="testimonials" className="border-b border-border">
-      <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32">
+      <div className="mx-auto max-w-[1400px] px-5 pt-24 sm:px-8 sm:pt-32">
         <SectionLabel id="SECTION 02" right={`${String(testimonials.length).padStart(2, "0")} CLIENTS`}>Testimonials</SectionLabel>
-        <div className="mt-12 grid gap-px bg-border md:grid-cols-2">
-          {testimonials.map((t, i) => (
-            <Reveal key={t.projectSlug} delay={(i % 2) * 0.05} className="flex h-full flex-col bg-background p-8 sm:p-10">
-              <p className="tick-label">[T/{String(i + 1).padStart(2, "0")}]</p>
-              <blockquote className="mt-6 border-l-2 border-primary pl-5 text-base leading-relaxed text-foreground sm:text-lg">
+      </div>
+      <div className="group mt-12 overflow-hidden pb-24 sm:pb-32">
+        <div className="flex w-max gap-px bg-border animate-[t-scroll_46s_linear_infinite] group-hover:[animation-play-state:paused]">
+          {track.map((t, i) => (
+            <div
+              key={`${t.projectSlug}-${i}`}
+              className="flex h-full w-[86vw] flex-col bg-background p-8 sm:w-[520px] sm:p-10"
+              aria-hidden={i >= testimonials.length}
+            >
+              <p className="tick-label">[T/{String((i % testimonials.length) + 1).padStart(2, "0")}]</p>
+              <blockquote className="mt-6 whitespace-normal border-l-2 border-primary pl-5 text-base leading-relaxed text-foreground sm:text-lg">
                 “{t.quote}”
               </blockquote>
               <div className="mt-auto flex items-end justify-between gap-4 border-t border-border pt-6">
@@ -265,13 +272,15 @@ function Testimonials() {
                   {t.project} <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
-            </Reveal>
+            </div>
           ))}
         </div>
+        <style>{`@keyframes t-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media (prefers-reduced-motion: reduce){.animate-\\[t-scroll_46s_linear_infinite\\]{animation:none}}`}</style>
       </div>
     </section>
   );
 }
+
 
 /* ---------- SELECTED WORK ---------- */
 function SelectedWork() {
