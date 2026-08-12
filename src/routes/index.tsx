@@ -13,7 +13,7 @@ import { BookingModal } from "../components/site/BookingModal";
 import { LiteYouTube } from "../components/site/LiteYouTube";
 
 import {
-  capabilities, projects, results, process, faqs,
+  capabilities, projects, results, process, faqs, testimonials,
 } from "../lib/site-data";
 
 
