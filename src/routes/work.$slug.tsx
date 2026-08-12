@@ -147,6 +147,24 @@ function CaseStudy() {
           </div>
         </section>
 
+        {project.testimonial && (
+          <section className="border-b border-border bg-surface">
+            <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8">
+              <SectionLabel id="CASE / TESTIMONIAL" right="CLIENT WORD">What They Said</SectionLabel>
+              <Reveal>
+                <blockquote className="mt-12 max-w-4xl border-l-2 border-primary pl-6 font-display text-2xl uppercase leading-tight sm:text-3xl">
+                  “{project.testimonial.quote}”
+                </blockquote>
+                <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-border pt-6">
+                  <p className="font-display text-sm uppercase tracking-[0.12em]">{project.testimonial.author}</p>
+                  <span className="tick-label">{project.testimonial.role}</span>
+                </div>
+              </Reveal>
+            </div>
+          </section>
+        )}
+
+
         <section className="border-b border-border bg-primary text-primary-foreground">
           <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-6 px-5 py-16 sm:px-8 sm:py-24">
             <h2 className="display-lg max-w-2xl">Want a system like this?</h2>
