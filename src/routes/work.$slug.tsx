@@ -79,6 +79,36 @@ function CaseStudy() {
           </div>
         </section>
 
+        {project.brief && (
+          <section className="border-b border-border">
+            <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8">
+              <SectionLabel id="CASE / BRIEF" right="PROJECT BRIEF">The Brief</SectionLabel>
+              <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+                <Reveal>
+                  <dl className="grid gap-px bg-border text-sm">
+                    {[
+                      ["Client", project.brief.client],
+                      ["Scope", project.brief.scope],
+                      ["Timeline", project.brief.timeline],
+                      ["Role", project.brief.role],
+                      ["Stack", project.brief.stack],
+                    ].map(([k, v]) => (
+                      <div key={k} className="flex flex-wrap items-baseline justify-between gap-3 bg-background px-5 py-4">
+                        <dt className="tick-label">{k}</dt>
+                        <dd className="text-right">{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </Reveal>
+                <Reveal delay={0.1}>
+                  <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">{project.brief.body}</p>
+                </Reveal>
+              </div>
+            </div>
+          </section>
+        )}
+
+
         {project.gallery && project.gallery.length > 0 && (
           <section className="border-b border-border">
             <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8">
@@ -116,6 +146,24 @@ function CaseStudy() {
             </div>
           </div>
         </section>
+
+        {project.testimonial && (
+          <section className="border-b border-border bg-surface">
+            <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8">
+              <SectionLabel id="CASE / TESTIMONIAL" right="CLIENT WORD">What They Said</SectionLabel>
+              <Reveal>
+                <blockquote className="mt-12 max-w-4xl border-l-2 border-primary pl-6 font-display text-2xl uppercase leading-tight sm:text-3xl">
+                  “{project.testimonial.quote}”
+                </blockquote>
+                <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-border pt-6">
+                  <p className="font-display text-sm uppercase tracking-[0.12em]">{project.testimonial.author}</p>
+                  <span className="tick-label">{project.testimonial.role}</span>
+                </div>
+              </Reveal>
+            </div>
+          </section>
+        )}
+
 
         <section className="border-b border-border bg-primary text-primary-foreground">
           <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-6 px-5 py-16 sm:px-8 sm:py-24">
