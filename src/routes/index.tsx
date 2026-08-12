@@ -243,6 +243,36 @@ function AboutMe({ onBook }: { onBook: () => void }) {
   );
 }
 
+/* ---------- TESTIMONIALS ---------- */
+function Testimonials() {
+  return (
+    <section id="testimonials" className="border-b border-border">
+      <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32">
+        <SectionLabel id="SECTION 02" right={`${String(testimonials.length).padStart(2, "0")} CLIENTS`}>Testimonials</SectionLabel>
+        <div className="mt-12 grid gap-px bg-border md:grid-cols-2">
+          {testimonials.map((t, i) => (
+            <Reveal key={t.projectSlug} delay={(i % 2) * 0.05} className="flex h-full flex-col bg-background p-8 sm:p-10">
+              <p className="tick-label">[T/{String(i + 1).padStart(2, "0")}]</p>
+              <blockquote className="mt-6 border-l-2 border-primary pl-5 text-base leading-relaxed text-foreground sm:text-lg">
+                “{t.quote}”
+              </blockquote>
+              <div className="mt-auto flex items-end justify-between gap-4 border-t border-border pt-6">
+                <div>
+                  <p className="font-display text-sm uppercase tracking-[0.12em]">{t.author}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">{t.role}</p>
+                </div>
+                <Link to="/work/$slug" params={{ slug: t.projectSlug }} className="tick-label inline-flex items-center gap-2 hover:text-primary">
+                  {t.project} <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ---------- SELECTED WORK ---------- */
 function SelectedWork() {
   return (
