@@ -79,6 +79,36 @@ function CaseStudy() {
           </div>
         </section>
 
+        {project.brief && (
+          <section className="border-b border-border">
+            <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8">
+              <SectionLabel id="CASE / BRIEF" right="PROJECT BRIEF">The Brief</SectionLabel>
+              <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+                <Reveal>
+                  <dl className="grid gap-px bg-border text-sm">
+                    {[
+                      ["Client", project.brief.client],
+                      ["Scope", project.brief.scope],
+                      ["Timeline", project.brief.timeline],
+                      ["Role", project.brief.role],
+                      ["Stack", project.brief.stack],
+                    ].map(([k, v]) => (
+                      <div key={k} className="flex flex-wrap items-baseline justify-between gap-3 bg-background px-5 py-4">
+                        <dt className="tick-label">{k}</dt>
+                        <dd className="text-right">{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </Reveal>
+                <Reveal delay={0.1}>
+                  <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">{project.brief.body}</p>
+                </Reveal>
+              </div>
+            </div>
+          </section>
+        )}
+
+
         {project.gallery && project.gallery.length > 0 && (
           <section className="border-b border-border">
             <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8">
