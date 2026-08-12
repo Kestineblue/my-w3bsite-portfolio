@@ -17,6 +17,12 @@ import ht5 from "../assets/work/halftone/zveryy.png.asset.json";
 import at1 from "../assets/work/atlas/Screenshot_from_2026-08-10_09-35-51.png.asset.json";
 import at2 from "../assets/work/atlas/Screenshot_from_2026-08-10_09-36-37.png.asset.json";
 import at3 from "../assets/work/atlas/Screenshot_from_2026-08-10_09-39-43.png.asset.json";
+import nw1 from "../assets/work/northwind/nw-1.webp.asset.json";
+import nw2 from "../assets/work/northwind/nw-2.webp.asset.json";
+import nw3 from "../assets/work/northwind/nw-3.webp.asset.json";
+import nw4 from "../assets/work/northwind/nw-4.webp.asset.json";
+import nw5 from "../assets/work/northwind/nw-5.webp.asset.json";
+import nw6 from "../assets/work/northwind/nw-6.webp.asset.json";
 
 const halftoneGallery = [
   { url: ht1.url, caption: "Body cream — primary packaging" },
@@ -32,19 +38,106 @@ const atlasGallery = [
   { url: at3.url, caption: "Product index — editorial rows" },
 ];
 
+const northwindGallery = [
+  { url: nw6.url, caption: "Revenue analysis — autopilot pricing report" },
+  { url: nw5.url, caption: "Assistant — natural language console" },
+  { url: nw4.url, caption: "Operations chat — schedule and SOP revisions" },
+  { url: nw1.url, caption: "Agent run — reasoning steps surfaced to the operator" },
+  { url: nw3.url, caption: "Generated artifacts — pricing, marketing and service SOPs" },
+  { url: nw2.url, caption: "Integration map — one layer over existing tools" },
+];
+
+export type Testimonial = {
+  quote: string; author: string; role: string; project: string; projectSlug: string;
+};
+
 export type Project = {
   slug: string; num: string; title: string; category: string; year: string;
   summary: string; color: string; cover: string;
+  brief?: { client: string; scope: string; timeline: string; role: string; stack: string; body: string };
   liveUrl?: string;
   gallery?: { url: string; caption: string }[];
+  testimonial?: { quote: string; author: string; role: string };
 };
 
 export const projects: Project[] = [
-  { slug: "atlas-foundry", num: "P/01", title: "Atlas Foundry", category: "Brand + Web", year: "2025", summary: "Identity and editorial site for a structural engineering studio.", color: "#F4011B", cover: atlasCover.url, liveUrl: "https://enerblock.net/en/", gallery: atlasGallery },
-  { slug: "northwind-os",  num: "P/02", title: "Northwind OS",   category: "Software",   year: "2025", summary: "An internal platform replacing seven disconnected tools.", color: "#7C7C7C", cover: northwindCover.url },
-  { slug: "halftone-co",   num: "P/03", title: "Halftone & Co.", category: "Brand + Motion", year: "2024", summary: "Identity, motion and launch campaign for a print studio.", color: "#E7E7E7", cover: halftoneCover.url, gallery: halftoneGallery },
-  { slug: "vector-fitness",num: "P/04", title: "Vector Fitness", category: "Mobile App",  year: "2024", summary: "Cross-platform training app with an adaptive programming engine.", color: "#F4011B", cover: vectorCover.url },
+  {
+    slug: "atlas-foundry", num: "P/01", title: "Atlas Foundry", category: "Brand + Web", year: "2025",
+    summary: "Identity and editorial site for a structural engineering studio.",
+    color: "#F4011B", cover: atlasCover.url, liveUrl: "https://enerblock.net/en/", gallery: atlasGallery,
+    brief: {
+      client: "Structural engineering studio",
+      scope: "Brand identity + marketing site",
+      timeline: "8 weeks",
+      role: "Strategy, design, build",
+      stack: "React · Tailwind · Headless CMS",
+      body: "The studio had serious engineering credentials and a website that read like a brochure. The brief: build an identity and a site that feel like the systems they design — precise, gridded, technical — and make every page load fast enough to survive site-office internet.",
+    },
+    testimonial: {
+      quote: "He turned a technical, hard-to-explain business into something clients understand in thirty seconds. The site does the selling now.",
+      author: "Daniel O.",
+      role: "Managing Director, Atlas Foundry",
+    },
+  },
+  {
+    slug: "northwind-os", num: "P/02", title: "Northwind OS", category: "Software", year: "2025",
+    summary: "An internal platform replacing seven disconnected tools.",
+    color: "#7C7C7C", cover: northwindCover.url, gallery: northwindGallery,
+    brief: {
+      client: "Hospitality group",
+      scope: "Internal operations platform",
+      timeline: "14 weeks",
+      role: "Product design, frontend, API layer",
+      stack: "React · TypeScript · Postgres · Task queue",
+      body: "Pricing, marketing, staffing and housekeeping each lived in a different tool, and the team stitched them together by hand every morning. Northwind OS sits above those tools: one console that reads the data, drafts the decision, shows its reasoning, and waits for a human to approve.",
+    },
+    testimonial: {
+      quote: "We stopped opening seven tabs every morning. The reasoning being visible is what made the team actually trust it.",
+      author: "Marta L.",
+      role: "Operations Lead, Northwind",
+    },
+  },
+  {
+    slug: "halftone-co", num: "P/03", title: "Halftone & Co.", category: "Brand + Motion", year: "2024",
+    summary: "Identity, motion and launch campaign for a print studio.",
+    color: "#E7E7E7", cover: halftoneCover.url, gallery: halftoneGallery,
+    brief: {
+      client: "Personal care & print studio",
+      scope: "Identity, packaging, launch campaign",
+      timeline: "6 weeks",
+      role: "Brand design, art direction",
+      stack: "Identity system · Packaging · Motion",
+      body: "A new product line with no visual language and a fixed launch date. The brief was a single system flexible enough to run across jars, cartons, apparel and campaign stills without redrawing anything twice.",
+    },
+    testimonial: {
+      quote: "Every product we've added since fits the system without a redesign. That's what we paid for.",
+      author: "Grace N.",
+      role: "Founder, Halftone & Co.",
+    },
+  },
+  {
+    slug: "vector-fitness", num: "P/04", title: "Vector Fitness", category: "Mobile App", year: "2024",
+    summary: "Cross-platform training app with an adaptive programming engine.",
+    color: "#F4011B", cover: vectorCover.url,
+    brief: {
+      client: "Independent training brand",
+      scope: "Cross-platform mobile app",
+      timeline: "12 weeks",
+      role: "Product design, mobile build",
+      stack: "React Native · Node · Postgres",
+      body: "Coaching capacity was capped by hours in the day. The app encodes the coach's programming logic so plans adapt to logged performance, and keeps the coach in the loop only where judgement is actually needed.",
+    },
+    testimonial: {
+      quote: "It shipped on time and it holds up. Clients stay on program because the app adjusts instead of nagging.",
+      author: "Chris B.",
+      role: "Head Coach, Vector Fitness",
+    },
+  },
 ];
+
+export const testimonials: Testimonial[] = projects
+  .filter((p) => p.testimonial)
+  .map((p) => ({ ...p.testimonial!, project: p.title, projectSlug: p.slug }));
 
 
 export const results = [
