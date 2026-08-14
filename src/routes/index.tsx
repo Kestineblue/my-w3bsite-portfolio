@@ -277,6 +277,21 @@ function Testimonials() {
         </div>
         <style>{`@keyframes t-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media (prefers-reduced-motion: reduce){.animate-\\[t-scroll_46s_linear_infinite\\]{animation:none}}`}</style>
       </div>
+
+      {/* RESULTS — merged below testimonials */}
+      <div id="results" className="border-t border-border">
+        <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32">
+          <SectionLabel id="SECTION 04" right="MEASURED / TO DATE">Results</SectionLabel>
+          <div className="mt-12 grid grid-cols-2 gap-px bg-border lg:grid-cols-4">
+            {results.map((r) => (
+              <Reveal key={r.label} className="bg-background p-8 sm:p-10">
+                <p className="display-xl !text-[clamp(3rem,7vw,6rem)] text-primary"><Counter value={r.value} /></p>
+                <p className="mt-4 border-t border-border pt-4 text-xs uppercase tracking-[0.22em] text-muted-foreground">{r.label}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
