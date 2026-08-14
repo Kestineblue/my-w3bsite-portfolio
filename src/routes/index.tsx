@@ -54,7 +54,6 @@ function Home() {
         <Testimonials />
 
         <Process />
-        <Results />
         <Content />
         <FAQ />
         <Contact onBook={() => setBookingOpen(true)} />
