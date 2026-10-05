@@ -24,9 +24,11 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Kestine Andrew's — Building Brands, Designing Systems, Shipping Software" },
-      { name: "description", content: "Personal practice of Kestine Andrew's (Noteworthy Dev / Noteworthy Designer). Brand identity, web development, mobile apps and software engineering." },
+      { name: "description", content: "Personal practice of Kestine Andrew's. Brand identity, web development, mobile apps, software engineering, SEO and paid ads." },
       { property: "og:title", content: "Kestine Andrew's — Noteworthy Dev & Designer" },
-      { property: "og:description", content: "Building brands. Designing systems. Shipping software." },
+      { property: "og:description", content: "Brand identity, web development, mobile apps, software engineering, SEO and paid ads by Kestine Andrew's." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "/" },
     ],
     links: [{ rel: "canonical", href: "/" }],
@@ -130,7 +132,7 @@ function Hero({ onBook }: { onBook: () => void }) {
 }
 
 function Marquee() {
-  const items = ["NOTEWORTHY DEV", "BRAND IDENTITY", "\n", "WEB DEVELOPMENT", "SOFTWARE ENGINEERING", "MOBILE APPS", "NOTEWORTHY DESIGNER"];
+  const items = ["NOTEWORTHY DEV", "BRAND IDENTITY", "\n", "WEB DEVELOPMENT", "SOFTWARE ENGINEERING", "MOBILE APPS", "SEO & ADS", "NOTEWORTHY DESIGNER"];
   return (
     <div className="overflow-hidden border-b border-border bg-foreground py-3 text-background">
       <div className="flex animate-[scroll_38s_linear_infinite] gap-12 whitespace-nowrap [--gap:3rem] [animation-direction:normal]">
@@ -202,7 +204,7 @@ function AboutMe({ onBook }: { onBook: () => void }) {
             <span className="inline-block h-1.5 w-1.5 bg-primary" aria-hidden />
             [ CAPABILITIES / {capabilities.length.toString().padStart(2, "0")} ] What I Build
           </p>
-          <p className="tick-label hidden sm:block">FOUR DISCIPLINES</p>
+          <p className="tick-label hidden sm:block">FIVE DISCIPLINES</p>
         </div>
 
         <div className="mt-8 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3">

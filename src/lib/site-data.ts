@@ -1,8 +1,9 @@
 export const capabilities = [
-  { code: "C/01", title: "Brand Identity", desc: "Logos, type, color and guidelines that make a brand recognizable.", outcomes: ["Recognition", "Positioning", "Consistency"], deliverables: ["Logo system", "Type & color", "Brand book", "Motion"], upcoming: false },
+  { code: "C/01", title: "Brand Identity", desc: "Logos, type, color and guidelines that make a brand recognizable.", outcomes: ["Recognition", "Positioning", "Consistency"], deliverables: ["Logo system", "Type & color", "Brand book"], upcoming: false },
   { code: "C/02", title: "Web Development", desc: "Fast, SEO-friendly websites and apps built to last.", outcomes: ["Sub-second loads", "Top SEO", "Easy updates"], deliverables: ["Custom build", "CMS", "Performance"], upcoming: false },
   { code: "C/03", title: "Mobile Apps", desc: "Cross-platform apps that feel native on iOS and Android.", outcomes: ["Engaged users", "Reliable ships", "Scalable code"], deliverables: ["iOS / Android", "Design + dev", "Store assets"], upcoming: false },
   { code: "C/04", title: "Software", desc: "Internal tools, APIs and platforms built like infrastructure.", outcomes: ["Leverage", "Custom workflows", "Long-term value"], deliverables: ["Backends", "Dashboards", "Integrations"], upcoming: false },
+  { code: "C/05", title: "SEO & Ads", desc: "Search optimization and paid campaigns focused on reaching the right audience.", outcomes: ["Search visibility", "Relevant traffic", "Measurable leads"], deliverables: ["SEO audit", "Search optimization", "Ad campaigns", "Performance reports"], upcoming: false },
 ];
 
 import atlasCover from "../assets/work/atlas-foundry.jpg.asset.json";

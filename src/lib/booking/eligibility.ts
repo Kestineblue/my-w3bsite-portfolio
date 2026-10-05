@@ -1,4 +1,4 @@
-export type ServiceKey = "brand" | "web" | "app" | "software" | "motion";
+export type ServiceKey = "brand" | "web" | "app" | "software" | "seo-ads";
 
 export const SERVICES: {
   key: ServiceKey;
@@ -9,11 +9,11 @@ export const SERVICES: {
   minWeeks: number;
   upcoming?: boolean;
 }[] = [
-  { key: "brand",    code: "S/01", label: "Brand Identity",        short: "Logo, type, color, guidelines, motion.", minBudget: 500,  minWeeks: 3 },
+  { key: "brand",    code: "S/01", label: "Brand Identity",        short: "Logo, type, color and guidelines.", minBudget: 500,  minWeeks: 3 },
   { key: "web",      code: "S/02", label: "Web Development",       short: "Marketing sites, CMS, editorial builds.", minBudget: 3000, minWeeks: 4 },
   { key: "app",      code: "S/03", label: "Mobile App",            short: "Cross-platform iOS + Android.",           minBudget: 5000, minWeeks: 12 },
   { key: "software", code: "S/04", label: "Software / Platform",   short: "Dashboards, APIs, internal tools.",      minBudget: 5000, minWeeks: 12 },
-  { key: "motion",   code: "S/05", label: "Motion Graphics",       short: "Add-on to Brand — limited slots.",       minBudget: 500,  minWeeks: 3, upcoming: true },
+  { key: "seo-ads",  code: "S/05", label: "SEO & Ads",            short: "Search optimization and paid ad campaigns.", minBudget: 500, minWeeks: 3 },
 ];
 
 export type BookingAnswers = {
@@ -42,7 +42,8 @@ export type Eligibility = {
 };
 
 export function evaluate(answers: BookingAnswers): Eligibility {
-  const service = SERVICES.find((s) => s.key === answers.service)!;
+  const service = SERVICES.find((s) => s.key === answers.service);
+  if (!service) throw new Error("Select a supported service.");
   const flags: EligibilityFlag[] = [];
   let score = 100;
 
