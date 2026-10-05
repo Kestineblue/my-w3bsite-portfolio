@@ -18,6 +18,11 @@ export const Route = createFileRoute("/work/$slug")({
       { property: "og:title", content: `${loaderData?.project.title} — Case Study` },
       { property: "og:description", content: loaderData?.project.summary ?? "" },
       { property: "og:type", content: "article" },
+      { name: "twitter:card", content: "summary_large_image" },
+      ...(loaderData?.project.cover.startsWith("https://") ? [
+        { property: "og:image", content: loaderData.project.cover },
+        { name: "twitter:image", content: loaderData.project.cover },
+      ] : []),
       { property: "og:url", content: `/work/${params.slug}` },
     ],
     links: [{ rel: "canonical", href: `/work/${params.slug}` }],

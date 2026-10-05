@@ -11,6 +11,11 @@ export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
     meta: [
       { title: "Dashboard — Kestine Andrew's" },
+      { name: "description", content: "Private enquiry management for Kestine Andrew's." },
+      { property: "og:title", content: "Dashboard — Kestine Andrew's" },
+      { property: "og:description", content: "Private enquiry management for Kestine Andrew's." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),

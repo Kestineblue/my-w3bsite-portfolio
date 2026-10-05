@@ -9,6 +9,10 @@ export const Route = createFileRoute("/auth")({
     meta: [
       { title: "Owner Access — Kestine Andrew's" },
       { name: "description", content: "Private access for the site owner." },
+      { property: "og:title", content: "Owner Access — Kestine Andrew's" },
+      { property: "og:description", content: "Private access for the site owner." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),
