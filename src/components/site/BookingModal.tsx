@@ -18,7 +18,7 @@ const STEPS = ["Service", "About You", "Project", "Budget & Time", "Working Styl
 
 const empty: BookingAnswers = {
   service: "brand",
-  name: "", email: "", company: "",
+  name: "", email: "", phone: "", company: "",
   audience: "", problem: "",
   budget: 0, timelineWeeks: 0,
   scope: "", hasBrief: "partial",
