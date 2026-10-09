@@ -161,12 +161,6 @@ function AboutMe({ onBook }: { onBook: () => void }) {
             <div className="sticky top-24 space-y-6">
               <div className="relative aspect-[4/5] w-full overflow-hidden border border-border bg-foreground">
                 <img src={portrait} alt="Portrait of Kestine Andrew" width={1024} height={1280} loading="lazy" decoding="async" className="h-full w-full object-cover" />
-                <div className="absolute -left-px -top-px flex items-center gap-2 bg-foreground px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-background">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" /> Available
-                </div>
-                <div className="absolute -bottom-px -right-px bg-background px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-foreground">
-                  K · A / 2026
-                </div>
               </div>
               <p className="font-display text-xs uppercase tracking-[0.22em] text-muted-foreground">Personal practice</p>
               <p className="display-lg">Kestine Andrew's</p>
