@@ -50,7 +50,7 @@ export function BookingModal({ open, onClose }: Props) {
   const canNext = () => {
     switch (step) {
       case 0: return !!a.service;
-      case 1: return a.name.trim().length > 1 && /^.+@.+\..+$/.test(a.email);
+      case 1: return a.name.trim().length > 1 && /^.+@.+\..+$/.test(a.email) && a.phone.trim().length >= 7;
       case 2: return (a.problem?.trim().length ?? 0) >= 20;
       case 3: return a.budget > 0 && a.timelineWeeks > 0;
       case 4: return !!a.upfrontOk && !!a.trialWork && !!a.isCrypto;
@@ -80,7 +80,7 @@ export function BookingModal({ open, onClose }: Props) {
     try {
       await notifyWhatsApp({
         data: {
-          name: a.name, email: a.email, company: a.company || null,
+          name: a.name, email: a.email, phone: a.phone || null, company: a.company || null,
           service: service.label,
           budget: `$${a.budget.toLocaleString()}`,
           timeline: `${a.timelineWeeks} weeks`,
@@ -206,6 +206,7 @@ export function BookingModal({ open, onClose }: Props) {
                     <div className="mt-8 grid gap-4 sm:grid-cols-2">
                       <Field label="Name *" value={a.name} onChange={(v) => update("name", v)} />
                       <Field label="Email *" type="email" value={a.email} onChange={(v) => update("email", v)} />
+                      <Field label="WhatsApp / Phone *" type="tel" value={a.phone} onChange={(v) => update("phone", v)} placeholder="e.g. +237 6XX XXX XXX" />
                       <Field label="Company / Project" value={a.company ?? ""} onChange={(v) => update("company", v)} />
                       <Field label="Who's the audience?" value={a.audience ?? ""} onChange={(v) => update("audience", v)} placeholder="e.g. B2B SaaS founders" />
                     </div>
@@ -259,6 +260,7 @@ export function BookingModal({ open, onClose }: Props) {
                       <Row k="Service" v={service.label} />
                       <Row k="Name" v={a.name} />
                       <Row k="Email" v={a.email} />
+                      <Row k="Phone" v={a.phone} />
                       <Row k="Budget" v={`$${a.budget.toLocaleString()}`} />
                       <Row k="Timeline" v={`${a.timelineWeeks} weeks`} />
                       <Row k="Brief" v={a.hasBrief ?? "—"} />
