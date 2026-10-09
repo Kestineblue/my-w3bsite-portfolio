@@ -3,6 +3,7 @@ import { createServerFn } from "@tanstack/react-start";
 export type NotifyPayload = {
   name: string;
   email: string;
+  phone?: string | null;
   company?: string | null;
   service: string;
   budget: string;
