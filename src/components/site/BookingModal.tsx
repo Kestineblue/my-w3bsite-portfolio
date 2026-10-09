@@ -149,7 +149,15 @@ export function BookingModal({ open, onClose }: Props) {
                     : "Your inquiry was received but isn't a fit right now. Best of luck with the build."}
                 </p>
 
-                <div className="mt-8 border border-border bg-foreground/[0.03] p-5">
+                <div className="mt-8 border border-primary bg-primary/10 p-5">
+                  <p className="tick-label !text-primary">[ RESPONSE WINDOW ]</p>
+                  <p className="mt-2 text-sm leading-relaxed">
+                    Enquiry received. I respond within <span className="font-bold text-primary">12 hours</span> at{" "}
+                    <span className="text-foreground">{a.email}</span> or <span className="text-foreground">{a.phone}</span>.
+                  </p>
+                </div>
+
+                <div className="mt-6 border border-border bg-foreground/[0.03] p-5">
                   <p className="tick-label flex items-center gap-2">
                     <Lock className="h-3 w-3" /> [ CONTACT CHANNELS — LOCKED ]
                   </p>
@@ -165,12 +173,19 @@ export function BookingModal({ open, onClose }: Props) {
                     </li>
                   </ul>
                   <p className="mt-4 text-[11px] leading-relaxed text-muted-foreground/80">
-                    Channels unlock after manual approval. Approved leads get contacted at{" "}
-                    <span className="text-foreground">{a.email}</span> within 48 hours.
+                    Channels unlock after manual approval.
                   </p>
                 </div>
 
                 <div className="mt-8 flex flex-wrap gap-3">
+                  <a
+                    href={`https://wa.me/237680266954?text=${encodeURIComponent(`Hi Kestine — I just submitted an enquiry for ${service.label}. Name: ${a.name}. Budget: $${a.budget.toLocaleString()}, timeline: ${a.timelineWeeks} weeks.`)}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="glow-cta inline-flex items-center gap-3 border border-primary bg-primary px-6 py-3 text-xs uppercase tracking-[0.22em] text-primary-foreground"
+                  >
+                    Confirm on WhatsApp <ArrowRight className="h-4 w-4" />
+                  </a>
                   <button onClick={onClose} className="inline-flex items-center gap-3 border border-foreground bg-foreground px-6 py-3 text-xs uppercase tracking-[0.22em] text-background">Close <Check className="h-4 w-4" /></button>
                 </div>
               </Screen>
