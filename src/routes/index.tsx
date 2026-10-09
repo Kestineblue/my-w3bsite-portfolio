@@ -224,6 +224,14 @@ function AboutMe({ onBook }: { onBook: () => void }) {
                   <Tick>Deliverables</Tick>
                   <ul className="mt-2 space-y-1 text-sm">{c.deliverables.map((o) => <li key={o}>· {o}</li>)}</ul>
                 </div>
+                <div>
+                  <Tick>Stack</Tick>
+                  <ul className="mt-2 flex flex-wrap gap-1.5">
+                    {c.stack.map((s) => (
+                      <li key={s} className="border border-border px-2 py-0.5 text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{s}</li>
+                    ))}
+                  </ul>
+                </div>
               </div>
 
               <button type="button" onClick={openBooking} className="mt-8 inline-flex items-center justify-between border-t border-border pt-5 text-[11px] uppercase tracking-[0.22em] text-foreground transition group-hover:text-primary">
