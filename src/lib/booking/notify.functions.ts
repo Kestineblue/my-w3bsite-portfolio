@@ -3,6 +3,7 @@ import { createServerFn } from "@tanstack/react-start";
 export type NotifyPayload = {
   name: string;
   email: string;
+  phone?: string | null;
   company?: string | null;
   service: string;
   budget: string;
@@ -15,7 +16,7 @@ export type NotifyPayload = {
 function buildMessage(p: NotifyPayload) {
   return [
     `NEW BOOKING — ${p.verdict.toUpperCase()} (${p.score}/100)`,
-    `${p.name} <${p.email}>${p.company ? ` · ${p.company}` : ""}`,
+    `${p.name} <${p.email}>${p.phone ? ` · ${p.phone}` : ""}${p.company ? ` · ${p.company}` : ""}`,
     `Service: ${p.service}`,
     `Budget: ${p.budget} · Timeline: ${p.timeline}`,
     p.flags.length ? `Flags:\n${p.flags.join("\n")}` : "",

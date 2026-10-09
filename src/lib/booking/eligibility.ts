@@ -20,6 +20,7 @@ export type BookingAnswers = {
   service: ServiceKey;
   name: string;
   email: string;
+  phone: string;
   company?: string;
   audience?: string;
   problem?: string;

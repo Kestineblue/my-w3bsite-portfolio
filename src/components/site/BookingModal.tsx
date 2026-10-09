@@ -18,7 +18,7 @@ const STEPS = ["Service", "About You", "Project", "Budget & Time", "Working Styl
 
 const empty: BookingAnswers = {
   service: "brand",
-  name: "", email: "", company: "",
+  name: "", email: "", phone: "", company: "",
   audience: "", problem: "",
   budget: 0, timelineWeeks: 0,
   scope: "", hasBrief: "partial",
@@ -50,7 +50,7 @@ export function BookingModal({ open, onClose }: Props) {
   const canNext = () => {
     switch (step) {
       case 0: return !!a.service;
-      case 1: return a.name.trim().length > 1 && /^.+@.+\..+$/.test(a.email);
+      case 1: return a.name.trim().length > 1 && /^.+@.+\..+$/.test(a.email) && a.phone.trim().length >= 7;
       case 2: return (a.problem?.trim().length ?? 0) >= 20;
       case 3: return a.budget > 0 && a.timelineWeeks > 0;
       case 4: return !!a.upfrontOk && !!a.trialWork && !!a.isCrypto;
@@ -80,7 +80,7 @@ export function BookingModal({ open, onClose }: Props) {
     try {
       await notifyWhatsApp({
         data: {
-          name: a.name, email: a.email, company: a.company || null,
+          name: a.name, email: a.email, phone: a.phone || null, company: a.company || null,
           service: service.label,
           budget: `$${a.budget.toLocaleString()}`,
           timeline: `${a.timelineWeeks} weeks`,
@@ -149,7 +149,15 @@ export function BookingModal({ open, onClose }: Props) {
                     : "Your inquiry was received but isn't a fit right now. Best of luck with the build."}
                 </p>
 
-                <div className="mt-8 border border-border bg-foreground/[0.03] p-5">
+                <div className="mt-8 border border-primary bg-primary/10 p-5">
+                  <p className="tick-label !text-primary">[ RESPONSE WINDOW ]</p>
+                  <p className="mt-2 text-sm leading-relaxed">
+                    Enquiry received. I respond within <span className="font-bold text-primary">12 hours</span> at{" "}
+                    <span className="text-foreground">{a.email}</span> or <span className="text-foreground">{a.phone}</span>.
+                  </p>
+                </div>
+
+                <div className="mt-6 border border-border bg-foreground/[0.03] p-5">
                   <p className="tick-label flex items-center gap-2">
                     <Lock className="h-3 w-3" /> [ CONTACT CHANNELS — LOCKED ]
                   </p>
@@ -165,12 +173,19 @@ export function BookingModal({ open, onClose }: Props) {
                     </li>
                   </ul>
                   <p className="mt-4 text-[11px] leading-relaxed text-muted-foreground/80">
-                    Channels unlock after manual approval. Approved leads get contacted at{" "}
-                    <span className="text-foreground">{a.email}</span> within 48 hours.
+                    Channels unlock after manual approval.
                   </p>
                 </div>
 
                 <div className="mt-8 flex flex-wrap gap-3">
+                  <a
+                    href={`https://wa.me/237680266954?text=${encodeURIComponent(`Hi Kestine — I just submitted an enquiry for ${service.label}. Name: ${a.name}. Budget: $${a.budget.toLocaleString()}, timeline: ${a.timelineWeeks} weeks.`)}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="glow-cta inline-flex items-center gap-3 border border-primary bg-primary px-6 py-3 text-xs uppercase tracking-[0.22em] text-primary-foreground"
+                  >
+                    Confirm on WhatsApp <ArrowRight className="h-4 w-4" />
+                  </a>
                   <button onClick={onClose} className="inline-flex items-center gap-3 border border-foreground bg-foreground px-6 py-3 text-xs uppercase tracking-[0.22em] text-background">Close <Check className="h-4 w-4" /></button>
                 </div>
               </Screen>
@@ -206,6 +221,7 @@ export function BookingModal({ open, onClose }: Props) {
                     <div className="mt-8 grid gap-4 sm:grid-cols-2">
                       <Field label="Name *" value={a.name} onChange={(v) => update("name", v)} />
                       <Field label="Email *" type="email" value={a.email} onChange={(v) => update("email", v)} />
+                      <Field label="WhatsApp / Phone *" type="tel" value={a.phone} onChange={(v) => update("phone", v)} placeholder="e.g. +237 6XX XXX XXX" />
                       <Field label="Company / Project" value={a.company ?? ""} onChange={(v) => update("company", v)} />
                       <Field label="Who's the audience?" value={a.audience ?? ""} onChange={(v) => update("audience", v)} placeholder="e.g. B2B SaaS founders" />
                     </div>
@@ -259,6 +275,7 @@ export function BookingModal({ open, onClose }: Props) {
                       <Row k="Service" v={service.label} />
                       <Row k="Name" v={a.name} />
                       <Row k="Email" v={a.email} />
+                      <Row k="Phone" v={a.phone} />
                       <Row k="Budget" v={`$${a.budget.toLocaleString()}`} />
                       <Row k="Timeline" v={`${a.timelineWeeks} weeks`} />
                       <Row k="Brief" v={a.hasBrief ?? "—"} />
