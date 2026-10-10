@@ -56,16 +56,22 @@ export const notifyWhatsApp = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const lovKey = process.env["LOVABLE_API_KEY"];
     const resendKey = process.env["RESEND_API_KEY"];
-    if (!lovKey || !resendKey) return { sent: false, reason: "not_configured" as const };
+    if (!resendKey) return { sent: false, reason: "not_configured" as const };
+
+    // On Lovable: route through the connector gateway.
+    // Elsewhere: set RESEND_API_KEY to your own Resend key (re_...) and omit LOVABLE_API_KEY.
+    const viaGateway = Boolean(lovKey);
+    const url = viaGateway
+      ? "https://connector-gateway.lovable.dev/resend/emails"
+      : "https://api.resend.com/emails";
+    const headers: Record<string, string> = viaGateway
+      ? { "Content-Type": "application/json", Authorization: `Bearer ${lovKey}`, "X-Connection-Api-Key": resendKey }
+      : { "Content-Type": "application/json", Authorization: `Bearer ${resendKey}` };
 
     try {
-      const res = await fetch("https://connector-gateway.lovable.dev/resend/emails", {
+      const res = await fetch(url, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${lovKey}`,
-          "X-Connection-Api-Key": resendKey,
-        },
+        headers,
         body: JSON.stringify({
           from: "Noteworthy Dev <onboarding@resend.dev>",
           to: [OWNER_EMAIL],
