@@ -1,7 +1,8 @@
 # Roadmap
 
 ## Open
-- (none)
+- Optimize homepage copy and five service offers without prices or unsupported promises.
+- Improve public-page search metadata and verify the enquiry path.
 
 ## Done
 - Tech stack tags on all five capability cards
