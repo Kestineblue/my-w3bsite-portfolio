@@ -10,6 +10,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import siteIcon from "../assets/logo.png";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -69,19 +70,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#1B1B1B" },
-      { title: "Kestine Andrew's — Noteworthy Dev & Designer" },
-      { name: "description", content: "Kestine Andrew's builds brands, designs systems, and ships software for ambitious companies. Brand identity, web development, mobile apps, software engineering, SEO and paid ads." },
       { name: "author", content: "Kestine Andrew's" },
-      { property: "og:title", content: "Kestine Andrew's — Noteworthy Dev & Designer" },
-      { property: "og:description", content: "Building brands. Designing systems. Shipping software." },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Noteworthy Dev" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Kestine Andrew's — Noteworthy Dev & Designer" },
-      { name: "twitter:description", content: "Building brands. Designing systems. Shipping software." },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      { rel: "icon", type: "image/png", href: siteIcon },
     ],
     scripts: [
       {

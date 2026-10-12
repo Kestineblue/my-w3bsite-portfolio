@@ -11,6 +11,8 @@ import { TextReveal } from "../components/site/TextReveal";
 import { Counter } from "../components/site/Counter";
 import { BookingModal } from "../components/site/BookingModal";
 import { LiteYouTube } from "../components/site/LiteYouTube";
+import { Button } from "../components/ui/button";
+import { SITE_URL } from "../lib/seo";
 
 import {
   capabilities, projects, results, process, faqs, testimonials,
@@ -23,15 +25,31 @@ export const Route = createFileRoute("/")({
   }),
   head: () => ({
     meta: [
-      { title: "Kestine Andrew's — Building Brands, Designing Systems, Shipping Software" },
-      { name: "description", content: "Personal practice of Kestine Andrew's. Brand identity, web development, mobile apps, software engineering, SEO and paid ads." },
-      { property: "og:title", content: "Kestine Andrew's — Noteworthy Dev & Designer" },
-      { property: "og:description", content: "Brand identity, web development, mobile apps, software engineering, SEO and paid ads by Kestine Andrew's." },
+      { title: "Kestine Andrew's | Brand Design & Software Development" },
+      { name: "description", content: "Brand identity design, custom websites, mobile apps and business software by Kestine Andrew's. SEO and paid ads for your next launch. Discuss your project." },
+      { property: "og:title", content: "Kestine Andrew's | Brand Design & Software Development" },
+      { property: "og:description", content: "Build a clearer brand, a useful product or a better business workflow. Explore five project-focused services and selected work." },
+      { name: "twitter:title", content: "Kestine Andrew's | Brand Design & Software Development" },
+      { name: "twitter:description", content: "Brand identity, websites, mobile apps, custom software, SEO and paid ads. Explore the work and discuss your project." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:url", content: "/" },
+      { property: "og:url", content: `${SITE_URL}/` },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
+    scripts: [{
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: "Design and development services by Kestine Andrew's",
+        itemListElement: capabilities.map((service, index) => ({
+          "@type": "ListItem", position: index + 1,
+          item: { "@type": "Service", name: service.title, description: service.desc,
+            provider: { "@type": "Person", name: "Kestine Andrew's" },
+            url: `${SITE_URL}/#about` },
+        })),
+      }),
+    }],
   }),
   component: Home,
 });
@@ -92,7 +110,7 @@ function Hero({ onBook }: { onBook: () => void }) {
             as="h1"
             className="display-xl mt-10 text-[#E7E7E7]"
             lines={[
-              "BUILDING SOFTWARES.",
+              "BUILDING SOFTWARE.",
               "CRAFTING BRANDS.",
               <span className="text-[#1B1B1B]">THROUGH SYSTEMS.</span>,
             ]}
@@ -106,18 +124,18 @@ function Hero({ onBook }: { onBook: () => void }) {
             stagger={0.06}
             duration={0.7}
             lines={[
-              "Softwares, products and brands —",
-              "designed, built and shipped with\u00a0 .",
+              "Brand identity, websites, mobile apps and custom software.",
+              "I turn business goals into products people can use.",
             ]}
           />
 
 
           <Reveal delay={0.2}>
             <div className="mt-10 flex flex-wrap gap-3">
-              <button type="button" onClick={openBooking} className="glow-cta group inline-flex items-center gap-3 border border-[#1B1B1B] bg-[#1B1B1B] px-6 py-4 text-xs uppercase tracking-[0.22em] text-[#E7E7E7] transition-all duration-300 hover:bg-[#E7E7E7] hover:border-[#E7E7E7] hover:text-[#1B1B1B]">
-                <Calendar className="h-4 w-4" /> Book Discovery Call
+              <Button type="button" onClick={openBooking} variant="outline" className="glow-cta group h-auto rounded-none border-foreground bg-foreground px-6 py-4 text-xs uppercase tracking-[0.22em] text-background hover:border-background hover:bg-background hover:text-foreground">
+                <Calendar className="h-4 w-4" /> Discuss Your Project
                 <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </button>
+              </Button>
               <a href="#work" className="group inline-flex items-center gap-3 border border-[#E7E7E7] px-6 py-4 text-xs uppercase tracking-[0.22em] text-[#E7E7E7] transition hover:bg-[#E7E7E7] hover:text-[#1B1B1B]">
                 View Projects <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
               </a>
@@ -164,7 +182,7 @@ function AboutMe({ onBook }: { onBook: () => void }) {
               </div>
               <p className="font-display text-xs uppercase tracking-[0.22em] text-muted-foreground">Personal practice</p>
               <p className="display-lg">Kestine Andrew's</p>
-              <p className="text-sm text-muted-foreground">Engineer and designer. I build softwares,brands and websites for small and established businesses.</p>
+              <p className="text-sm text-muted-foreground">Independent engineer and designer. I build brands, websites and software for founders and established businesses.</p>
               <ul className="space-y-2 border-t border-border pt-6 text-sm">
                 <li className="flex justify-between"><span className="tick-label">Discipline</span> <span>Engineering + Design</span></li>
                 <li className="flex justify-between"><span className="tick-label">Modus</span> <span>Systems Thinking</span></li>
@@ -179,14 +197,12 @@ function AboutMe({ onBook }: { onBook: () => void }) {
                 EVERY PROJECT FOLLOWS 3 STEPS.
                 <span className="text-muted-foreground">&nbsp;DISCOVERY FIRST. THEN STRATEGY. AND EXECUTION.</span>
               </p>
-              <p>I build value driven brands with unique personalities and softwares with guaranteed results, user satisfaction and security. My work is precise because my process is.</p>
+              <p>Your brand should be recognizable. Your software should solve a real problem. I bring design and engineering together to build both.</p>
               <p>
-                <span className="text-foreground">Design taught me the power of frameworks.</span>&nbsp;From client discovery&nbsp;
-                call, to project strategy and Careful execution. this ensures&nbsp;
-                value driven results and costumer satisfaction.
+                <span className="text-foreground">Start with the problem.</span>&nbsp;We define your audience, goals and constraints before choosing the direction. You know what is being built and why.
               </p>
               <p>
-                <span className="text-foreground">Building software has shown me.</span>&nbsp;your product is only as good as the user says it is,which is why i make sure to pick the right technologies and frameworks before building, prioritize security, make sure the platform is built to scale.
+                <span className="text-foreground">Build for the people using it.</span>&nbsp;I choose tools to suit the project, with attention to usability, security, performance and future maintenance.
               </p>
               <p className="border-l-2 border-primary pl-5 text-foreground">Detail. Strategy. Execution. For every project.</p>
             </div>
@@ -196,11 +212,12 @@ function AboutMe({ onBook }: { onBook: () => void }) {
         <div className="mt-24 flex items-center justify-between border-b border-border pb-4">
           <p className="tick-label flex items-center gap-3">
             <span className="inline-block h-1.5 w-1.5 bg-primary" aria-hidden />
-            [ CAPABILITIES / {capabilities.length.toString().padStart(2, "0")} ] What I Build
+            [ SERVICES / {capabilities.length.toString().padStart(2, "0")} ] Project-Focused Services
           </p>
           <p className="tick-label hidden sm:block">FIVE DISCIPLINES</p>
         </div>
 
+        <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground">Choose the service that matches your next step. Each project is scoped around your goals, with deliverables and a quote agreed before work begins.</p>
         <div className="mt-8 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3">
           {capabilities.map((c, i) => (
             <Reveal key={c.code} delay={(i % 3) * 0.05} className="group relative flex flex-col bg-background p-8 transition-colors hover:bg-surface">
@@ -213,11 +230,16 @@ function AboutMe({ onBook }: { onBook: () => void }) {
                 )}
               </div>
               <h3 className="mt-8 font-display text-2xl font-bold uppercase leading-none">{c.title}</h3>
+              <p className="mt-3 text-xs uppercase text-primary">{c.offer}</p>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{c.desc}</p>
 
               <div className="mt-8 space-y-4 border-t border-border pt-6">
                 <div>
-                  <Tick>Outcomes</Tick>
+                  <Tick>Best For</Tick>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{c.bestFor}</p>
+                </div>
+                <div>
+                  <Tick>Project Focus</Tick>
                   <ul className="mt-2 space-y-1 text-sm">{c.outcomes.map((o) => <li key={o}>· {o}</li>)}</ul>
                 </div>
                 <div>
@@ -234,9 +256,9 @@ function AboutMe({ onBook }: { onBook: () => void }) {
                 </div>
               </div>
 
-              <button type="button" onClick={openBooking} className="mt-8 inline-flex items-center justify-between border-t border-border pt-5 text-[11px] uppercase tracking-[0.22em] text-foreground transition group-hover:text-primary">
-                {c.upcoming ? "Join the waitlist" : "Discuss this capability"} <ArrowUpRight className="h-4 w-4" />
-              </button>
+              <Button type="button" onClick={openBooking} variant="link" className="mt-auto h-auto justify-between whitespace-normal rounded-none border-t border-border px-0 pt-5 text-left text-[11px] uppercase text-foreground hover:no-underline group-hover:text-primary">
+                {c.upcoming ? "Join the waitlist" : "Discuss Your Project"} <ArrowUpRight className="h-4 w-4" />
+              </Button>
 
             </Reveal>
           ))}
@@ -415,9 +437,9 @@ function Content() {
 
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-6 border-t border-border pt-8">
-          <p className="max-w-xl text-sm text-muted-foreground">A YouTube channel documenting the design, engineering and shipping of real projects. New episodes drop monthly.</p>
+          <p className="max-w-xl text-sm text-muted-foreground">Design and development videos selected for reference. Original project breakdowns are coming soon.</p>
           <a href="https://www.youtube.com/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 border border-foreground px-5 py-3 text-[11px] uppercase tracking-[0.22em] hover:bg-foreground hover:text-background">
-            See Channel <ArrowUpRight className="h-4 w-4" />
+            Explore YouTube <ArrowUpRight className="h-4 w-4" />
           </a>
 
         </div>
@@ -488,16 +510,16 @@ function Contact({ onBook }: { onBook: () => void }) {
 
         <Reveal delay={0.1}>
           <p className="mt-10 max-w-xl text-base text-primary-foreground/85 sm:text-lg whitespace-pre-line">
-            Have a project?, reach out below let's talk.
-            {"\n"}You're an enquiry away from your dream product/brand
+            Tell me what you want to build, who it is for and what needs to change.
+            {"\n"}I respond to enquiries within 12 hours.
           </p>
         </Reveal>
 
         <Reveal delay={0.2}>
           <div className="mt-12 flex flex-wrap gap-3">
-            <button type="button" onClick={openBooking} className="group inline-flex items-center gap-3 border border-primary-foreground bg-primary-foreground px-7 py-5 text-xs uppercase tracking-[0.22em] text-primary transition hover:bg-background hover:text-foreground hover:border-background">
-              <Calendar className="h-4 w-4" /> Book A Call <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </button>
+            <Button type="button" onClick={openBooking} variant="outline" className="group h-auto rounded-none border-primary-foreground bg-primary-foreground px-7 py-5 text-xs uppercase text-primary hover:border-background hover:bg-background hover:text-foreground">
+              <Calendar className="h-4 w-4" /> Start Your Enquiry <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Button>
             <a href="mailto:mebunekestine23@gmail.com" className="group inline-flex items-center gap-3 border border-primary-foreground px-7 py-5 text-xs uppercase tracking-[0.22em] text-primary-foreground transition hover:bg-primary-foreground hover:text-primary">
               <Mail className="h-4 w-4" /> Send Email <ArrowUpRight className="h-4 w-4" />
             </a>
@@ -506,8 +528,8 @@ function Contact({ onBook }: { onBook: () => void }) {
 
         <div className="mt-20 grid gap-6 border-t border-primary-foreground/30 pt-8 sm:grid-cols-3">
           {[
-            ["EMAIL", "hello@noteworthy.dev"],
-            ["BOOKING", "Q3 — Q4 / 2026"],
+            ["NEXT STEP", "Enquiry → review → call"],
+            ["RESPONSE", "Within 12 hours"],
             ["WORLDWIDE", "Async + weekly syncs"],
           ].map(([k, v]) => (
             <div key={k}>
