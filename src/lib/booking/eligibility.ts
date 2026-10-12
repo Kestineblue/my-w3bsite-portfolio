@@ -9,11 +9,11 @@ export const SERVICES: {
   minWeeks: number;
   upcoming?: boolean;
 }[] = [
-  { key: "brand",    code: "S/01", label: "Brand Identity",        short: "Logo, type, color and guidelines.", minBudget: 500,  minWeeks: 3 },
-  { key: "web",      code: "S/02", label: "Web Development",       short: "Marketing sites, CMS, editorial builds.", minBudget: 3000, minWeeks: 4 },
-  { key: "app",      code: "S/03", label: "Mobile App",            short: "Cross-platform iOS + Android.",           minBudget: 5000, minWeeks: 12 },
-  { key: "software", code: "S/04", label: "Software / Platform",   short: "Dashboards, APIs, internal tools.",      minBudget: 5000, minWeeks: 12 },
-  { key: "seo-ads",  code: "S/05", label: "SEO & Ads",            short: "Search optimization and paid ad campaigns.", minBudget: 500, minWeeks: 3 },
+  { key: "brand",    code: "S/01", label: "Brand Identity Design", short: "Brand launch or refresh: logo, visuals and guidelines.", minBudget: 500,  minWeeks: 3 },
+  { key: "web",      code: "S/02", label: "Web Development",       short: "Business websites, CMS and custom web apps.", minBudget: 3000, minWeeks: 4 },
+  { key: "app",      code: "S/03", label: "Mobile App Development", short: "Mobile products and MVPs for iOS / Android.", minBudget: 5000, minWeeks: 12 },
+  { key: "software", code: "S/04", label: "Custom Software Development", short: "Workflow tools, APIs and connected business platforms.", minBudget: 5000, minWeeks: 12 },
+  { key: "seo-ads",  code: "S/05", label: "SEO & Paid Ads",        short: "SEO optimization, Google Ads and Meta campaigns.", minBudget: 500, minWeeks: 3 },
 ];
 
 export type BookingAnswers = {

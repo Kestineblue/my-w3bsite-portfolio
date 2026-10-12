@@ -4,6 +4,7 @@ import { Nav } from "../components/site/Nav";
 import { SectionLabel } from "../components/site/SectionLabel";
 import { Reveal } from "../components/site/Reveal";
 import { projects } from "../lib/site-data";
+import { SITE_URL } from "../lib/seo";
 
 export const Route = createFileRoute("/work/$slug")({
   loader: ({ params }) => {
@@ -13,9 +14,9 @@ export const Route = createFileRoute("/work/$slug")({
   },
   head: ({ loaderData, params }) => ({
     meta: [
-      { title: `${loaderData?.project.title ?? "Case Study"} — Kestine Andrew's` },
+      { title: `${loaderData?.project.title ?? "Case Study"} | ${loaderData?.project.category ?? "Selected Work"} — Kestine Andrew's` },
       { name: "description", content: loaderData?.project.summary ?? "Case study" },
-      { property: "og:title", content: `${loaderData?.project.title} — Case Study` },
+      { property: "og:title", content: `${loaderData?.project.title ?? "Selected Work"} — Kestine Andrew's Case Study` },
       { property: "og:description", content: loaderData?.project.summary ?? "" },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -23,9 +24,9 @@ export const Route = createFileRoute("/work/$slug")({
         { property: "og:image", content: loaderData.project.cover },
         { name: "twitter:image", content: loaderData.project.cover },
       ] : []),
-      { property: "og:url", content: `/work/${params.slug}` },
+      { property: "og:url", content: `${SITE_URL}/work/${params.slug}` },
     ],
-    links: [{ rel: "canonical", href: `/work/${params.slug}` }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/work/${params.slug}` }],
   }),
   notFoundComponent: () => (
     <div className="min-h-dvh bg-background"><Nav /><main className="mx-auto max-w-[1400px] px-8 pt-40 text-center"><p className="tick-label">[ NOT FOUND ]</p><h1 className="display-xl mt-4">Case Study Missing</h1><p className="mt-4 text-sm text-muted-foreground">This project doesn't exist or has been retired.</p><Link to="/" className="mt-8 inline-block border border-foreground px-6 py-3 text-xs uppercase tracking-[0.2em]">← Return Home</Link></main></div>

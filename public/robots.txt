@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://project-ab3a94.lovable.app/sitemap.xml
