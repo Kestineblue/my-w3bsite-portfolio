@@ -1,10 +1,11 @@
 # Roadmap
 
 ## Open
-- Optimize homepage copy and five service offers without prices or unsupported promises.
-- Improve public-page search metadata and verify the enquiry path.
+- (none)
 
 ## Done
+- Optimized homepage copy and five project-focused service offers; removed ranking and performance guarantees.
+- Updated public-page titles, canonical URLs, service structured data, branded favicon and absolute sitemap URLs; verified service and project enquiry buttons.
 - Tech stack tags on all five capability cards
 - Enquiry form: phone/WhatsApp field (required), 12-hour response notice, "Confirm on WhatsApp" button with pre-filled message
 - Enquiry notifications switched to email via Resend (test email delivered, HTTP 200); WhatsApp auto-send dropped — not supported without approved Business setup
