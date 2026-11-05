@@ -174,7 +174,7 @@ function CaseStudy() {
         <section className="border-b border-border bg-primary text-primary-foreground">
           <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-6 px-5 py-16 sm:px-8 sm:py-24">
             <h2 className="display-lg max-w-2xl">Want a system like this?</h2>
-            <Link to="/" search={{ book: "1" }} className="group inline-flex items-center gap-3 border border-primary-foreground bg-primary-foreground px-6 py-4 text-xs uppercase tracking-[0.22em] text-primary hover:bg-background hover:text-foreground hover:border-background">
+            <Link to="/" search={{ book: "1" }} onClick={() => window.__lovableEvents?.track?.("project.enquiry_button_clicked", { source: "case_study" })} className="group inline-flex items-center gap-3 border border-primary-foreground bg-primary-foreground px-6 py-4 text-xs uppercase tracking-[0.22em] text-primary hover:bg-background hover:text-foreground hover:border-background">
               Start A Project <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </div>

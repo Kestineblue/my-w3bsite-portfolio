@@ -1,7 +1,8 @@
 # Roadmap
 
 ## Open
-- (none)
+- Build a session-only, level-based enquiry chat with guided choices, AI follow-ups and progress.
+- Track service views, enquiry clicks and completed discovery requests.
 
 ## Done
 - Optimized homepage copy and five project-focused service offers; removed ranking and performance guarantees.
