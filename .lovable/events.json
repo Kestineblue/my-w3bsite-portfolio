@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.enquiry_button_clicked": {
+      "event_schema_version": 1,
+      "description": "A visitor clicks an existing discovery enquiry button.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source"
+        ],
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "navigation",
+              "hero",
+              "services",
+              "contact",
+              "case_study"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
