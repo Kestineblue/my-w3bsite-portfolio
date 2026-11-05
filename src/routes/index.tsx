@@ -65,18 +65,18 @@ function Home() {
   return (
     <div className="min-h-dvh bg-background text-foreground">
       <Nav onBook={() => setBookingOpen(true)} />
-      <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />
+      {bookingOpen && <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />}
       <main id="main">
-        <Hero onBook={() => setBookingOpen(true)} />
+        <Hero onBook={() => { window.__lovableEvents?.track?.("project.enquiry_button_clicked", { source: "hero" }); setBookingOpen(true); }} />
         <Marquee />
         <SelectedWork />
-        <AboutMe onBook={() => setBookingOpen(true)} />
+        <AboutMe onBook={() => { window.__lovableEvents?.track?.("project.enquiry_button_clicked", { source: "services" }); setBookingOpen(true); }} />
         <Testimonials />
 
         <Process />
         <Content />
         <FAQ />
-        <Contact onBook={() => setBookingOpen(true)} />
+        <Contact onBook={() => { window.__lovableEvents?.track?.("project.enquiry_button_clicked", { source: "contact" }); setBookingOpen(true); }} />
       </main>
       <Footer />
     </div>
