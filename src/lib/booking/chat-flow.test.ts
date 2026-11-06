@@ -1,5 +1,11 @@
 import { describe, expect, test } from "vitest";
-import { applyChatAnswer, CHAT_FIELDS, INITIAL_ANSWERS, LEVELS, validateChatAnswer } from "./chat-flow";
+import {
+  applyChatAnswer,
+  CHAT_FIELDS,
+  INITIAL_ANSWERS,
+  LEVELS,
+  validateChatAnswer,
+} from "./chat-flow";
 
 describe("level-based enquiry", () => {
   test("offers the five existing services through one session", () => {
