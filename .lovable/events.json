@@ -1,6 +1,42 @@
 {
   "schema_version": 1,
   "events": {
+    "project.discovery_call_requested": {
+      "event_schema_version": 1,
+      "description": "A discovery-call enquiry is successfully saved, before manual approval.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "service",
+          "verdict"
+        ],
+        "properties": {
+          "service": {
+            "type": "string",
+            "enum": [
+              "brand",
+              "web",
+              "app",
+              "software",
+              "seo-ads"
+            ]
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "fit",
+              "adjust",
+              "declined"
+            ]
+          }
+        }
+      }
+    },
     "project.enquiry_button_clicked": {
       "event_schema_version": 1,
       "description": "A visitor clicks an existing discovery enquiry button.",
