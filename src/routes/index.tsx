@@ -1,7 +1,7 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 
 import { ArrowUpRight, ArrowRight, Plus, Mail, Calendar, Play } from "lucide-react";
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import portrait from "../assets/portrait.jpg";
 import wordmarkRed from "../assets/wordmark-red.png.asset.json";
 import { Nav } from "../components/site/Nav";
@@ -61,6 +61,7 @@ function Tick({ children }: { children: React.ReactNode }) {
 function Home() {
   const search = Route.useSearch();
   const [bookingOpen, setBookingOpen] = useState(search.book === "1");
+  useEffect(() => { if (search.book === "1") setBookingOpen(true); }, [search.book]);
 
   return (
     <div className="min-h-dvh bg-background text-foreground">
