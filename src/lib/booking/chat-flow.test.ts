@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, test } from "vitest";
 import { applyChatAnswer, CHAT_FIELDS, INITIAL_ANSWERS, LEVELS, validateChatAnswer } from "./chat-flow";
 
 describe("level-based enquiry", () => {
