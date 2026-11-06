@@ -1,7 +1,7 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 
 import { ArrowUpRight, ArrowRight, Plus, Mail, Calendar, Play } from "lucide-react";
-import { useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import portrait from "../assets/portrait.jpg";
 import wordmarkRed from "../assets/wordmark-red.png.asset.json";
 import { Nav } from "../components/site/Nav";
@@ -9,7 +9,7 @@ import { SectionLabel } from "../components/site/SectionLabel";
 import { Reveal } from "../components/site/Reveal";
 import { TextReveal } from "../components/site/TextReveal";
 import { Counter } from "../components/site/Counter";
-import { BookingModal } from "../components/site/BookingModal";
+const BookingModal = lazy(() => import("../components/site/BookingModal").then((m) => ({ default: m.BookingModal })));
 import { LiteYouTube } from "../components/site/LiteYouTube";
 import { Button } from "../components/ui/button";
 import { SITE_URL } from "../lib/seo";
@@ -61,11 +61,12 @@ function Tick({ children }: { children: React.ReactNode }) {
 function Home() {
   const search = Route.useSearch();
   const [bookingOpen, setBookingOpen] = useState(search.book === "1");
+  useEffect(() => { if (search.book === "1") setBookingOpen(true); }, [search.book]);
 
   return (
     <div className="min-h-dvh bg-background text-foreground">
       <Nav onBook={() => setBookingOpen(true)} />
-      {bookingOpen && <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />}
+      {bookingOpen && <Suspense fallback={null}><BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} /></Suspense>}
       <main id="main">
         <Hero onBook={() => { window.__lovableEvents?.track?.("project.enquiry_button_clicked", { source: "hero" }); setBookingOpen(true); }} />
         <Marquee />
