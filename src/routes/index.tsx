@@ -223,7 +223,7 @@ function AboutMe({ onBook }: { onBook: () => void }) {
           {capabilities.map((c, i) => (
             <Reveal key={c.code} delay={(i % 3) * 0.05} className="group relative flex flex-col bg-background p-8 transition-colors hover:bg-surface">
               <div className="flex items-center justify-between">
-                <Tick>[{c.code}]</Tick>
+                <Tick>{c.code.replace("C/", "")}</Tick>
                 {c.upcoming ? (
                   <span className="border border-primary px-2 py-0.5 text-[9px] uppercase tracking-[0.22em] text-primary">Upcoming</span>
                 ) : (
@@ -275,7 +275,7 @@ function Testimonials() {
   return (
     <section id="testimonials" className="border-b border-border">
       <div className="mx-auto max-w-[1400px] px-5 pt-24 sm:px-8 sm:pt-32">
-        <SectionLabel id="SECTION 02" right="PAST CLIENTS">Testimonials</SectionLabel>
+          <SectionLabel id="SECTION 02" right="PAST CLIENTS">Testimonials</SectionLabel>
       </div>
       <div className="group mt-12 overflow-hidden pb-24 sm:pb-32">
         <div className="flex w-max gap-px bg-border animate-[t-scroll_46s_linear_infinite] group-hover:[animation-play-state:paused]">
@@ -307,7 +307,7 @@ function Testimonials() {
       {/* RESULTS — merged below testimonials */}
       <div id="results" className="border-t border-border">
         <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32">
-        <SectionLabel id="SECTION 04" right="METRICS / TO DATE">Results</SectionLabel>
+          <SectionLabel id="SECTION 04" right="METRICS / TO DATE">Results</SectionLabel>
           <div className="mt-12 grid grid-cols-2 gap-px bg-border lg:grid-cols-4">
             {results.map((r) => (
               <Reveal key={r.label} className="bg-background p-8 sm:p-10">
