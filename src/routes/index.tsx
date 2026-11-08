@@ -244,10 +244,6 @@ function AboutMe({ onBook }: { onBook: () => void }) {
                   <ul className="mt-2 space-y-1 text-sm">{c.outcomes.map((o) => <li key={o}>· {o}</li>)}</ul>
                 </div>
                 <div>
-                  <Tick>Deliverables</Tick>
-                  <ul className="mt-2 space-y-1 text-sm">{c.deliverables.map((o) => <li key={o}>· {o}</li>)}</ul>
-                </div>
-                <div>
                   <Tick>Stack</Tick>
                   <ul className="mt-2 flex flex-wrap gap-1.5">
                     {c.stack.map((s) => (
@@ -527,18 +523,6 @@ function Contact({ onBook }: { onBook: () => void }) {
           </div>
         </Reveal>
 
-        <div className="mt-20 grid gap-6 border-t border-primary-foreground/30 pt-8 sm:grid-cols-3">
-          {[
-            ["NEXT STEP", "Enquiry → review → call"],
-            ["RESPONSE", "WITHIN 24 HOURS"],
-            ["WORLDWIDE", "Async + weekly syncs"],
-          ].map(([k, v]) => (
-            <div key={k}>
-              <p className="tick-label !text-primary-foreground/70">{k}</p>
-              <p className="mt-2 font-display text-sm uppercase">{v}</p>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );
