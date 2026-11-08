@@ -103,7 +103,7 @@ function Hero({ onBook }: { onBook: () => void }) {
       <div className="relative mx-auto max-w-[1400px] px-5 pb-16 pt-10 sm:px-8 lg:pb-24 lg:pt-16">
         <div className="flex flex-col">
           <div className="flex items-center justify-between border-b border-[#E7E7E7]/30 pb-4">
-            <span className="text-[0.72rem] uppercase tracking-[0.18em] text-[#E7E7E7]/80">[ INDEX / 00 — PERSONAL PRACTICE ]</span>
+            <span className="text-[0.72rem] uppercase tracking-[0.18em] text-[#E7E7E7]/80">PERSONAL PRACTICE</span>
             <span className="hidden text-[0.72rem] uppercase tracking-[0.18em] text-[#E7E7E7]/80 sm:block">EST. 2022 / EN</span>
           </div>
 
@@ -213,7 +213,7 @@ function AboutMe({ onBook }: { onBook: () => void }) {
         <div className="mt-24 flex items-center justify-between border-b border-border pb-4">
           <p className="tick-label flex items-center gap-3">
             <span className="inline-block h-1.5 w-1.5 bg-primary" aria-hidden />
-            [ SERVICES / {capabilities.length.toString().padStart(2, "0")} ] Project-Focused Services
+            [ SERVICES / 03 ] PROJECT-FOCUSED SERVICES
           </p>
           <p className="tick-label hidden sm:block">FIVE DISCIPLINES</p>
         </div>
@@ -223,7 +223,7 @@ function AboutMe({ onBook }: { onBook: () => void }) {
           {capabilities.map((c, i) => (
             <Reveal key={c.code} delay={(i % 3) * 0.05} className="group relative flex flex-col bg-background p-8 transition-colors hover:bg-surface">
               <div className="flex items-center justify-between">
-                <Tick>[{c.code}]</Tick>
+                <Tick>{c.code.replace("C/", "")}</Tick>
                 {c.upcoming ? (
                   <span className="border border-primary px-2 py-0.5 text-[9px] uppercase tracking-[0.22em] text-primary">Upcoming</span>
                 ) : (
@@ -275,7 +275,7 @@ function Testimonials() {
   return (
     <section id="testimonials" className="border-b border-border">
       <div className="mx-auto max-w-[1400px] px-5 pt-24 sm:px-8 sm:pt-32">
-        <SectionLabel id="SECTION 02" right={`${String(testimonials.length).padStart(2, "0")} CLIENTS`}>Testimonials</SectionLabel>
+          <SectionLabel id="SECTION 02" right="PAST CLIENTS">Testimonials</SectionLabel>
       </div>
       <div className="group mt-12 overflow-hidden pb-24 sm:pb-32">
         <div className="flex w-max gap-px bg-border animate-[t-scroll_46s_linear_infinite] group-hover:[animation-play-state:paused]">
@@ -285,7 +285,7 @@ function Testimonials() {
               className="flex h-full w-[86vw] flex-col bg-background p-8 sm:w-[520px] sm:p-10"
               aria-hidden={i >= testimonials.length}
             >
-              <p className="tick-label">[T/{String((i % testimonials.length) + 1).padStart(2, "0")}]</p>
+              <p className="tick-label">[{String((i % testimonials.length) + 1).padStart(2, "0")}]</p>
               <blockquote className="mt-6 whitespace-normal border-l-2 border-primary pl-5 text-base leading-relaxed text-foreground sm:text-lg">
                 “{t.quote}”
               </blockquote>
@@ -307,7 +307,7 @@ function Testimonials() {
       {/* RESULTS — merged below testimonials */}
       <div id="results" className="border-t border-border">
         <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32">
-          <SectionLabel id="SECTION 04" right="MEASURED / TO DATE">Results</SectionLabel>
+          <SectionLabel id="SECTION 04" right="METRICS / TO DATE">Results</SectionLabel>
           <div className="mt-12 grid grid-cols-2 gap-px bg-border lg:grid-cols-4">
             {results.map((r) => (
               <Reveal key={r.label} className="bg-background p-8 sm:p-10">
@@ -331,7 +331,7 @@ function SelectedWork() {
         <div className="flex items-center justify-between border-b border-background/20 pb-4">
           <p className="tick-label flex items-center gap-3 !text-background/60">
             <span className="inline-block h-1.5 w-1.5 bg-primary" aria-hidden />
-            [SECTION 03] Selected Work
+            [SECTION 01] SELECTED WORK
           </p>
           <p className="tick-label hidden !text-background/60 sm:block">CASE STUDIES / {projects.length.toString().padStart(2, "0")}</p>
         </div>
@@ -341,7 +341,7 @@ function SelectedWork() {
             <Reveal key={p.slug} delay={(i % 2) * 0.05}>
               <Link to="/work/$slug" params={{ slug: p.slug }} className="group relative block bg-foreground p-8 transition-colors hover:bg-background hover:text-foreground sm:p-12">
                 <div className="flex items-center justify-between text-background/60 group-hover:text-muted-foreground">
-                  <Tick>[CASE STUDY · {p.num}]</Tick>
+                  <Tick>[CASE STUDY · {p.num.replace("P/", "")}]</Tick>
                   <Tick>{p.year}</Tick>
                 </div>
 
@@ -373,7 +373,7 @@ function Process() {
   return (
     <section id="process" className="border-b border-border blueprint">
       <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32">
-        <SectionLabel id="SECTION 05" right="WORKFLOW / 07 STEPS">Process</SectionLabel>
+        <SectionLabel id="SECTION 05" right="WORKFLOW">Process</SectionLabel>
         <div className="mt-12 grid gap-px bg-border">
           {process.map((s) => (
             <Reveal key={s.step}>
@@ -438,7 +438,7 @@ function Content() {
 
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-6 border-t border-border pt-8">
-          <p className="max-w-xl text-sm text-muted-foreground">Design and development videos selected for reference. Original project breakdowns are coming soon.</p>
+          <p className="max-w-xl text-sm text-muted-foreground">Design and development videos selected for reference.</p>
           <a href="https://www.youtube.com/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 border border-foreground px-5 py-3 text-[11px] uppercase tracking-[0.22em] hover:bg-foreground hover:text-background">
             Explore YouTube <ArrowUpRight className="h-4 w-4" />
           </a>
@@ -498,7 +498,7 @@ function Contact({ onBook }: { onBook: () => void }) {
       <div className="relative mx-auto max-w-[1400px] px-5 py-28 sm:px-8 sm:py-40">
         <div className="flex items-center justify-between border-b border-primary-foreground/30 pb-4">
           <p className="tick-label !text-primary-foreground/80 flex items-center gap-3">
-            <span className="h-1.5 w-1.5 bg-primary-foreground" /> [SECTION 10] Contact
+            <span className="h-1.5 w-1.5 bg-primary-foreground" /> [SECTION 9] CONTACT
           </p>
           <p className="tick-label hidden !text-primary-foreground/80 sm:block">END / TRANSMISSION</p>
         </div>
@@ -512,7 +512,7 @@ function Contact({ onBook }: { onBook: () => void }) {
         <Reveal delay={0.1}>
           <p className="mt-10 max-w-xl text-base text-primary-foreground/85 sm:text-lg whitespace-pre-line">
             Tell me what you want to build, who it is for and what needs to change.
-            {"\n"}I respond to enquiries within 12 hours.
+            {"\n"}I respond to enquiries within 24 hours.
           </p>
         </Reveal>
 
@@ -530,7 +530,7 @@ function Contact({ onBook }: { onBook: () => void }) {
         <div className="mt-20 grid gap-6 border-t border-primary-foreground/30 pt-8 sm:grid-cols-3">
           {[
             ["NEXT STEP", "Enquiry → review → call"],
-            ["RESPONSE", "Within 12 hours"],
+            ["RESPONSE", "WITHIN 24 HOURS"],
             ["WORLDWIDE", "Async + weekly syncs"],
           ].map(([k, v]) => (
             <div key={k}>
@@ -551,7 +551,7 @@ function Footer() {
       <div className="mx-auto grid max-w-[1400px] gap-10 px-5 py-12 sm:px-8 sm:grid-cols-[2fr_1fr_1fr_1fr]">
         <div>
           <img src={wordmarkRed.url} alt="Kestine Andrew's" className="h-9 w-auto object-contain" />
-          <p className="mt-4 max-w-sm text-xs text-muted-foreground">A personal practice. Project-centered design and engineering.</p>
+          <p className="mt-4 max-w-sm text-xs text-muted-foreground">Project-centered design and engineering.</p>
         </div>
         <div>
           <p className="tick-label">Practice</p>
