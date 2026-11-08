@@ -275,7 +275,7 @@ function Testimonials() {
   return (
     <section id="testimonials" className="border-b border-border">
       <div className="mx-auto max-w-[1400px] px-5 pt-24 sm:px-8 sm:pt-32">
-        <SectionLabel id="SECTION 02" right={`${String(testimonials.length).padStart(2, "0")} CLIENTS`}>Testimonials</SectionLabel>
+        <SectionLabel id="SECTION 02" right="PAST CLIENTS">Testimonials</SectionLabel>
       </div>
       <div className="group mt-12 overflow-hidden pb-24 sm:pb-32">
         <div className="flex w-max gap-px bg-border animate-[t-scroll_46s_linear_infinite] group-hover:[animation-play-state:paused]">
@@ -307,7 +307,7 @@ function Testimonials() {
       {/* RESULTS — merged below testimonials */}
       <div id="results" className="border-t border-border">
         <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32">
-          <SectionLabel id="SECTION 04" right="MEASURED / TO DATE">Results</SectionLabel>
+        <SectionLabel id="SECTION 04" right="METRICS / TO DATE">Results</SectionLabel>
           <div className="mt-12 grid grid-cols-2 gap-px bg-border lg:grid-cols-4">
             {results.map((r) => (
               <Reveal key={r.label} className="bg-background p-8 sm:p-10">
@@ -373,7 +373,7 @@ function Process() {
   return (
     <section id="process" className="border-b border-border blueprint">
       <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32">
-        <SectionLabel id="SECTION 05" right="WORKFLOW / 07 STEPS">Process</SectionLabel>
+        <SectionLabel id="SECTION 05" right="WORKFLOW">Process</SectionLabel>
         <div className="mt-12 grid gap-px bg-border">
           {process.map((s) => (
             <Reveal key={s.step}>
