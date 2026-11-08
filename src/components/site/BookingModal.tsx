@@ -292,7 +292,7 @@ export function BookingModal({ open, onClose }: { open: boolean; onClose: () => 
                 Let’s build your project
               </DialogTitle>
               <DialogDescription className="mt-1 text-xs text-muted-foreground">
-                Kestine’s project assistant · Discovery enquiry
+                Discovery enquiry
               </DialogDescription>
             </div>
           </div>
@@ -325,7 +325,7 @@ export function BookingModal({ open, onClose }: { open: boolean; onClose: () => 
         <div className="shrink-0 border-b border-border px-4 py-4 sm:px-6">
           <div className="mb-3 flex justify-between text-xs">
             <span className="font-display uppercase">
-              Level {level + 1} / 6 · {LEVELS[level]}
+              LEVEL
             </span>
             <span>{submitted ? 100 : Math.round((index / CHAT_FIELDS.length) * 100)}%</span>
           </div>
