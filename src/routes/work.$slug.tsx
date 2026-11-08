@@ -38,12 +38,12 @@ export const Route = createFileRoute("/work/$slug")({
 });
 
 const blocks = [
-  { id: "CS/01", title: "Challenge",   body: "What was at stake, what was unclear, and what success had to look like before any work began." },
-  { id: "CS/02", title: "Research",    body: "Stakeholder interviews, market and competitor mapping, audit of existing systems and a clear definition of constraints." },
-  { id: "CS/03", title: "Strategy",    body: "A written direction — positioning, voice, audience, technical posture — that every later decision had to defend." },
-  { id: "CS/04", title: "Design",      body: "Visual system, typography, layout grids, motion language and the editorial rhythm of the final surfaces." },
-  { id: "CS/05", title: "Development", body: "Production engineering: architecture, performance budget, accessibility, deployment and the operating handover." },
-  { id: "CS/06", title: "Outcome",     body: "Measured results, qualitative impact and the parts of the system designed to keep compounding." },
+  { id: "01", title: "Challenge",   body: "What was at stake, what was unclear, and what success had to look like before any work began." },
+  { id: "02", title: "Research",    body: "Stakeholder interviews, market and competitor mapping, audit of existing systems and a clear definition of constraints." },
+  { id: "03", title: "Strategy",    body: "A written direction — positioning, voice, audience, technical posture — that every later decision had to defend." },
+  { id: "04", title: "Design",      body: "Visual system, typography, layout grids, motion language and the editorial rhythm of the final surfaces." },
+  { id: "05", title: "Development", body: "Production engineering: architecture, performance budget, accessibility, deployment and the operating handover." },
+  { id: "06", title: "Outcome",     body: "Measured results, qualitative impact and the parts of the system designed to keep compounding." },
 ];
 
 function CaseStudy() {
@@ -58,8 +58,8 @@ function CaseStudy() {
               <ArrowLeft className="h-4 w-4" /> All Work
             </Link>
             <div className="mt-10 flex flex-wrap items-end justify-between gap-6 border-b border-border pb-6">
-              <p className="tick-label">[CASE STUDY · {project.num}] · {project.category} · {project.year}</p>
-              <p className="tick-label">CLIENT — CONFIDENTIAL</p>
+              <p className="tick-label">[CASE STUDY {project.num.replace("P/", "").replace("/", "").replace(/^0/, "0").padStart(2, "0")}]</p>
+              <p className="tick-label">BRAND + WEB</p>
             </div>
             <Reveal>
               <h1 className="display-xl mt-10">{project.title}</h1>
@@ -88,7 +88,7 @@ function CaseStudy() {
         {project.brief && (
           <section className="border-b border-border">
             <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8">
-              <SectionLabel id="CASE / BRIEF" right="PROJECT BRIEF">The Brief</SectionLabel>
+              <SectionLabel id="CASE / BRIEF" right="THE PROBLEM"> </SectionLabel>
               <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
                 <Reveal>
                   <dl className="grid gap-px bg-border text-sm">
@@ -156,7 +156,7 @@ function CaseStudy() {
         {project.testimonial && (
           <section className="border-b border-border bg-surface">
             <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8">
-              <SectionLabel id="CASE / TESTIMONIAL" right="CLIENT WORD">What They Said</SectionLabel>
+              <SectionLabel id="TESTIMONIAL" right="CLIENTS REMARK"> </SectionLabel>
               <Reveal>
                 <blockquote className="mt-12 max-w-4xl border-l-2 border-primary pl-6 font-display text-2xl uppercase leading-tight sm:text-3xl">
                   “{project.testimonial.quote}”
