@@ -341,7 +341,7 @@ function SelectedWork() {
             <Reveal key={p.slug} delay={(i % 2) * 0.05}>
               <Link to="/work/$slug" params={{ slug: p.slug }} className="group relative block bg-foreground p-8 transition-colors hover:bg-background hover:text-foreground sm:p-12">
                 <div className="flex items-center justify-between text-background/60 group-hover:text-muted-foreground">
-                  <Tick>[CASE STUDY · {p.num.replace("P/", "")]</Tick>
+                  <Tick>[CASE STUDY · {p.num.replace("P/", "")}]</Tick>
                   <Tick>{p.year}</Tick>
                 </div>
 
