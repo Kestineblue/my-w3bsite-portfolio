@@ -89,7 +89,7 @@ function Hero({ onBook }: { onBook: () => void }) {
   const openBooking = onBook;
   return (
     <section className="relative isolate overflow-hidden border-b border-[#1B1B1B]/40 bg-[#F4011B] pt-24 text-[#E7E7E7]">
-      <div data-aifx="dot-grid-wave" data-aifx-colors="#e7e7e7,#7c7c7c" data-aifx-bg="#f4011b" data-aifx-spacing="0.27" data-aifx-dot-size="0.25" data-aifx-wave-scale="1.76" data-aifx-falloff="0.81" className="pointer-events-none absolute inset-0 -z-10 opacity-60" aria-hidden="true" />
+      <DotGridWave className="opacity-60" />
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_30%_45%,rgba(244,1,27,0.75),rgba(244,1,27,0.15)_70%)]" aria-hidden="true" />
 
       <div className="pointer-events-none absolute inset-0 opacity-30">
