@@ -80,6 +80,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", type: "image/png", href: siteIcon },
     ],
     scripts: [
+      { src: "https://cdn.aidesigner.ai/effects/runtime/v1.js", async: true },
       {
         type: "application/ld+json",
         children: JSON.stringify({
