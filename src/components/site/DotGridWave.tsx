@@ -9,7 +9,7 @@ export function DotGridWave({
   spacing = 26,
   dotSize = 1.8,
   waveScale = 1.76,
-  falloff = 0.45,
+  falloff = 1.2,
   className = "",
 }: {
   colors?: [string, string];
