@@ -1,11 +1,14 @@
 import { useEffect, useRef } from "react";
+import { waveOpacity, wavePhase } from "./dot-wave-motion";
+
+const DEFAULT_COLORS: [string, string] = ["#e7e7e7", "#1B1B1B"];
 
 /**
  * Native canvas dot-grid wave — replaces the external aidesigner runtime.
  * Renders a grid of dots whose size/brightness follows a travelling sine wave.
  */
 export function DotGridWave({
-  colors = ["#e7e7e7", "#1B1B1B"],
+  colors = DEFAULT_COLORS,
   spacing = 26,
   dotSize = 1.8,
   waveScale = 1.76,
@@ -32,6 +35,27 @@ export function DotGridWave({
     let width = 0;
     let height = 0;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const container = canvas.parentElement;
+    const pointer = { x: 0, y: 0, targetX: 0, targetY: 0, strength: 0, targetStrength: 0 };
+    const rgb = colors.map((color) => {
+      const value = parseInt(color.replace("#", ""), 16);
+      return [(value >> 16) & 255, (value >> 8) & 255, value & 255];
+    });
+    let elapsed = 0;
+    let lastTime: number | undefined;
+
+    const move = (event: PointerEvent) => {
+      if (reduced || event.pointerType === "touch") return;
+      const rect = canvas.getBoundingClientRect();
+      pointer.targetX = event.clientX - rect.left;
+      pointer.targetY = event.clientY - rect.top;
+      if (pointer.targetStrength === 0 && pointer.strength < 0.01) {
+        pointer.x = pointer.targetX;
+        pointer.y = pointer.targetY;
+      }
+      pointer.targetStrength = 1;
+    };
+    const leave = () => { pointer.targetStrength = 0; };
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -41,6 +65,7 @@ export function DotGridWave({
       canvas.width = Math.max(1, Math.round(width * dpr));
       canvas.height = Math.max(1, Math.round(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (reduced) draw(0);
     };
 
     const draw = (t: number) => {
@@ -54,14 +79,18 @@ export function DotGridWave({
           const dx = x - cx;
           const dy = y - cy;
           const dist = Math.hypot(dx, dy);
-          const wave = Math.sin(dist * 0.012 * waveScale - t * 0.0012);
+          const mouseDistance = Math.hypot(x - pointer.x, y - pointer.y);
+          const influence = Math.exp(-(mouseDistance * mouseDistance) / (2 * 150 * 150)) * pointer.strength;
+          const wave = Math.sin(dist * 0.012 * waveScale - wavePhase(t) + influence * 1.5);
           const fade = Math.pow(1 - Math.min(dist / maxDist, 1), 1 / Math.max(falloff, 0.01));
           const energy = Math.max(0, wave * 0.5 + 0.5) * fade;
 
           const r = Math.max(0.8, dotSize * (0.55 + energy * 1.25));
-          const alpha = 0.25 + energy * 0.6;
-          ctx.globalAlpha = alpha;
-          ctx.fillStyle = energy > 0.55 ? colors[0] : colors[1];
+          ctx.globalAlpha = waveOpacity(energy);
+          // Continuous color blending avoids flickering as each crest passes.
+          const blend = Math.min(1, Math.max(0, (energy - 0.35) / 0.4));
+          const channels = rgb[1].map((channel, index) => Math.round(channel + (rgb[0][index] - channel) * blend));
+          ctx.fillStyle = `rgb(${channels.join(",")})`;
           ctx.beginPath();
           ctx.arc(x, y, r, 0, Math.PI * 2);
           ctx.fill();
@@ -73,12 +102,21 @@ export function DotGridWave({
     resize();
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
+    container?.addEventListener("pointermove", move, { passive: true });
+    container?.addEventListener("pointerleave", leave);
 
     if (reduced) {
       draw(0);
     } else {
       const loop = (t: number) => {
-        draw(t);
+        const delta = lastTime === undefined ? 0 : Math.min(t - lastTime, 64);
+        lastTime = t;
+        elapsed += delta;
+        const smoothing = 1 - Math.exp(-delta / 160);
+        pointer.x += (pointer.targetX - pointer.x) * smoothing;
+        pointer.y += (pointer.targetY - pointer.y) * smoothing;
+        pointer.strength += (pointer.targetStrength - pointer.strength) * smoothing;
+        draw(elapsed);
         raf = requestAnimationFrame(loop);
       };
       raf = requestAnimationFrame(loop);
@@ -87,6 +125,8 @@ export function DotGridWave({
     return () => {
       cancelAnimationFrame(raf);
       observer.disconnect();
+      container?.removeEventListener("pointermove", move);
+      container?.removeEventListener("pointerleave", leave);
     };
   }, [colors, spacing, dotSize, waveScale, falloff]);
 
