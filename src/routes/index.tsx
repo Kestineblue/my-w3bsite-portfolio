@@ -8,6 +8,7 @@ import { Nav } from "../components/site/Nav";
 import { SectionLabel } from "../components/site/SectionLabel";
 import { Reveal } from "../components/site/Reveal";
 import { TextReveal } from "../components/site/TextReveal";
+import { DotGridWave } from "../components/site/DotGridWave";
 import { Counter } from "../components/site/Counter";
 const BookingModal = lazy(() => import("../components/site/BookingModal").then((m) => ({ default: m.BookingModal })));
 import { LiteYouTube } from "../components/site/LiteYouTube";
