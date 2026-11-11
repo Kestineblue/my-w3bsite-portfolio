@@ -5,11 +5,11 @@ import { useEffect, useRef } from "react";
  * Renders a grid of dots whose size/brightness follows a travelling sine wave.
  */
 export function DotGridWave({
-  colors = ["#e7e7e7", "#7c7c7c"],
+  colors = ["#e7e7e7", "#1B1B1B"],
   spacing = 26,
-  dotSize = 2.2,
+  dotSize = 1.8,
   waveScale = 1.76,
-  falloff = 0.81,
+  falloff = 0.45,
   className = "",
 }: {
   colors?: [string, string];
