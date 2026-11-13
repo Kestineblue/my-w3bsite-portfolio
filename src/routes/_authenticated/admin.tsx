@@ -3,6 +3,10 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { ArrowLeft, LogOut, MessageCircle, Check, ShieldAlert, AlertTriangle, FileDown, Lock, Unlock, Eye, PhoneCall } from "lucide-react";
 import { downloadBookingPdf } from "@/lib/booking/pdf";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { DotLoader } from "@/components/site/DotLoader";
 
 const OWNER_WHATSAPP = "237680266954"; // digits only, country code first
@@ -151,28 +155,26 @@ function AdminPage() {
             <Link to="/" className="tick-label inline-flex items-center gap-2 !text-muted-foreground hover:!text-foreground">
               <ArrowLeft className="h-3 w-3" /> Site
             </Link>
-            <button onClick={signOut} className="inline-flex items-center gap-2 border border-border px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-foreground hover:border-foreground">
-              <LogOut className="h-3 w-3" /> Sign Out
-            </button>
+            <Button variant="outline" onClick={signOut}>
+              <LogOut /> Sign Out
+            </Button>
           </div>
         </div>
 
         <div className="mt-8 flex flex-wrap gap-2">
           {(["all", "fit", "adjust", "declined"] as const).map((k) => (
-            <button key={k} onClick={() => setFilter(k)}
-              className={`border px-4 py-2 text-[11px] uppercase tracking-[0.18em] ${filter === k ? "border-primary bg-primary text-primary-foreground" : "border-border text-foreground hover:border-foreground"}`}>
+            <Button key={k} onClick={() => setFilter(k)} variant={filter === k ? "default" : "outline"}>
               {k} {rows && k !== "all" ? `(${rows.filter((r) => r.verdict === k).length})` : rows && k === "all" ? `(${rows.length})` : ""}
-            </button>
+            </Button>
           ))}
         </div>
 
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <span className="tick-label !text-muted-foreground mr-1">Stage</span>
           {(["all", "new", "viewed", "contacted", "handled"] as const).map((k) => (
-            <button key={k} onClick={() => setStatusFilter(k)}
-              className={`border px-3 py-1.5 text-[10px] uppercase tracking-[0.18em] ${statusFilter === k ? "border-foreground bg-foreground text-background" : "border-border text-muted-foreground hover:border-foreground hover:text-foreground"}`}>
+            <Button key={k} size="sm" onClick={() => setStatusFilter(k)} variant={statusFilter === k ? "invert" : "secondary"}>
               {k}{rows && k !== "all" ? ` (${rows.filter((r) => r.status === k).length})` : ""}
-            </button>
+            </Button>
           ))}
         </div>
 
@@ -180,12 +182,9 @@ function AdminPage() {
           <div className="mt-6 border border-primary p-4">
             <p className="text-xs text-primary">Error: {error}</p>
             <p className="mt-1 text-xs text-muted-foreground">If this says permission denied, sign out and sign in again to claim admin.</p>
-            <button
-              onClick={() => { setError(null); setRows(null); load(); }}
-              className="mt-3 border border-border px-4 py-2 text-[11px] uppercase tracking-[0.22em] hover:border-foreground"
-            >
+            <Button variant="outline" className="mt-3" onClick={() => { setError(null); setRows(null); load(); }}>
               Retry
-            </button>
+            </Button>
           </div>
         )}
 
@@ -200,32 +199,28 @@ function AdminPage() {
                 : "No bookings match these filters."}
             </p>
             {rows.length > 0 && (
-              <button
-                onClick={() => { setFilter("all"); setStatusFilter("all"); }}
-                className="mt-4 border border-border px-4 py-2 text-[11px] uppercase tracking-[0.22em] hover:border-foreground"
-              >
+              <Button variant="outline" className="mt-4" onClick={() => { setFilter("all"); setStatusFilter("all"); }}>
                 Clear filters
-              </button>
+              </Button>
             )}
           </div>
         ) : (
           <div className="mt-8 grid gap-3">
             {filtered.map((b) => {
               const open = openId === b.id;
-              const badge = b.verdict === "fit" ? "bg-foreground text-background" : b.verdict === "adjust" ? "bg-primary/10 border border-primary text-foreground" : "bg-primary text-primary-foreground";
               const Icon = b.verdict === "fit" ? Check : b.verdict === "adjust" ? AlertTriangle : ShieldAlert;
               return (
-                <div key={b.id} className="border border-border bg-background/60">
+                <Card key={b.id} className="rounded-none border-border bg-background/60 py-0 shadow-none">
                   <button onClick={() => openRow(b)} className="grid w-full grid-cols-[auto_1fr_auto] items-center gap-4 px-4 py-3 text-left hover:bg-foreground/5">
-                    <span className={`inline-flex items-center gap-2 px-2 py-1 text-[10px] uppercase tracking-[0.18em] ${badge}`}>
-                      <Icon className="h-3 w-3" /> {b.verdict} · {b.score}
-                    </span>
+                    <Badge variant={b.verdict === "fit" ? "secondary" : b.verdict === "adjust" ? "destructive" : "default"}>
+                      <Icon /> {b.verdict} · {b.score}
+                    </Badge>
                     <div className="min-w-0">
                       <p className="truncate font-display text-sm uppercase">{b.name} <span className="text-muted-foreground">— {b.service}</span></p>
                       <p className="truncate text-xs text-muted-foreground">{b.email} · {b.budget ?? "—"} · {b.timeline ?? "—"}</p>
                     </div>
                     <span className="flex items-center gap-2">
-                      <span className={`hidden border px-2 py-1 text-[10px] uppercase tracking-[0.18em] sm:inline ${STATUS_META[b.status].cls}`}>{STATUS_META[b.status].label}</span>
+                      <Badge variant="outline" className={`hidden sm:inline-flex ${STATUS_META[b.status].cls}`}>{STATUS_META[b.status].label}</Badge>
                       <span className={`inline-flex items-center gap-1 border px-2 py-1 text-[10px] uppercase tracking-[0.18em] ${b.approved ? "border-foreground text-foreground" : "border-border text-muted-foreground"}`}>
                         {b.approved ? <Unlock className="h-3 w-3" /> : <Lock className="h-3 w-3" />}
                       </span>
@@ -245,10 +240,12 @@ function AdminPage() {
                           </ul>
                         </div>
                       )}
-                      <details className="mt-3">
-                        <summary className="tick-label cursor-pointer">Full answers</summary>
+                      <Collapsible className="mt-3">
+                        <CollapsibleTrigger className="tick-label cursor-pointer hover:!text-foreground">Full answers +</CollapsibleTrigger>
+                        <CollapsibleContent>
                         <pre className="mt-2 overflow-auto border border-border bg-foreground/5 p-3 text-[11px] text-foreground/80">{JSON.stringify(b.answers, null, 2)}</pre>
-                      </details>
+                        </CollapsibleContent>
+                      </Collapsible>
 
                       <div className="mt-4 border border-border p-3">
                         <p className="tick-label">Lifecycle</p>
@@ -260,11 +257,10 @@ function AdminPage() {
                         </div>
                         <div className="mt-4 flex flex-wrap gap-2">
                           {(["new", "viewed", "contacted", "handled"] as const).map((st) => (
-                            <button key={st} onClick={() => setStatus(b, st)}
-                              className={`inline-flex items-center gap-2 border px-3 py-1.5 text-[10px] uppercase tracking-[0.18em] ${b.status === st ? "border-foreground bg-foreground text-background" : "border-border text-muted-foreground hover:border-foreground hover:text-foreground"}`}>
+                            <Button key={st} size="sm" onClick={() => setStatus(b, st)} variant={b.status === st ? "invert" : "secondary"}>
                               {st === "viewed" ? <Eye className="h-3 w-3" /> : st === "contacted" ? <PhoneCall className="h-3 w-3" /> : st === "handled" ? <Check className="h-3 w-3" /> : null}
                               {st}
-                            </button>
+                            </Button>
                           ))}
                         </div>
                       </div>
@@ -276,29 +272,27 @@ function AdminPage() {
                             {b.approved ? "Approved — cleared to receive your WhatsApp / Zoom details." : "Locked — client cannot see your contact channels."}
                           </p>
                         </div>
-                        <button onClick={() => toggleApproved(b)}
-                          className={`inline-flex items-center gap-2 border px-4 py-2 text-[11px] uppercase tracking-[0.22em] ${b.approved ? "border-foreground bg-foreground text-background" : "border-primary text-primary hover:bg-primary hover:text-primary-foreground"}`}>
+                        <Button onClick={() => toggleApproved(b)} variant={b.approved ? "invert" : "outline-primary"}>
                           {b.approved ? <><Unlock className="h-3 w-3" /> Approved</> : <><Lock className="h-3 w-3" /> Approve access</>}
-                        </button>
+                        </Button>
                       </div>
 
                       <div className="mt-4 flex flex-wrap gap-2">
-                        <a href={waLink(b)} target="_blank" rel="noreferrer" onClick={() => setStatus(b, "contacted")}
-                          className="inline-flex items-center gap-2 border border-foreground bg-foreground px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-background">
-                          <MessageCircle className="h-3 w-3" /> Send to WhatsApp
-                        </a>
-                        <button onClick={() => savePdf(b)} disabled={pdfId === b.id}
-                          className="inline-flex items-center gap-2 border border-border px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-foreground hover:border-foreground disabled:opacity-50">
+                        <Button asChild variant="invert">
+                          <a href={waLink(b)} target="_blank" rel="noreferrer" onClick={() => setStatus(b, "contacted")}>
+                            <MessageCircle /> Send to WhatsApp
+                          </a>
+                        </Button>
+                        <Button variant="outline" onClick={() => savePdf(b)} disabled={pdfId === b.id}>
                           {pdfId === b.id ? <DotLoader /> : <FileDown className="h-3 w-3" />} Download PDF
-                        </button>
-                        <a href={`mailto:${b.email}?subject=Re: ${encodeURIComponent(b.service)} inquiry`}
-                          className="inline-flex items-center gap-2 border border-border px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-foreground hover:border-foreground">
-                          Reply by email
-                        </a>
+                        </Button>
+                        <Button asChild variant="outline">
+                          <a href={`mailto:${b.email}?subject=Re: ${encodeURIComponent(b.service)} inquiry`}>Reply by email</a>
+                        </Button>
                       </div>
                     </div>
                   )}
-                </div>
+                </Card>
               );
             })}
           </div>
