@@ -1,6 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import wordmark from "../../assets/wordmark.png.asset.json";
 
 const links = [
@@ -69,13 +70,9 @@ export function Nav({ onBook }: { onBook?: () => void }) {
         </nav>
 
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={goBook}
-            className="glow-cta hidden border border-foreground bg-foreground px-4 py-2 text-[11px] uppercase tracking-[0.2em] text-background transition-all duration-300 hover:border-primary hover:bg-primary hover:text-primary-foreground lg:inline-block"
-          >
+          <Button type="button" variant="invert" onClick={goBook} className="hidden lg:inline-flex">
             Book a Call →
-          </button>
+          </Button>
 
           <button
             type="button"
@@ -104,13 +101,9 @@ export function Nav({ onBook }: { onBook?: () => void }) {
                   {l.label}
                 </a>
               ))}
-              <button
-                type="button"
-                onClick={() => { setOpen(false); goBook(); }}
-                className="glow-cta mt-8 inline-block w-fit border border-primary bg-primary px-5 py-3 text-xs uppercase tracking-[0.2em] text-primary-foreground transition-all duration-300"
-              >
+              <Button type="button" size="lg" onClick={() => { setOpen(false); goBook(); }} className="mt-8 w-fit">
                 Book a Call →
-              </button>
+              </Button>
 
             </nav>
           </div>

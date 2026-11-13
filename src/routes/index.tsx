@@ -13,6 +13,7 @@ import { Counter } from "../components/site/Counter";
 const BookingModal = lazy(() => import("../components/site/BookingModal").then((m) => ({ default: m.BookingModal })));
 import { LiteYouTube } from "../components/site/LiteYouTube";
 import { Button } from "../components/ui/button";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../components/ui/accordion";
 import { SITE_URL } from "../lib/seo";
 
 import {
@@ -458,22 +459,19 @@ function FAQ() {
             <p className="display-lg">Answers, before<br />the call.</p>
           </Reveal>
           <Reveal delay={0.1}>
-            <ul className="divide-y divide-border border-y border-border">
+            <Accordion type="single" collapsible className="border-y border-border">
               {faqs.map((f, i) => (
-                <li key={f.q}>
-                  <details className="group">
-                    <summary className="flex cursor-pointer items-center justify-between gap-6 py-6 transition-colors hover:text-primary">
-                      <span className="flex items-baseline gap-5">
-                        <span className="tick-label w-10">Q/{String(i + 1).padStart(2, "0")}</span>
-                        <span className="font-display text-lg font-bold uppercase sm:text-xl">{f.q}</span>
-                      </span>
-                      <Plus className="h-5 w-5 flex-none transition group-open:rotate-45" />
-                    </summary>
-                    <p className="pb-6 pl-[3.5rem] pr-8 text-sm text-muted-foreground">{f.a}</p>
-                  </details>
-                </li>
+                <AccordionItem key={f.q} value={f.q} className="border-border">
+                  <AccordionTrigger className="gap-6 py-6 hover:text-primary hover:no-underline [&>svg]:h-5 [&>svg]:w-5 [&>svg]:text-foreground">
+                    <span className="flex items-baseline gap-5">
+                      <span className="tick-label w-10">Q/{String(i + 1).padStart(2, "0")}</span>
+                      <span className="font-display text-lg font-bold uppercase sm:text-xl">{f.q}</span>
+                    </span>
+                  </AccordionTrigger>
+                  <AccordionContent className="pb-6 pl-[3.5rem] pr-8 text-sm text-muted-foreground">{f.a}</AccordionContent>
+                </AccordionItem>
               ))}
-            </ul>
+            </Accordion>
           </Reveal>
         </div>
       </div>
