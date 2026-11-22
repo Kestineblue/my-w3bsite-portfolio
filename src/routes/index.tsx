@@ -105,7 +105,7 @@ function Hero({ onBook }: { onBook: () => void }) {
 
       <div className="relative mx-auto max-w-[1400px] px-5 pt-10 sm:px-8 lg:pt-16">
         {/* Floating side cards (desktop) */}
-        <div className="pointer-events-none absolute inset-0 hidden xl:block" aria-hidden="true">
+        <div className="pointer-events-none absolute inset-0 hidden 2xl:block" aria-hidden="true">
           {projects.slice(0, 4).map((p, i) => {
             const pos = ["left-0 top-6 -rotate-3", "right-0 top-10 rotate-3", "-left-6 top-[22rem] rotate-2", "-right-6 top-[24rem] -rotate-2"][i];
             return (
@@ -119,7 +119,7 @@ function Hero({ onBook }: { onBook: () => void }) {
           })}
         </div>
 
-        <div className="relative mx-auto flex max-w-6xl flex-col items-center text-center">
+        <div className="relative mx-auto flex max-w-5xl flex-col items-center text-center">
           <span className="border border-[#E7E7E7]/40 px-3 py-1 text-[0.72rem] uppercase tracking-[0.18em] text-[#E7E7E7]/85">PERSONAL PRACTICE · EST. 2022</span>
 
           <TextReveal
