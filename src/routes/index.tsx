@@ -90,7 +90,7 @@ function Home() {
 function Hero({ onBook }: { onBook: () => void }) {
   const openBooking = onBook;
   return (
-    <section className="relative isolate overflow-hidden border-b border-[#1B1B1B]/40 bg-[#F4011B] pt-24 text-[#E7E7E7]">
+    <section className="relative isolate overflow-hidden border-b border-[#1B1B1B]/40 bg-[#F4011B] pb-24 pt-24 text-[#E7E7E7] sm:pb-32">
       <DotGridWave />
 
       <div className="pointer-events-none absolute inset-0 opacity-30">
@@ -158,17 +158,7 @@ function Hero({ onBook }: { onBook: () => void }) {
           </Reveal>
         </div>
 
-        {/* Showcase panel straddling into the dark band */}
-        <Reveal delay={0.3}>
-          <div className="relative z-10 mx-auto mt-16 max-w-5xl border border-[#E7E7E7]/40 bg-[#1B1B1B] p-2 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[#7C7C7C]/50 px-2 pb-2 text-[0.62rem] uppercase tracking-[0.18em] text-[#7C7C7C]">
-              <span>SELECTED WORK / {projects[0]?.title}</span><span>{projects[0]?.category} · {projects[0]?.year}</span>
-            </div>
-            <img src={projects[0]?.cover} alt={`${projects[0]?.title} project preview`} className="mt-2 aspect-[16/8] w-full object-cover" />
-          </div>
-        </Reveal>
       </div>
-      <div className="absolute inset-x-0 bottom-0 h-40 bg-[#1B1B1B] sm:h-56" aria-hidden="true" />
     </section>
   );
 }
