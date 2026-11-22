@@ -103,16 +103,28 @@ function Hero({ onBook }: { onBook: () => void }) {
         <Plus className="absolute bottom-8 right-8 h-3 w-3 text-[#E7E7E7]/60" />
       </div>
 
-      <div className="relative mx-auto max-w-[1400px] px-5 pb-16 pt-10 sm:px-8 lg:pb-24 lg:pt-16">
-        <div className="flex flex-col">
-          <div className="flex items-center justify-between border-b border-[#E7E7E7]/30 pb-4">
-            <span className="text-[0.72rem] uppercase tracking-[0.18em] text-[#E7E7E7]/80">PERSONAL PRACTICE</span>
-            <span className="hidden text-[0.72rem] uppercase tracking-[0.18em] text-[#E7E7E7]/80 sm:block">EST. 2022 / EN</span>
-          </div>
+      <div className="relative mx-auto max-w-[1400px] px-5 pt-10 sm:px-8 lg:pt-16">
+        {/* Floating side cards (desktop) */}
+        <div className="pointer-events-none absolute inset-0 hidden xl:block" aria-hidden="true">
+          {projects.slice(0, 4).map((p, i) => {
+            const pos = ["left-0 top-6 -rotate-3", "right-0 top-10 rotate-3", "-left-6 top-[22rem] rotate-2", "-right-6 top-[24rem] -rotate-2"][i];
+            return (
+              <div key={p.slug} className={`absolute w-52 border border-[#E7E7E7]/40 bg-[#1B1B1B] p-2 shadow-2xl ${pos}`}>
+                <img src={p.cover} alt="" className="aspect-[4/3] w-full object-cover" loading="lazy" />
+                <div className="flex items-center justify-between px-1 pt-2 text-[0.62rem] uppercase tracking-[0.18em] text-[#E7E7E7]/80">
+                  <span>{p.title}</span><span>{p.category}</span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="relative mx-auto flex max-w-6xl flex-col items-center text-center">
+          <span className="border border-[#E7E7E7]/40 px-3 py-1 text-[0.72rem] uppercase tracking-[0.18em] text-[#E7E7E7]/85">PERSONAL PRACTICE · EST. 2022</span>
 
           <TextReveal
             as="h1"
-            className="display-xl mt-10 text-[#E7E7E7]"
+            className="display-xl mt-8 text-[#E7E7E7]"
             lines={[
               "BUILDING SOFTWARE.",
               "CRAFTING BRANDS.",
@@ -123,7 +135,7 @@ function Hero({ onBook }: { onBook: () => void }) {
 
           <TextReveal
             as="p"
-            className="mt-10 max-w-xl text-base leading-relaxed text-[#E7E7E7]/85 sm:text-lg"
+            className="mt-8 max-w-xl text-base leading-relaxed text-[#E7E7E7]/90 sm:text-lg"
             delay={0.35}
             stagger={0.06}
             duration={0.7}
@@ -133,9 +145,8 @@ function Hero({ onBook }: { onBook: () => void }) {
             ]}
           />
 
-
           <Reveal delay={0.2}>
-            <div className="mt-10 flex flex-wrap gap-3">
+            <div className="mt-10 flex flex-wrap justify-center gap-3">
               <Button type="button" onClick={openBooking} variant="outline" className="glow-cta group h-auto rounded-none border-foreground bg-foreground px-6 py-4 text-xs uppercase tracking-[0.22em] text-background hover:border-background hover:bg-background hover:text-foreground">
                 <Calendar className="h-4 w-4" /> Discuss Your Project
                 <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -145,10 +156,19 @@ function Hero({ onBook }: { onBook: () => void }) {
               </a>
             </div>
           </Reveal>
-
         </div>
 
+        {/* Showcase panel straddling into the dark band */}
+        <Reveal delay={0.3}>
+          <div className="relative z-10 mx-auto mt-16 max-w-5xl border border-[#E7E7E7]/40 bg-[#1B1B1B] p-2 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#7C7C7C]/50 px-2 pb-2 text-[0.62rem] uppercase tracking-[0.18em] text-[#7C7C7C]">
+              <span>SELECTED WORK / {projects[0]?.title}</span><span>{projects[0]?.category} · {projects[0]?.year}</span>
+            </div>
+            <img src={projects[0]?.cover} alt={`${projects[0]?.title} project preview`} className="mt-2 aspect-[16/8] w-full object-cover" />
+          </div>
+        </Reveal>
       </div>
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-[#1B1B1B] sm:h-56" aria-hidden="true" />
     </section>
   );
 }

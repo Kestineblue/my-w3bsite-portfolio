@@ -47,7 +47,7 @@ export function Nav({ onBook }: { onBook?: () => void }) {
   return (
     <header
       className={`fixed inset-x-0 top-0 ${open ? "z-[1000]" : "z-50"} border-b transition-colors ${
-        scrolled ? "border-border bg-background/95" : "border-transparent bg-transparent"
+        scrolled ? "border-border bg-background/95" : "border-border/40 bg-background"
       }`}
     >
       <a
@@ -56,24 +56,24 @@ export function Nav({ onBook }: { onBook?: () => void }) {
       >
         Skip to content
       </a>
-      <div className="mx-auto flex h-14 max-w-[1400px] items-center justify-between px-5 sm:px-8">
-        <Link to="/" className="group flex items-center" aria-label="Kestine Andrew's — Home">
-          <img src={wordmark.url} alt="Kestine Andrew's" className="h-8 w-auto object-contain" />
-        </Link>
-
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
+      <div className="mx-auto grid h-16 max-w-[1400px] grid-cols-[1fr_auto_1fr] items-center px-5 sm:px-8">
+        <nav className="hidden items-center gap-9 lg:flex" aria-label="Primary">
           {links.map((l) => (
-            <a key={l.href} href={hrefFor(l.href)} className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-foreground">
+            <a key={l.href} href={hrefFor(l.href)} className="text-[12px] tracking-[0.04em] text-foreground/85 transition-colors hover:text-primary">
               {l.label}
             </a>
           ))}
         </nav>
+        <div className="lg:hidden" />
 
-        <div className="flex items-center gap-3">
-          <Button type="button" variant="invert" onClick={goBook} className="hidden lg:inline-flex">
-            Book a Call →
+        <Link to="/" className="flex items-center justify-center" aria-label="Kestine Andrew's — Home">
+          <img src={wordmark.url} alt="Kestine Andrew's" className="h-8 w-auto object-contain" />
+        </Link>
+
+        <div className="flex items-center justify-end gap-3">
+          <Button type="button" variant="outline" onClick={goBook} className="glow-cta hidden h-10 border-foreground/70 bg-transparent px-5 text-[12px] normal-case tracking-[0.02em] text-foreground hover:border-primary hover:bg-primary hover:text-primary-foreground lg:inline-flex">
+            Book a Call
           </Button>
-
           <button
             type="button"
             onClick={() => setOpen(true)}
