@@ -16,7 +16,7 @@ export type Database = {
     Tables: {
       bookings: {
         Row: {
-          answers: Json
+          answers: NonNullable<Json>
           approved: boolean
           budget: string | null
           company: string | null
@@ -36,8 +36,9 @@ export type Database = {
           verdict: string
           viewed_at: string | null
         }
+        ComputedFields: never
         Insert: {
-          answers?: Json
+          answers?: NonNullable<Json>
           approved?: boolean
           budget?: string | null
           company?: string | null
@@ -58,7 +59,7 @@ export type Database = {
           viewed_at?: string | null
         }
         Update: {
-          answers?: Json
+          answers?: NonNullable<Json>
           approved?: boolean
           budget?: string | null
           company?: string | null
@@ -87,6 +88,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -106,7 +108,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      claim_admin: { Args: never; Returns: boolean }
+      claim_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
