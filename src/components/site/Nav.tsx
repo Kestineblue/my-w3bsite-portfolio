@@ -56,21 +56,19 @@ export function Nav({ onBook }: { onBook?: () => void }) {
       >
         Skip to content
       </a>
-      <div className="mx-auto grid h-16 max-w-[1400px] grid-cols-[1fr_auto_1fr] items-center px-5 sm:px-8">
-        <nav className="hidden items-center gap-9 lg:flex" aria-label="Primary">
+      <div className="mx-auto flex h-[4.4rem] max-w-[1400px] items-center px-5 sm:px-8">
+        <Link to="/" className="flex shrink-0 items-center" aria-label="Kestine Andrew's — Home">
+          <img src={wordmark.url} alt="Kestine Andrew's" className="h-8 w-auto object-contain" />
+        </Link>
+
+        <nav className="ml-12 hidden items-center gap-9 lg:flex" aria-label="Primary">
           {links.map((l) => (
             <a key={l.href} href={hrefFor(l.href)} className="text-[12px] tracking-[0.04em] text-foreground/85 transition-colors hover:text-primary">
               {l.label}
             </a>
           ))}
         </nav>
-        <div className="lg:hidden" />
-
-        <Link to="/" className="flex items-center justify-center" aria-label="Kestine Andrew's — Home">
-          <img src={wordmark.url} alt="Kestine Andrew's" className="h-8 w-auto object-contain" />
-        </Link>
-
-        <div className="flex items-center justify-end gap-3">
+        <div className="ml-auto flex items-center justify-end gap-3">
           <Button type="button" variant="outline" onClick={goBook} className="glow-cta hidden h-10 border-foreground/70 bg-transparent px-5 text-[12px] normal-case tracking-[0.02em] text-foreground hover:border-primary hover:bg-primary hover:text-primary-foreground lg:inline-flex">
             Book a Call
           </Button>
