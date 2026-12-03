@@ -227,7 +227,7 @@ function AboutMe({ onBook }: { onBook: () => void }) {
               <p className="mt-3 text-xs uppercase text-primary">{c.offer}</p>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{c.desc}</p>
 
-              <div className="mt-8 space-y-4 border-t border-border pt-6">
+              <div className="mb-10 mt-8 space-y-4 border-t border-border pt-6">
                 <div>
                   <Tick>Best For</Tick>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{c.bestFor}</p>
@@ -246,8 +246,9 @@ function AboutMe({ onBook }: { onBook: () => void }) {
                 </div>
               </div>
 
-              <Button type="button" onClick={openBooking} variant="link" className="mt-auto h-auto justify-between whitespace-normal rounded-none border-t border-border px-0 pt-5 text-left text-[11px] uppercase text-foreground hover:no-underline group-hover:text-primary">
-                {c.upcoming ? "Join the waitlist" : "Discuss Your Project"} <ArrowUpRight className="h-4 w-4" />
+              <Button type="button" onClick={openBooking} size="lg" className="mt-auto h-auto w-full justify-between px-5 py-4 text-left text-xs font-semibold [&_svg]:size-4">
+                <span>{c.upcoming ? "Join the waitlist" : "Discuss Your Project"}</span>
+                <ArrowUpRight className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Button>
 
             </Reveal>

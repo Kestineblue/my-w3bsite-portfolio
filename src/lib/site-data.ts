@@ -6,10 +6,10 @@ export const capabilities = [
   { code: "C/05", title: "SEO & Paid Ads", offer: "Search visibility / campaigns", bestFor: "Businesses with an offer ready to reach people through search and paid campaigns.", desc: "Technical SEO, search optimization and Google or Meta campaigns aligned with your audience and offer.", outcomes: ["Search visibility", "Relevant audience reach", "Measurable campaign performance"], deliverables: ["SEO audit & optimization", "Google / Meta ad campaigns", "Analytics & performance reports"], stack: ["Search Console", "Google Ads", "Meta Ads"], upcoming: false },
 ];
 
-import atlasCover from "../assets/work/atlas-foundry.jpg.asset.json";
-import northwindCover from "../assets/work/northwind-os.jpg.asset.json";
-import halftoneCover from "../assets/work/halftone-co.jpg.asset.json";
-import vectorCover from "../assets/work/vector-fitness.jpg.asset.json";
+import atlasCover from "../assets/work/atlas-foundry-thumb.jpg.asset.json";
+import northwindCover from "../assets/work/northwind-os-thumb.jpg.asset.json";
+import halftoneCover from "../assets/work/halftone-co-thumb.jpg.asset.json";
+import vectorCover from "../assets/work/vector-fitness-thumb.jpg.asset.json";
 import ht1 from "../assets/work/halftone/sdssq.png.asset.json";
 import ht2 from "../assets/work/halftone/sdsss.png.asset.json";
 import ht3 from "../assets/work/halftone/soap_mockupq.webp.asset.json";
