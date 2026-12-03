@@ -61,7 +61,7 @@ export function Nav({ onBook }: { onBook?: () => void }) {
           <img src={wordmark.url} alt="Kestine Andrew's" className="h-8 w-auto object-contain" />
         </Link>
 
-        <nav className="ml-12 hidden items-center gap-9 lg:flex" aria-label="Primary">
+        <nav className="ml-[3.6rem] hidden items-center gap-9 lg:flex" aria-label="Primary">
           {links.map((l) => (
             <a key={l.href} href={hrefFor(l.href)} className="text-[12px] tracking-[0.04em] text-foreground/85 transition-colors hover:text-primary">
               {l.label}
