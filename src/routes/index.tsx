@@ -552,7 +552,7 @@ function Footer() {
         </div>
       </div>
       <div className="border-t border-border">
-        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-3 px-5 py-5 sm:px-8">
+        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-center gap-3 px-5 py-5 text-center sm:px-8">
           <p className="tick-label">© {new Date().getFullYear()} KESTINE ANDREW'S — ALL SYSTEMS RESERVED</p>
         </div>
       </div>
