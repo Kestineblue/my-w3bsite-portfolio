@@ -120,11 +120,9 @@ function Hero({ onBook }: { onBook: () => void }) {
         </div>
 
         <div className="relative mx-auto flex max-w-5xl flex-col items-center text-center">
-          <span className="border border-[#E7E7E7]/40 px-3 py-1 text-[0.72rem] uppercase tracking-[0.18em] text-[#E7E7E7]/85">PERSONAL PRACTICE · EST. 2022</span>
-
           <TextReveal
             as="h1"
-            className="display-xl mt-8 text-[#E7E7E7]"
+            className="display-xl text-[#E7E7E7]"
             lines={[
               "BUILDING SOFTWARE.",
               "CRAFTING BRANDS.",
@@ -186,7 +184,7 @@ function AboutMe({ onBook }: { onBook: () => void }) {
 
     <section id="about" className="border-b border-border bg-surface">
       <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32">
-        <SectionLabel id="SECTION 01" right="WHO · WHY · WHAT / CAPABILITIES">About Me</SectionLabel>
+        <SectionLabel id="SECTION 01">About Me</SectionLabel>
 
         <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_2fr] lg:gap-16">
           <Reveal>
@@ -228,7 +226,6 @@ function AboutMe({ onBook }: { onBook: () => void }) {
             <span className="inline-block h-1.5 w-1.5 bg-primary" aria-hidden />
             [ SERVICES / 03 ] PROJECT-FOCUSED SERVICES
           </p>
-          <p className="tick-label hidden sm:block">FIVE DISCIPLINES</p>
         </div>
 
         <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground">Choose the service that matches your next step. Each project is scoped around your goals, with deliverables and a quote agreed before work begins.</p>
@@ -284,7 +281,7 @@ function Testimonials() {
   return (
     <section id="testimonials" className="border-b border-border">
       <div className="mx-auto max-w-[1400px] px-5 pt-24 sm:px-8 sm:pt-32">
-          <SectionLabel id="SECTION 02" right="PAST CLIENTS">Testimonials</SectionLabel>
+          <SectionLabel id="SECTION 02">Testimonials</SectionLabel>
       </div>
       <div className="group mt-12 overflow-hidden pb-24 sm:pb-32">
         <div className="flex w-max gap-px bg-border animate-[t-scroll_46s_linear_infinite] group-hover:[animation-play-state:paused]">
@@ -316,7 +313,7 @@ function Testimonials() {
       {/* RESULTS — merged below testimonials */}
       <div id="results" className="border-t border-border">
         <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32">
-          <SectionLabel id="SECTION 04" right="METRICS / TO DATE">Results</SectionLabel>
+          <SectionLabel id="SECTION 04">Results</SectionLabel>
           <div className="mt-12 grid grid-cols-2 gap-px bg-border lg:grid-cols-4">
             {results.map((r) => (
               <Reveal key={r.label} className="bg-background p-8 sm:p-10">
@@ -351,7 +348,6 @@ function SelectedWork() {
               <Link to="/work/$slug" params={{ slug: p.slug }} className="group relative block bg-foreground p-8 transition-colors hover:bg-background hover:text-foreground sm:p-12">
                 <div className="flex items-center justify-between text-background/60 group-hover:text-muted-foreground">
                   <Tick>[CASE STUDY · {p.num.replace("P/", "")}]</Tick>
-                  <Tick>{p.year}</Tick>
                 </div>
 
                 <div className="relative mt-8 aspect-[16/10] w-full overflow-hidden border border-background/20 group-hover:border-border" style={{ backgroundColor: "#1B1B1B" }}>
@@ -382,7 +378,7 @@ function Process() {
   return (
     <section id="process" className="border-b border-border blueprint">
       <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32">
-        <SectionLabel id="SECTION 05" right="WORKFLOW">Process</SectionLabel>
+        <SectionLabel id="SECTION 05">Process</SectionLabel>
         <div className="mt-12 grid gap-px bg-border">
           {process.map((s) => (
             <Reveal key={s.step}>
@@ -463,7 +459,7 @@ function FAQ() {
   return (
     <section id="faq" className="border-b border-border">
       <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32">
-        <SectionLabel id="SECTION 09" right="FREQUENTLY ASKED">FAQ</SectionLabel>
+        <SectionLabel id="SECTION 09">FAQ</SectionLabel>
         <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_2fr] lg:gap-16">
           <Reveal>
             <p className="display-lg">Answers, before<br />the call.</p>
@@ -506,7 +502,6 @@ function Contact({ onBook }: { onBook: () => void }) {
           <p className="tick-label !text-primary-foreground/80 flex items-center gap-3">
             <span className="h-1.5 w-1.5 bg-primary-foreground" /> [SECTION 9] CONTACT
           </p>
-          <p className="tick-label hidden !text-primary-foreground/80 sm:block">END / TRANSMISSION</p>
         </div>
 
         <Reveal>
@@ -577,9 +572,6 @@ function Footer() {
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-3 px-5 py-5 sm:px-8">
           <p className="tick-label">© {new Date().getFullYear()} KESTINE ANDREW'S — ALL SYSTEMS RESERVED</p>
-          {/* Discreet owner entry point — looks like a build tag to visitors. */}
-          <Link to="/auth" aria-label="Owner access" className="tick-label transition-colors hover:!text-primary">v1.0.0 / BUILD STABLE</Link>
-
         </div>
       </div>
     </footer>
