@@ -71,7 +71,6 @@ function Home() {
       {bookingOpen && <Suspense fallback={null}><BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} /></Suspense>}
       <main id="main">
         <Hero onBook={() => { window.__lovableEvents?.track?.("project.enquiry_button_clicked", { source: "hero" }); setBookingOpen(true); }} />
-        <Marquee />
         <SelectedWork />
         <AboutMe onBook={() => { window.__lovableEvents?.track?.("project.enquiry_button_clicked", { source: "services" }); setBookingOpen(true); }} />
         <Testimonials />
@@ -158,22 +157,6 @@ function Hero({ onBook }: { onBook: () => void }) {
 
       </div>
     </section>
-  );
-}
-
-function Marquee() {
-  const items = ["NOTEWORTHY DEV", "BRAND IDENTITY", "\n", "WEB DEVELOPMENT", "SOFTWARE ENGINEERING", "MOBILE APPS", "SEO & ADS", "NOTEWORTHY DESIGNER"];
-  return (
-    <div className="overflow-hidden border-b border-border bg-foreground py-3 text-background">
-      <div className="flex animate-[scroll_38s_linear_infinite] gap-12 whitespace-nowrap [--gap:3rem] [animation-direction:normal]">
-        {[...items, ...items, ...items].map((w, i) => (
-          <span key={i} className="flex items-center gap-12 font-display text-sm font-bold uppercase tracking-widest">
-            {w} <Plus className="h-3 w-3 text-primary" />
-          </span>
-        ))}
-      </div>
-      <style>{`@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-33.333%)}}`}</style>
-    </div>
   );
 }
 
@@ -339,7 +322,6 @@ function SelectedWork() {
             <span className="inline-block h-1.5 w-1.5 bg-primary" aria-hidden />
             [SECTION 01] SELECTED WORK
           </p>
-          <p className="tick-label hidden !text-background/60 sm:block">CASE STUDIES / {projects.length.toString().padStart(2, "0")}</p>
         </div>
 
         <div className="mt-12 grid gap-px bg-background/15 sm:grid-cols-2">
@@ -540,7 +522,6 @@ function Footer() {
       <div className="mx-auto grid max-w-[1400px] gap-10 px-5 py-12 sm:px-8 sm:grid-cols-[2fr_1fr_1fr_1fr]">
         <div>
           <img src={wordmarkRed.url} alt="Kestine Andrew's" className="h-9 w-auto object-contain" />
-          <p className="mt-4 max-w-sm text-xs text-muted-foreground">Project-centered design and engineering.</p>
         </div>
         <div>
           <p className="tick-label">Practice</p>
