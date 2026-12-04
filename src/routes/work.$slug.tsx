@@ -117,7 +117,7 @@ function CaseStudy() {
         {project.gallery && project.gallery.length > 0 && (
           <section className="border-b border-border">
             <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8">
-              <SectionLabel id="CASE / ARTIFACTS" right={`${String(project.gallery.length).padStart(2, "0")} ITEMS`}>Selected Artifacts</SectionLabel>
+              <SectionLabel id="CASE / ARTIFACTS">Selected Artifacts</SectionLabel>
               <div className="mt-12 grid gap-px bg-border sm:grid-cols-2">
                 {project.gallery.map((g: { url: string; caption: string }, i: number) => (
                   <Reveal key={g.url} delay={(i % 2) * 0.05} className="bg-background">
@@ -139,7 +139,7 @@ function CaseStudy() {
 
         <section className="border-b border-border">
           <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8">
-            <SectionLabel id="CASE / STRUCTURE" right="06 BLOCKS">Anatomy</SectionLabel>
+            <SectionLabel id="CASE / STRUCTURE">Anatomy</SectionLabel>
             <div className="mt-12 grid gap-px bg-border md:grid-cols-2">
               {blocks.map((b, i) => (
                 <Reveal key={b.id} delay={(i % 2) * 0.05} className="bg-background p-8 sm:p-10">
@@ -155,7 +155,7 @@ function CaseStudy() {
         {project.testimonial && (
           <section className="border-b border-border bg-surface">
             <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8">
-              <SectionLabel id="TESTIMONIAL" right="CLIENTS REMARK"> </SectionLabel>
+              <SectionLabel id="TESTIMONIAL"> </SectionLabel>
               <Reveal>
                 <blockquote className="mt-12 max-w-4xl border-l-2 border-primary pl-6 font-display text-2xl uppercase leading-tight sm:text-3xl">
                   “{project.testimonial.quote}”
