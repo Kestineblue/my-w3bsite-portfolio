@@ -59,7 +59,6 @@ function CaseStudy() {
             </Link>
             <div className="mt-10 flex flex-wrap items-end justify-between gap-6 border-b border-border pb-6">
               <p className="tick-label">[CASE STUDY {project.num.replace("P/", "").replace("/", "").replace(/^0/, "0").padStart(2, "0")}]</p>
-              <p className="tick-label">BRAND + WEB</p>
             </div>
             <Reveal>
               <h1 className="display-xl mt-10">{project.title}</h1>
