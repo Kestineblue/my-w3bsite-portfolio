@@ -5,25 +5,24 @@ import { Button } from "@/components/ui/button";
 import wordmark from "../../assets/wordmark.png.asset.json";
 
 const links = [
-  { href: "#work",         label: "Work" },
-  { href: "#about",        label: "About" },
-  { href: "#process",      label: "Process" },
-  { href: "#faq",          label: "FAQ" },
+  { href: "#work", label: "Work" },
+  { href: "#services", label: "Services" },
+  { href: "#process", label: "Process" },
+  { href: "#about", label: "About" },
+  { href: "#faq", label: "FAQ" },
 ];
 
 export function Nav({ onBook }: { onBook?: () => void }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
   const isHome = pathname === "/";
   const hrefFor = (hash: string) => (isHome ? hash : `/${hash}`);
-  const goBook = () => {
+  const goEnquiry = () => {
     window.__lovableEvents?.track?.("project.enquiry_button_clicked", { source: "navigation" });
     if (isHome && onBook) onBook();
-    else window.location.href = "/?book=1";
+    else window.location.href = "/?enquiry=1";
   };
-
-
 
   useEffect(() => {
     document.documentElement.classList.toggle("menu-open", open);
@@ -32,7 +31,7 @@ export function Nav({ onBook }: { onBook?: () => void }) {
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
@@ -45,43 +44,18 @@ export function Nav({ onBook }: { onBook?: () => void }) {
   }, []);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 ${open ? "z-[1000]" : "z-50"} border-b transition-colors ${
-        scrolled ? "border-border bg-background/95" : "border-border/40 bg-background"
-      }`}
-    >
-      <a
-        href={isHome ? "#main" : "/#main"}
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[1002] focus:border focus:border-foreground focus:bg-background focus:px-4 focus:py-2 focus:text-[11px] focus:uppercase focus:tracking-[0.2em] focus:text-foreground"
-      >
-        Skip to content
-      </a>
+    <header className={`fixed inset-x-0 top-0 ${open ? "z-[1000]" : "z-50"} border-b transition-colors ${scrolled ? "border-border bg-background/95" : "border-border/40 bg-background"}`}>
+      <a href={isHome ? "#main" : "/#main"} className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[1002] focus:border focus:border-foreground focus:bg-background focus:px-4 focus:py-2 focus:text-[11px] focus:uppercase focus:tracking-[0.2em] focus:text-foreground">Skip to content</a>
       <div className="mx-auto flex h-[4.4rem] max-w-[1400px] items-center px-5 sm:px-8">
-        <Link to="/" className="flex shrink-0 items-center" aria-label="Kestine Andrew's — Home">
+        <Link to="/" search={{ enquiry: undefined }} className="flex shrink-0 items-center" aria-label="Kestine Andrew's — Home">
           <img src={wordmark.url} alt="Kestine Andrew's" className="h-8 w-auto object-contain" />
         </Link>
-
-        <nav className="ml-[5.04rem] hidden items-center gap-9 lg:flex" aria-label="Primary">
-          {links.map((l) => (
-            <a key={l.href} href={hrefFor(l.href)} className="text-[12px] tracking-[0.04em] text-foreground/85 transition-colors hover:text-primary">
-              {l.label}
-            </a>
-          ))}
+        <nav className="ml-[5.04rem] hidden items-center gap-7 lg:flex" aria-label="Primary">
+          {links.map((link) => <a key={link.href} href={hrefFor(link.href)} className="text-[12px] tracking-[0.04em] text-foreground/85 transition-colors hover:text-primary">{link.label}</a>)}
         </nav>
         <div className="ml-auto flex items-center justify-end gap-3">
-          <Button type="button" variant="outline" onClick={goBook} className="glow-cta hidden h-10 border-foreground/70 bg-transparent px-5 text-[12px] normal-case tracking-[0.02em] text-foreground hover:border-primary hover:bg-primary hover:text-primary-foreground lg:inline-flex">
-            Book a Call
-          </Button>
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            aria-label="Open menu"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            className="inline-flex min-h-11 min-w-11 items-center justify-center lg:hidden"
-          >
-            <Menu className="h-6 w-6" />
-          </button>
+          <Button type="button" variant="outline" onClick={goEnquiry} className="glow-cta hidden h-10 border-foreground/70 bg-transparent px-5 text-[12px] normal-case tracking-[0.02em] text-foreground hover:border-primary hover:bg-primary hover:text-primary-foreground lg:inline-flex">Start your enquiry</Button>
+          <button type="button" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} aria-controls="mobile-menu" className="inline-flex min-h-11 min-w-11 items-center justify-center lg:hidden"><Menu className="h-6 w-6" /></button>
         </div>
       </div>
 
@@ -94,15 +68,8 @@ export function Nav({ onBook }: { onBook?: () => void }) {
               <button type="button" autoFocus onClick={() => setOpen(false)} aria-label="Close menu" className="inline-flex min-h-11 min-w-11 items-center justify-center"><X className="h-6 w-6" /></button>
             </div>
             <nav aria-label="Mobile" className="mx-auto mt-6 flex max-w-[1400px] flex-col px-5 pb-12">
-              {links.map((l) => (
-                <a key={l.href} href={hrefFor(l.href)} onClick={() => setOpen(false)} className="border-b border-border py-5 font-display text-2xl uppercase tracking-tight">
-                  {l.label}
-                </a>
-              ))}
-              <Button type="button" size="lg" onClick={() => { setOpen(false); goBook(); }} className="mt-8 w-fit">
-                Book a Call →
-              </Button>
-
+              {links.map((link) => <a key={link.href} href={hrefFor(link.href)} onClick={() => setOpen(false)} className="border-b border-border py-5 font-display text-2xl uppercase tracking-tight">{link.label}</a>)}
+              <Button type="button" size="lg" onClick={() => { setOpen(false); goEnquiry(); }} className="mt-8 w-fit">Start your enquiry</Button>
             </nav>
           </div>
         </div>

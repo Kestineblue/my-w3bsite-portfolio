@@ -72,7 +72,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "theme-color", content: "#1B1B1B" },
       { name: "author", content: "Kestine Andrew's" },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Noteworthy Dev" },
+      { property: "og:site_name", content: "Kestine Andrew's" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
@@ -87,7 +87,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@type": "Person",
           name: "Kestine Andrew's",
           alternateName: ["Noteworthy Dev", "Noteworthy Designer"],
-          jobTitle: "Designer & Software Engineer",
+          jobTitle: "Full-Stack & Mobile Developer",
           description: "Brand identity, web development, mobile apps, software engineering, SEO and paid ads.",
         }),
       },

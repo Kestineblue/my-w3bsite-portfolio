@@ -1,40 +1,52 @@
-export type ServiceKey = "brand" | "web" | "app" | "software" | "seo-ads";
+export type ServiceKey = "software" | "app" | "web" | "brand" | "seo-ads";
+export type BudgetRange = "under-250" | "250-499" | "500-999" | "1000-1999" | "2000-4999" | "5000-9999" | "10000-19999" | "20000-plus";
+export type Timeline = "under-4" | "4-plus" | "flexible";
+export type Deposit = "yes" | "maybe" | "no";
 
 export const SERVICES: {
   key: ServiceKey;
   code: string;
   label: string;
   short: string;
-  minBudget: number;
-  minWeeks: number;
-  upcoming?: boolean;
+  minBudget: number | null;
 }[] = [
-  { key: "brand",    code: "01", label: "Brand Identity Design", short: "Brand launch or refresh: logo, visuals and guidelines.", minBudget: 500,  minWeeks: 3 },
-  { key: "web",      code: "02", label: "Web Development",       short: "Business websites, CMS and custom web apps.", minBudget: 3000, minWeeks: 4 },
-  { key: "app",      code: "03", label: "Mobile App Development", short: "Mobile products and MVPs for iOS / Android.", minBudget: 5000, minWeeks: 12 },
-  { key: "software", code: "04", label: "Custom Software Development", short: "Workflow tools, APIs and connected business platforms.", minBudget: 5000, minWeeks: 12 },
-  { key: "seo-ads",  code: "05", label: "SEO & Paid Ads",        short: "SEO optimization, Google Ads and Meta campaigns.", minBudget: 500, minWeeks: 3 },
+  { key: "software", code: "01", label: "Custom Software Development", short: "Workflow tools, APIs and connected business platforms.", minBudget: 20000 },
+  { key: "app", code: "02", label: "Mobile App Development", short: "Focused mobile products and MVPs for iOS / Android.", minBudget: 10000 },
+  { key: "web", code: "03", label: "Web Development", short: "Fast, search-ready business websites and web apps.", minBudget: 2000 },
+  { key: "brand", code: "04", label: "Brand Identity Design", short: "Logo, visual system and practical brand guidelines.", minBudget: null },
+  { key: "seo-ads", code: "05", label: "SEO & Paid Ads", short: "Search optimization, Google Ads and Meta campaigns.", minBudget: 500 },
+];
+
+export const BUDGET_RANGES: { key: BudgetRange; label: string; min: number; max: number | null }[] = [
+  { key: "under-250", label: "Under $250", min: 0, max: 249 },
+  { key: "250-499", label: "$250–$499", min: 250, max: 499 },
+  { key: "500-999", label: "$500–$999", min: 500, max: 999 },
+  { key: "1000-1999", label: "$1,000–$1,999", min: 1000, max: 1999 },
+  { key: "2000-4999", label: "$2,000–$4,999", min: 2000, max: 4999 },
+  { key: "5000-9999", label: "$5,000–$9,999", min: 5000, max: 9999 },
+  { key: "10000-19999", label: "$10,000–$19,999", min: 10000, max: 19999 },
+  { key: "20000-plus", label: "$20,000+", min: 20000, max: null },
+];
+
+export const TIMELINE_OPTIONS: { key: Timeline; label: string }[] = [
+  { key: "under-4", label: "Under 4 weeks" },
+  { key: "4-plus", label: "4 weeks or more" },
+  { key: "flexible", label: "Flexible" },
 ];
 
 export type BookingAnswers = {
-  service: ServiceKey;
+  service: ServiceKey | "";
   name: string;
   email: string;
   phone: string;
-  company?: string;
-  audience?: string;
-  problem?: string;
-  budget: number; // USD
-  timelineWeeks: number;
-  scope?: string;
-  hasBrief?: "yes" | "partial" | "no";
-  upfrontOk?: "yes" | "maybe" | "no";
-  trialWork?: "yes" | "no";
-  isCrypto?: "yes" | "no";
-  extra?: string;
+  country: string;
+  problem: string;
+  budget: BudgetRange | "";
+  timeline: Timeline | "";
+  upfrontOk: Deposit | "";
 };
 
-export type EligibilityFlag = { level: "red" | "amber"; message: string; fix?: string };
+export type EligibilityFlag = { level: "red" | "amber"; message: string };
 export type Eligibility = {
   verdict: "fit" | "adjust" | "declined";
   score: number;
@@ -42,79 +54,61 @@ export type Eligibility = {
   service: (typeof SERVICES)[number];
 };
 
+export function budgetLabel(value: BookingAnswers["budget"]): string {
+  return BUDGET_RANGES.find((range) => range.key === value)?.label ?? "Not supplied";
+}
+
+export function timelineLabel(value: BookingAnswers["timeline"]): string {
+  return TIMELINE_OPTIONS.find((option) => option.key === value)?.label ?? "Not supplied";
+}
+
+export function hasTwoSentences(value: string): boolean {
+  return value.split(/[.!?]+/).map((part) => part.trim()).filter(Boolean).length >= 2;
+}
+
 export function evaluate(answers: BookingAnswers): Eligibility {
-  const service = SERVICES.find((s) => s.key === answers.service);
+  const service = SERVICES.find((item) => item.key === answers.service);
   if (!service) throw new Error("Select a supported service.");
+
   const flags: EligibilityFlag[] = [];
-  let score = 100;
+  const range = BUDGET_RANGES.find((item) => item.key === answers.budget);
+  const timelineOkay = answers.timeline === "4-plus" || answers.timeline === "flexible";
+  const descriptionOkay = hasTwoSentences(answers.problem);
+  const depositOkay = answers.upfrontOk === "yes";
+  const belowHalf = service.minBudget !== null && range?.max !== null && range !== undefined && range.max < service.minBudget / 2;
 
-  if (answers.isCrypto === "yes") {
-    flags.push({ level: "red", message: "Crypto / token / speculative finance projects aren't a fit." });
-    score -= 100;
-  }
-  if (answers.trialWork === "yes") {
-    flags.push({ level: "red", message: "Trial or spec work isn't offered. Paid discovery only." });
-    score -= 60;
-  }
-  if (answers.upfrontOk === "no") {
-    flags.push({ level: "red", message: "A 50% upfront is required to start.", fix: "Change to Yes on the deposit question." });
-    score -= 50;
-  } else if (answers.upfrontOk === "maybe") {
-    flags.push({ level: "amber", message: "Deposit terms unclear — 50% upfront is required." });
-    score -= 15;
+  if (belowHalf) {
+    flags.push({ level: "red", message: "This budget is below half the usual starting price." });
+    return { verdict: "declined", score: 20, flags, service };
   }
 
-  if (answers.budget < service.minBudget) {
-    flags.push({
-      level: "red",
-      message: `Budget below floor for ${service.label} ($${service.minBudget.toLocaleString()}+).`,
-      fix: `Increase budget to at least $${service.minBudget.toLocaleString()}.`,
-    });
-    score -= 40;
-  } else if (answers.budget < service.minBudget * 1.5) {
-    flags.push({ level: "amber", message: "Budget is at the floor. Scope will need to stay tight." });
-    score -= 8;
+  if (service.minBudget !== null && (!range || range.min < service.minBudget)) {
+    flags.push({ level: "amber", message: `The usual starting price is $${service.minBudget.toLocaleString()}.` });
   }
+  if (!timelineOkay) flags.push({ level: "amber", message: "The timeline is under four weeks." });
+  if (!descriptionOkay) flags.push({ level: "amber", message: "Add at least two sentences about the project." });
+  if (!depositOkay) flags.push({ level: "amber", message: "The usual 50% deposit still needs discussion." });
 
-  if (answers.timelineWeeks < service.minWeeks) {
-    flags.push({
-      level: "red",
-      message: `Timeline under minimum for ${service.label} (${service.minWeeks} weeks).`,
-      fix: `Extend timeline to ${service.minWeeks}+ weeks.`,
-    });
-    score -= 35;
-  } else if (answers.timelineWeeks < service.minWeeks + 2) {
-    flags.push({ level: "amber", message: "Timeline is tight. Expect a lean scope." });
-    score -= 5;
-  }
+  const budgetOkay = service.minBudget === null || (range !== undefined && range.min >= service.minBudget);
+  const fit = budgetOkay && timelineOkay && descriptionOkay && depositOkay;
+  return { verdict: fit ? "fit" : "adjust", score: fit ? 100 : 60, flags, service };
+}
 
-  if (answers.hasBrief === "no") {
-    flags.push({ level: "amber", message: "No written brief yet — a paid discovery will define scope." });
-    score -= 10;
-  }
+export function resultMessage(verdict: Eligibility["verdict"]): string {
+  if (verdict === "fit") return "Looks like a good fit. Send me your enquiry.";
+  if (verdict === "declined") return "This budget is below my usual starting price. You can still send it, and I'll tell you if a smaller first step makes sense.";
+  return "We may need to adjust the scope, budget or timeline. Send it and let's talk.";
+}
 
-  const combined = `${answers.problem ?? ""} ${answers.scope ?? ""} ${answers.extra ?? ""}`.toLowerCase();
-  const beggingHits = ["asap", "urgent", "cheap", "budget is small", "small budget", "please", "beg", "free", "discount"];
-  if (beggingHits.some((w) => combined.includes(w))) {
-    flags.push({ level: "amber", message: "Language suggests pressure / discount asks. Keep it factual." });
-    score -= 8;
-  }
-  if (["mlm", "pyramid", "get rich", "scam"].some((w) => combined.includes(w))) {
-    flags.push({ level: "red", message: "Project category isn't a fit." });
-    score -= 100;
-  }
-  if ((answers.problem?.trim().length ?? 0) < 30) {
-    flags.push({ level: "amber", message: "Brief is thin — add more detail on the problem." });
-    score -= 5;
-  }
-
-  score = Math.max(0, Math.min(100, score));
-  const hardRed = flags.some((f) => f.level === "red" && !f.fix);
-  const fixableRed = flags.some((f) => f.level === "red" && f.fix);
-
-  let verdict: Eligibility["verdict"] = "fit";
-  if (hardRed || score < 40) verdict = "declined";
-  else if (fixableRed || score < 70) verdict = "adjust";
-
-  return { verdict, score, flags, service };
+export function buildEnquirySummary(answers: BookingAnswers, result: Eligibility): string {
+  const visitorResult = result.verdict === "declined" ? "Not a fit yet" : result.verdict === "fit" ? "Fit" : "Adjust";
+  return [
+    `Name: ${answers.name}`,
+    `Country: ${answers.country}`,
+    `Service: ${result.service.label}`,
+    `Budget: ${budgetLabel(answers.budget)}`,
+    `Timeline: ${timelineLabel(answers.timeline)}`,
+    `Project: ${answers.problem}`,
+    `Result: ${visitorResult}`,
+  ].join("\n");
 }

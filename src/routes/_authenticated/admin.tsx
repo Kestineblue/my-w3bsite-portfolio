@@ -61,6 +61,7 @@ type Booking = {
 
 function AdminPage() {
   const navigate = useNavigate();
+  const { queryClient } = Route.useRouteContext();
   const [rows, setRows] = useState<Booking[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState<"all" | "fit" | "adjust" | "declined">("all");
@@ -78,19 +79,35 @@ function AdminPage() {
   };
 
   const load = async () => {
-    // Ensure admin claim (idempotent) — grants role to owner email
-    await supabase.rpc("claim_admin");
+    const { data: userData } = await supabase.auth.getUser();
+    if (!userData.user) {
+      navigate({ to: "/auth" });
+      return;
+    }
+    const { data: isAdmin, error: roleError } = await supabase.rpc("has_role", {
+      _user_id: userData.user.id,
+      _role: "admin",
+    });
+    if (roleError) { setError(roleError.message); return; }
+    if (!isAdmin) {
+      setRows([]);
+      setError("This account does not have owner access. Enquiries remain private.");
+      return;
+    }
     const { data, error } = await supabase
       .from("bookings")
       .select("*")
       .order("created_at", { ascending: false });
     if (error) { setError(error.message); return; }
+    setError(null);
     setRows(data as Booking[]);
   };
 
   useEffect(() => { load(); }, []);
 
   const signOut = async () => {
+    await queryClient.cancelQueries();
+    queryClient.clear();
     await supabase.auth.signOut();
     navigate({ to: "/auth", replace: true });
   };
@@ -149,7 +166,7 @@ function AdminPage() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="tick-label">[ OWNER / DASHBOARD ]</p>
-            <h1 className="display-lg mt-2">Bookings</h1>
+            <h1 className="display-lg mt-2">Enquiries</h1>
           </div>
           <div className="flex items-center gap-3">
             <Link to="/" className="tick-label inline-flex items-center gap-2 !text-muted-foreground hover:!text-foreground">
@@ -181,7 +198,7 @@ function AdminPage() {
         {error && (
           <div className="mt-6 border border-primary p-4">
             <p className="text-xs text-primary">Error: {error}</p>
-            <p className="mt-1 text-xs text-muted-foreground">If this says permission denied, sign out and sign in again to claim admin.</p>
+            <p className="mt-1 text-xs text-muted-foreground">Only the confirmed owner account can load enquiries. Public sign-up and admin claiming are disabled.</p>
             <Button variant="outline" className="mt-3" onClick={() => { setError(null); setRows(null); load(); }}>
               Retry
             </Button>
