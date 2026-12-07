@@ -75,7 +75,7 @@ export function evaluate(answers: BookingAnswers): Eligibility {
   const timelineOkay = answers.timeline === "4-plus" || answers.timeline === "flexible";
   const descriptionOkay = hasTwoSentences(answers.problem);
   const depositOkay = answers.upfrontOk === "yes";
-  const belowHalf = service.minBudget !== null && range?.max !== null && range !== undefined && range.max < service.minBudget / 2;
+  const belowHalf = service.minBudget !== null && range !== undefined && range.max !== null && range.max < service.minBudget / 2;
 
   if (belowHalf) {
     flags.push({ level: "red", message: "This budget is below half the usual starting price." });

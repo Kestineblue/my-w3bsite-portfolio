@@ -88,7 +88,7 @@ function CaseStudy() {
 
         {(project.brief.whatIDid || project.brief.keyChoices) && (
           <section className="border-b border-border bg-surface">
-            <div className="mx-auto grid max-w-[1400px] gap-px bg-border md:grid-cols-2">
+            <div className={`mx-auto grid max-w-[1400px] gap-px bg-border ${project.brief.whatIDid && project.brief.keyChoices ? "md:grid-cols-2" : ""}`}>
               {project.brief.whatIDid && <InfoBlock number="01" title="What I did" body={project.brief.whatIDid} />}
               {project.brief.keyChoices && <InfoBlock number="02" title="Key choices" body={project.brief.keyChoices} />}
             </div>

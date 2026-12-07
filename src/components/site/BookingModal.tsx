@@ -142,16 +142,14 @@ export function BookingModal({ open, onClose }: { open: boolean; onClose: () => 
       return;
     }
 
-    busy.current = true;
-    setStatus("submitted");
+    // The guided flow never waits for AI: show the next question immediately,
+    // then replace it with the streamed acknowledgement when it arrives.
     const id = crypto.randomUUID();
+    setMessages((previous) => [...previous, message("assistant", nextQuestion)]);
     const controller = new AbortController();
     abortRef.current = controller;
     let reply = "";
-    const updateReply = (text: string) => setMessages((previous) => {
-      const entry: UIMessage = { id, role: "assistant", parts: [{ type: "text", text }] };
-      return previous.some((item) => item.id === id) ? previous.map((item) => item.id === id ? entry : item) : [...previous, entry];
-    });
+    const updateReply = (text: string) => setMessages((previous) => previous.map((item) => item.id === id ? { id, role: "assistant", parts: [{ type: "text", text }] } : item));
 
     try {
       const response = await fetch("/api/public/enquiry-chat", {
@@ -169,7 +167,6 @@ export function BookingModal({ open, onClose }: { open: boolean; onClose: () => 
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
       let buffer = "";
-      let done = false;
       while (true) {
         const chunk = await reader.read();
         if (chunk.done) break;
@@ -178,26 +175,21 @@ export function BookingModal({ open, onClose }: { open: boolean; onClose: () => 
         buffer = lines.pop() ?? "";
         for (const line of lines) {
           if (!line.trim()) continue;
-          const event: { delta?: string; error?: string; done?: boolean } = JSON.parse(line);
+          const event: { delta?: string; error?: string } = JSON.parse(line);
           if (event.error) throw new Error(event.error);
           if (event.delta) {
             reply += event.delta;
-            setStatus("streaming");
             updateReply(reply);
           }
-          if (event.done) done = true;
         }
       }
-      if (!done) throw new Error("The reply was interrupted.");
-      setStatus("ready");
     } catch (cause) {
-      updateReply(reply ? `${reply}\n\n${nextQuestion}` : nextQuestion);
-      if (!controller.signal.aborted) setError(cause instanceof Error ? cause.message : "Assistant unavailable. Continue with the guided enquiry.");
-      setStatus("ready");
+      if (!controller.signal.aborted) {
+        updateReply(reply ? `${reply}\n\n${nextQuestion}` : nextQuestion);
+        setError(cause instanceof Error ? cause.message : "Assistant unavailable. Continue with the guided enquiry.");
+      }
     } finally {
-      busy.current = false;
-      abortRef.current = null;
-      textarea.current?.focus();
+      if (abortRef.current === controller) abortRef.current = null;
     }
   };
 

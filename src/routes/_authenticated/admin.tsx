@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { ArrowLeft, LogOut, MessageCircle, Check, ShieldAlert, AlertTriangle, FileDown, Lock, Unlock, Eye, PhoneCall } from "lucide-react";
+import { ArrowLeft, LogOut, MessageCircle, Check, ShieldAlert, AlertTriangle, FileDown, Eye, PhoneCall } from "lucide-react";
 import { downloadBookingPdf } from "@/lib/booking/pdf";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -138,8 +138,6 @@ function AdminPage() {
     return patch(b, changes);
   };
 
-  const toggleApproved = (b: Booking) => patch(b, { approved: !b.approved });
-
   const openRow = (b: Booking) => {
     const next = openId === b.id ? null : b.id;
     setOpenId(next);
@@ -238,9 +236,6 @@ function AdminPage() {
                     </div>
                     <span className="flex items-center gap-2">
                       <Badge variant="outline" className={`hidden sm:inline-flex ${STATUS_META[b.status].cls}`}>{STATUS_META[b.status].label}</Badge>
-                      <span className={`inline-flex items-center gap-1 border px-2 py-1 text-[10px] uppercase tracking-[0.18em] ${b.approved ? "border-foreground text-foreground" : "border-border text-muted-foreground"}`}>
-                        {b.approved ? <Unlock className="h-3 w-3" /> : <Lock className="h-3 w-3" />}
-                      </span>
                       <span className="tick-label !text-muted-foreground">{new Date(b.created_at).toLocaleDateString()}</span>
                     </span>
                   </button>
@@ -280,18 +275,6 @@ function AdminPage() {
                             </Button>
                           ))}
                         </div>
-                      </div>
-
-                      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border border-border p-3">
-                        <div>
-                          <p className="tick-label">Credential access</p>
-                          <p className="mt-1 text-xs text-muted-foreground">
-                            {b.approved ? "Approved — cleared to receive your WhatsApp / Zoom details." : "Locked — client cannot see your contact channels."}
-                          </p>
-                        </div>
-                        <Button onClick={() => toggleApproved(b)} variant={b.approved ? "invert" : "outline-primary"}>
-                          {b.approved ? <><Unlock className="h-3 w-3" /> Approved</> : <><Lock className="h-3 w-3" /> Approve access</>}
-                        </Button>
                       </div>
 
                       <div className="mt-4 flex flex-wrap gap-2">

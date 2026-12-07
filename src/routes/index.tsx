@@ -65,7 +65,7 @@ function Home() {
   const search = Route.useSearch();
   const [enquiryOpen, setEnquiryOpen] = useState(search.enquiry === "1");
   useEffect(() => {
-    if (search.enquiry === "1") setEnquiryOpen(true);
+    if (search.enquiry === "1" || sessionStorage.getItem("kestine-enquiry-completion")) setEnquiryOpen(true);
   }, [search.enquiry]);
 
   const openEnquiry = (source: string) => {
@@ -101,9 +101,7 @@ function Hero({ onEnquire }: { onEnquire: () => void }) {
   return (
     <section className="relative isolate overflow-hidden border-b border-foreground/30 bg-primary text-primary-foreground">
       <DotGridWave />
-      <div className="pointer-events-none absolute inset-0 opacity-30" aria-hidden>
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(231,231,231,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(231,231,231,0.08)_1px,transparent_1px)] bg-[size:56px_56px]" />
-      </div>
+      <div className="blueprint pointer-events-none absolute inset-0 opacity-30" aria-hidden />
       <div className="relative mx-auto grid max-w-[1400px] items-center gap-12 px-5 pb-20 pt-28 sm:px-8 sm:pt-32 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:pb-24 lg:pt-36">
         <div className="relative z-10">
           <TextReveal
