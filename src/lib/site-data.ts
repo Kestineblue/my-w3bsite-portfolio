@@ -67,7 +67,7 @@ export const capabilities = [
     bestFor: "Businesses with an offer ready to reach people through search and paid campaigns.",
     desc: "Technical SEO, search optimization and Google or Meta campaigns aligned with your audience and offer.",
     outcomes: ["Search visibility", "Relevant audience reach", "Measurable campaign performance"],
-    stack: ["JavaScript", "SQL"],
+    stack: ["Search Console", "Google Ads", "Meta Ads"],
   },
 ];
 
