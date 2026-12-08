@@ -1,6 +1,7 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
+import { LazyBookingModal as BookingModal, preloadBookingModal } from "../components/site/LazyBookingModal";
 import portrait from "../assets/portrait.jpg";
 import wordmarkRed from "../assets/wordmark-red.png.asset.json";
 import socialPreview from "../assets/social-preview.jpg.asset.json";
@@ -15,7 +16,6 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "..
 import { SITE_URL } from "../lib/seo";
 import { capabilities, projects, process, pricing, faqs, whoIHelp } from "../lib/site-data";
 
-const BookingModal = lazy(() => import("../components/site/BookingModal").then((module) => ({ default: module.BookingModal })));
 const DESCRIPTION = "Custom software, mobile apps and fast, SEO-ready websites for startups, SMEs and diaspora founders. Based in Cameroon, working worldwide. Send an inquiry.";
 const SOCIAL_IMAGE = `${SITE_URL}${socialPreview.url}`;
 
@@ -67,6 +67,7 @@ function Home() {
   useEffect(() => {
     if (search.enquiry === "1" || sessionStorage.getItem("kestine-enquiry-completion")) setEnquiryOpen(true);
   }, [search.enquiry]);
+  useEffect(() => { preloadBookingModal(); }, []);
 
   const openEnquiry = (source: string) => {
     window.__lovableEvents?.track?.("project.enquiry_button_clicked", { source });

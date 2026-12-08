@@ -1,5 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { Suspense, useEffect, useState } from "react";
+import { LazyBookingModal, preloadBookingModal } from "../components/site/LazyBookingModal";
 import { Nav } from "../components/site/Nav";
 import { SectionLabel } from "../components/site/SectionLabel";
 import { Reveal } from "../components/site/Reveal";
@@ -39,9 +41,16 @@ export const Route = createFileRoute("/work/$slug")({
 
 function CaseStudy() {
   const { project } = Route.useLoaderData();
+  const [enquiryOpen, setEnquiryOpen] = useState(false);
+  useEffect(() => { preloadBookingModal(); }, []);
   return (
     <div className="min-h-dvh bg-background text-foreground">
-      <Nav />
+      <Nav onBook={() => setEnquiryOpen(true)} />
+      {enquiryOpen && (
+        <Suspense fallback={null}>
+          <LazyBookingModal open={enquiryOpen} onClose={() => setEnquiryOpen(false)} />
+        </Suspense>
+      )}
       <main className="pt-20">
         <section className="border-b border-border blueprint">
           <div className="mx-auto max-w-[1400px] px-5 py-16 sm:px-8 sm:py-24">
@@ -134,9 +143,9 @@ function CaseStudy() {
         <section className="bg-primary text-primary-foreground">
           <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-6 px-5 py-16 sm:px-8 sm:py-24">
             <h2 className="display-lg max-w-2xl">Have a project in mind?</h2>
-            <Link to="/" search={{ enquiry: "1" }} onClick={() => window.__lovableEvents?.track?.("project.enquiry_button_clicked", { source: "case_study" })} className="group inline-flex items-center gap-3 border border-primary-foreground bg-primary-foreground px-6 py-4 text-xs uppercase tracking-[0.22em] text-primary hover:border-background hover:bg-background hover:text-foreground">
+            <button type="button" onClick={() => { window.__lovableEvents?.track?.("project.enquiry_button_clicked", { source: "case_study" }); setEnquiryOpen(true); }} className="group inline-flex items-center gap-3 border border-primary-foreground bg-primary-foreground px-6 py-4 text-xs uppercase tracking-[0.22em] text-primary hover:border-background hover:bg-background hover:text-foreground">
               Start your enquiry <ArrowUpRight className="h-4 w-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </Link>
+            </button>
           </div>
         </section>
       </main>

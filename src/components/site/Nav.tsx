@@ -20,7 +20,7 @@ export function Nav({ onBook }: { onBook?: () => void }) {
   const hrefFor = (hash: string) => (isHome ? hash : `/${hash}`);
   const goEnquiry = () => {
     window.__lovableEvents?.track?.("project.enquiry_button_clicked", { source: "navigation" });
-    if (isHome && onBook) onBook();
+    if (onBook) onBook();
     else window.location.href = "/?enquiry=1";
   };
 
