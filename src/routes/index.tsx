@@ -156,8 +156,6 @@ function Hero({ onEnquire }: { onEnquire: () => void }) {
               <span className="tick-label !text-primary-foreground">Cameroon · Worldwide</span>
             </div>
           </div>
-          <Plus className="absolute -left-3 -top-3 h-5 w-5 text-primary-foreground" aria-hidden />
-          <Plus className="absolute -bottom-3 -right-3 h-5 w-5 text-primary-foreground" aria-hidden />
         </Reveal>
       </div>
     </section>
@@ -353,11 +351,10 @@ function FAQ() {
                 <AccordionItem key={faq.q} value={faq.q} className="border-border">
                   <AccordionTrigger className="gap-6 py-6 text-left hover:text-primary hover:no-underline [&>svg]:h-5 [&>svg]:w-5">
                     <span className="flex items-baseline gap-5">
-                      <span className="tick-label w-10 shrink-0">Q/{String(index + 1).padStart(2, "0")}</span>
                       <span className="font-display text-lg font-bold uppercase sm:text-xl">{faq.q}</span>
                     </span>
                   </AccordionTrigger>
-                  <AccordionContent className="pb-6 pl-[3.75rem] pr-8 text-sm leading-relaxed text-muted-foreground">{faq.a}</AccordionContent>
+                  <AccordionContent className="pb-6 pr-8 text-sm leading-relaxed text-muted-foreground">{faq.a}</AccordionContent>
                 </AccordionItem>
               ))}
             </Accordion>
