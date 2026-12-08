@@ -108,7 +108,7 @@ function Hero({ onEnquire }: { onEnquire: () => void }) {
           <TextReveal
             as="p"
             className="tick-label !text-primary-foreground"
-            lines={["FULL-STACK AND MOBILE DEVELOPER ·"]}
+            lines={["FULL-STACK ENGINEER AND DESIGNER"]}
           />
           <TextReveal
             as="h1"
@@ -375,7 +375,7 @@ function Contact({ onEnquire }: { onEnquire: () => void }) {
         <div className="border-b border-primary-foreground/40 pb-4"><p className="tick-label !text-primary-foreground">[SECTION 08] Contact</p></div>
         <Reveal><h2 className="display-xl mt-10">LET'S BUILD SOMETHING<br />REMARKABLE.</h2></Reveal>
         <Reveal delay={0.1}>
-          <p className="mt-9 max-w-xl whitespace-pre-line text-base leading-relaxed text-primary-foreground sm:text-lg">Tell me what you want to build, who it is for and{'\u00a0'}{"\n"}the expected results.{"\n\n\n"}I respond to enquiries within 24 hours.</p>
+          <p className="mt-9 max-w-xl whitespace-pre-line text-base leading-relaxed text-primary-foreground sm:text-lg">Tell me what you want to build, who it is for and{'\u00a0'}{"\n"}the expected results.{"\n\n"}I respond to enquiries within 24 hours.</p>
         </Reveal>
         <Reveal delay={0.18}>
           <Button type="button" onClick={onEnquire} variant="outline" size="lg" className="mt-10 border-primary-foreground bg-primary-foreground text-primary hover:border-background hover:bg-background hover:text-foreground">
