@@ -107,7 +107,7 @@ function Hero({ onEnquire }: { onEnquire: () => void }) {
           <TextReveal
             as="p"
             className="tick-label !text-primary-foreground"
-            lines={["Full-stack and mobile developer · Based in Cameroon, working worldwide"]}
+            lines={["FULL-STACK AND MOBILE DEVELOPER ·"]}
           />
           <TextReveal
             as="h1"
@@ -115,9 +115,9 @@ function Hero({ onEnquire }: { onEnquire: () => void }) {
             delay={0.08}
             lines={[
               "I help businesses",
-              "run smoothly, get found",
-              "with ease, and look",
-              <span className="text-background">unforgettable.</span>,
+              "RUN SMOOTHLY, GET NOTICED",
+              ", AND LOOK",
+                <span className="text-background">REMARKABLE.</span>,
             ]}
           />
           <TextReveal
@@ -125,15 +125,15 @@ function Hero({ onEnquire }: { onEnquire: () => void }) {
             className="mt-7 max-w-2xl text-base leading-relaxed text-primary-foreground sm:text-lg"
             delay={0.3}
             lines={[
-              "Custom software, mobile apps and fast, search-ready websites",
-              "with a distinct brand identity, for growing businesses,",
-              "startups and diaspora founders.",
+              "Custom softwares, mobile apps and fast, search-ready websites",
+              "with a distinct brand identity, for growing and established businesses.",
+              "",
             ]}
           />
           <Reveal delay={0.38}>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Button type="button" onClick={onEnquire} variant="outline" size="lg" className="glow-cta border-background bg-background text-foreground hover:border-primary-foreground hover:bg-primary-foreground">
-                Send an inquiry <ArrowUpRight />
+                SEND AN ENQUIRY <ArrowUpRight />
               </Button>
               <Button asChild variant="outline" size="lg" className="border-primary-foreground bg-transparent text-primary-foreground hover:bg-primary-foreground hover:text-primary">
                 <a href="#work">View projects <ArrowRight /></a>
@@ -153,7 +153,7 @@ function Hero({ onEnquire }: { onEnquire: () => void }) {
             />
             <div className="absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-primary-foreground/40 bg-background/90 px-4 py-3 text-primary-foreground">
               <span className="tick-label !text-primary-foreground">Kestine Andrew's</span>
-              <span className="tick-label !text-primary-foreground">Cameroon · Worldwide</span>
+              <span className="tick-label !text-primary-foreground">ENGINEER & DESIGNER</span>
             </div>
           </div>
         </Reveal>
@@ -186,7 +186,7 @@ function Services({ onEnquire }: { onEnquire: () => void }) {
     <section id="services" className="border-b border-border bg-surface">
       <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32">
         <SectionLabel id="SECTION 02">Services</SectionLabel>
-        <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground">Choose the service that matches your next step. Deliverables and a written quote are agreed before work begins.</p>
+        <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground">Choose the service you want done for you. Deliverables and a written quote are agreed upon before work begins.</p>
         <div className="mt-10 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-6">
           {capabilities.map((capability, index) => (
             <Reveal
@@ -289,7 +289,7 @@ function Pricing({ onEnquire }: { onEnquire: () => void }) {
   return (
     <section id="pricing" className="border-b border-border bg-surface">
       <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32">
-        <SectionLabel id="SECTION 05">Starting prices</SectionLabel>
+        <SectionLabel id="SECTION 05">SERVICE FEES</SectionLabel>
         <div className="mt-10 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-5">
           {pricing.map((item, index) => (
             <Reveal key={item.service} delay={index * 0.04} className="flex h-full flex-col bg-background p-6">
@@ -302,7 +302,7 @@ function Pricing({ onEnquire }: { onEnquire: () => void }) {
           ))}
         </div>
         <div className="mt-8 flex flex-col items-start justify-between gap-5 border-t border-border pt-7 sm:flex-row sm:items-center">
-          <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">Your written proposal confirms the scope, timeline and price before work begins.</p>
+          <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">Your written proposal confirms the scope, timeline and cost before work begins.</p>
           <Button type="button" onClick={onEnquire}>Start your enquiry <ArrowUpRight /></Button>
         </div>
       </div>
@@ -321,12 +321,13 @@ function AboutMe() {
               <img src={portrait} alt="Kestine Andrew's, full-stack developer and brand designer" width={1024} height={1024} loading="lazy" decoding="async" className="h-full w-full scale-110 object-cover object-[center_20%]" />
             </div>
             <p className="display-lg mt-6">Kestine Andrew's</p>
-            <p className="mt-3 text-sm text-muted-foreground">Independent engineer and designer. Based in Cameroon, working worldwide.</p>
+            <p className="mt-3 text-sm text-muted-foreground">Independent Engineer and Designer. From Cameroon, working remotely.</p>
           </Reveal>
           <Reveal delay={0.1}>
             <div className="space-y-7 text-base leading-relaxed text-muted-foreground sm:text-lg">
               <h2 className="display-lg !text-[clamp(2rem,4.5vw,4rem)] text-foreground">Design and engineering, <span className="text-primary">working together.</span></h2>
-              <p>Your brand should be recognizable. Your software should solve a real problem. I bring design and engineering together to build both.</p>
+              <p>I believe your brand should be remarkable. Your software should efficiently solve a problem without being extra.{'\u00a0'}
+I bring my expertise in design and engineering together to build both.</p>
               <p><span className="text-foreground">Start with the problem.</span> We define your audience, goals and constraints before choosing the direction. You know what is being built and why.</p>
               <p><span className="text-foreground">Build for the people using it.</span> I choose tools to suit the project, with attention to usability, security, performance and future maintenance.</p>
               <p className="border-l-2 border-primary pl-5 text-foreground">Detail. Strategy. Execution. For every project.</p>
@@ -371,9 +372,9 @@ function Contact({ onEnquire }: { onEnquire: () => void }) {
       <div className="blueprint absolute inset-0 opacity-40" aria-hidden />
       <div className="relative mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32">
         <div className="border-b border-primary-foreground/40 pb-4"><p className="tick-label !text-primary-foreground">[SECTION 08] Contact</p></div>
-        <Reveal><h2 className="display-xl mt-10">Let's build something<br />that lasts.</h2></Reveal>
+        <Reveal><h2 className="display-xl mt-10">LET'S BUILD SOMETHING<br />REMARKABLE.</h2></Reveal>
         <Reveal delay={0.1}>
-          <p className="mt-9 max-w-xl whitespace-pre-line text-base leading-relaxed text-primary-foreground sm:text-lg">Tell me what you want to build, who it is for and what needs to change.{"\n"}I respond to enquiries within 24 hours.</p>
+          <p className="mt-9 max-w-xl whitespace-pre-line text-base leading-relaxed text-primary-foreground sm:text-lg">Tell me what you want to build, who it is for and{'\u00a0'}{"\n"}the expected results.{"\n\n\n"}I respond to enquiries within 24 hours.</p>
         </Reveal>
         <Reveal delay={0.18}>
           <Button type="button" onClick={onEnquire} variant="outline" size="lg" className="mt-10 border-primary-foreground bg-primary-foreground text-primary hover:border-background hover:bg-background hover:text-foreground">
@@ -391,7 +392,7 @@ function Footer() {
       <div className="mx-auto grid max-w-[1400px] gap-10 px-5 py-12 sm:grid-cols-3 sm:px-8">
         <div>
           <img src={wordmarkRed.url} alt="Kestine Andrew's" className="h-9 w-auto object-contain" />
-          <p className="mt-4 text-sm text-muted-foreground">Based in Cameroon.<br />Working worldwide.</p>
+          <p className="mt-4 text-sm text-muted-foreground">Based in Cameroon.<br />Working Remotely.</p>
         </div>
         <div>
           <p className="tick-label">Explore</p>
