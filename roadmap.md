@@ -1,13 +1,9 @@
 # Roadmap
 
 ## Open
-- [ ] Security: disable public sign-up, remove app-driven admin claiming, repair `has_role` permissions without widening access, and enforce admin-only enquiry management including deletion.
-- [ ] Verify security as a visitor, a non-admin account and the owner; submit and read back a real test enquiry.
-- [ ] Replace sample projects, testimonials, metrics and videos with the five supplied honest case studies and uploaded brand media.
-- [ ] Rebuild homepage order, hero/portrait, navigation, services, five-step process, starting prices, About, FAQs and Contact using the supplied copy.
-- [ ] Upgrade the enquiry chat: supplied fields and scoring, editable answers, all result paths, WhatsApp/email/copy actions and post-send Google Meet booking with reload persistence.
-- [ ] Add unique case-study metadata, sitemap entries, social preview and descriptive image alt text.
-- [ ] Verify desktop/mobile layouts, reduced motion, enquiry results, dashboard access and all relevant tests.
+- [ ] Add real testimonials, Haven screenshots and demo login once supplied.
+## Done
+- Prompts 1–4 applied and verified: owner-only security, new homepage, five case studies, monthly SEO pricing, enquiry rules and booking.
 
 ## Done
 - Reconnected Resend and verified owner notification delivery with a successful test email.
