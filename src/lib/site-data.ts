@@ -226,10 +226,10 @@ export const whoIHelp = [
 ];
 
 export const process = [
-  { step: "01", title: "Discover", desc: "You explain the problem and constraints." },
-  { step: "02", title: "Propose", desc: "Options, scope, timeline and price, in writing." },
-  { step: "03", title: "Agree", desc: "Contract and invoice. 50% upfront, or 100% for some projects." },
-  { step: "04", title: "Build", desc: "Updates every few days or weekly, as agreed." },
+  { step: "01", title: "DISCOVERY", desc: "You  the client explain the problem and constraints." },
+  { step: "02", title: "SOLUTION", desc: "Options, scope, timeline and price, in writing." },
+  { step: "03", title: "AGREEMENT", desc: "A contract and invoice. 50% upfront, or 100% for some projects." },
+  { step: "04", title: "BUILDING", desc: "Updates every few days or weekly, as agreed." },
   { step: "05", title: "Launch", desc: "Balance on delivery, plus the agreed updates and fixes." },
 ];
 

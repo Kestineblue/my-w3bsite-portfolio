@@ -116,7 +116,7 @@ function Hero({ onEnquire }: { onEnquire: () => void }) {
             lines={[
               "I help businesses",
               "RUN SMOOTHLY, GET NOTICED",
-              ", AND LOOK",
+              "AND LOOK",
                 <span className="text-background">REMARKABLE.</span>,
             ]}
           />
@@ -186,7 +186,7 @@ function Services({ onEnquire }: { onEnquire: () => void }) {
     <section id="services" className="border-b border-border bg-surface">
       <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32">
         <SectionLabel id="SECTION 02">Services</SectionLabel>
-        <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground">Choose the service you want done for you. Deliverables and a written quote are agreed upon before work begins.</p>
+        <p className="mt-6 max-w-2xl whitespace-pre-line text-sm leading-relaxed text-muted-foreground">Choose the service you want, let's build together.{"\n"}Deliverables and a written quote are agreed upon before work begins.</p>
         <div className="mt-10 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-6">
           {capabilities.map((capability, index) => (
             <Reveal
@@ -267,7 +267,7 @@ function Process() {
   return (
     <section id="process" className="border-b border-border blueprint">
       <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32">
-        <SectionLabel id="SECTION 04">Process</SectionLabel>
+        <SectionLabel id="SECTION 04">MY PROCESS</SectionLabel>
         <div className="mt-10 divide-y divide-border border-y border-border">
           {process.map((step) => (
             <Reveal key={step.step}>
