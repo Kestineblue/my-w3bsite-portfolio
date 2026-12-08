@@ -10,6 +10,7 @@ import { SectionLabel } from "../components/site/SectionLabel";
 import { Reveal } from "../components/site/Reveal";
 import { TextReveal } from "../components/site/TextReveal";
 import { DotGridWave } from "../components/site/DotGridWave";
+import { YouTubeCarousel } from "../components/site/YouTubeCarousel";
 import { Button } from "../components/ui/button";
 import { Badge } from "../components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../components/ui/accordion";
@@ -90,6 +91,7 @@ function Home() {
         <Process />
         <Pricing onEnquire={() => openEnquiry("pricing")} />
         <AboutMe />
+        <YouTubeCarousel />
         <FAQ />
         <Contact onEnquire={() => openEnquiry("contact")} />
       </main>

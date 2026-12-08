@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Play } from "lucide-react";
+import { Button } from "../ui/button";
 
 /**
  * Lazy YouTube facade — renders a static thumbnail until clicked,
  * then swaps in the iframe. Avoids loading ~1MB of YouTube JS on page load.
  */
-export function LiteYouTube({ id, title }: { id: string; title: string }) {
+export function LiteYouTube({ id, title, thumbnail }: { id: string; title: string; thumbnail: string }) {
   const [active, setActive] = useState(false);
 
   if (active) {
@@ -22,14 +23,15 @@ export function LiteYouTube({ id, title }: { id: string; title: string }) {
   }
 
   return (
-    <button
+    <Button
       type="button"
+      variant="ghost"
       onClick={() => setActive(true)}
       aria-label={`Play video: ${title}`}
-      className="group relative block aspect-video w-full overflow-hidden bg-background"
+      className="group relative block aspect-video h-auto w-full overflow-hidden rounded-none bg-background p-0 hover:bg-background"
     >
       <img
-        src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+        src={thumbnail}
         alt=""
         width={480}
         height={360}
@@ -42,6 +44,6 @@ export function LiteYouTube({ id, title }: { id: string; title: string }) {
           <Play className="h-5 w-5" />
         </span>
       </span>
-    </button>
+    </Button>
   );
 }
