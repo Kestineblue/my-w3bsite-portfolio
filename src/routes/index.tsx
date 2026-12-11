@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 import { Suspense, useEffect, useState } from "react";
 import { LazyBookingModal as BookingModal, preloadBookingModal } from "../components/site/LazyBookingModal";
 import portrait from "../assets/portrait.jpg";
+import heroPortrait from "../assets/kestine-hero-portrait.svg.asset.json";
 import wordmarkRed from "../assets/wordmark-red.png.asset.json";
 import socialPreview from "../assets/social-preview.jpg.asset.json";
 import { Nav } from "../components/site/Nav";
@@ -147,10 +148,10 @@ function Hero({ onEnquire }: { onEnquire: () => void }) {
         <Reveal delay={0.18} className="relative mx-auto w-full max-w-lg lg:max-w-none">
           <div className="relative aspect-[4/5] overflow-hidden border border-primary-foreground/50 bg-background shadow-2xl">
             <img
-              src={portrait}
+              src={heroPortrait.url}
               alt="Kestine Andrew's, full-stack developer and brand designer"
-              width={1024}
-              height={1280}
+              width={1254}
+              height={1254}
               className="h-full w-full object-cover object-center"
               fetchPriority="high"
             />
