@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import { youtubeVideos } from "../../lib/youtube-data";
+import { youtubeChannelUrl, youtubeVideos } from "../../lib/youtube-data";
 import { Button } from "../ui/button";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "../ui/carousel";
 import { LiteYouTube } from "./LiteYouTube";
@@ -12,7 +12,10 @@ export function YouTubeCarousel() {
         <SectionLabel id="YOUTUBE">Documenting the process</SectionLabel>
         <Carousel opts={{ align: "start", loop: false }} className="mt-8" aria-label="Design and development videos">
           <div className="mb-7 flex flex-wrap items-center justify-between gap-5">
-            <p className="max-w-xl text-sm text-muted-foreground">Design and development videos selected for reference.</p>
+            <div className="flex flex-wrap items-center gap-4">
+              <p className="max-w-xl text-sm text-muted-foreground">Design and development videos from my channel.</p>
+              <Button asChild variant="outline" size="sm"><a href={youtubeChannelUrl} target="_blank" rel="noopener noreferrer">Visit channel <ArrowUpRight /></a></Button>
+            </div>
             <div className="flex shrink-0 gap-2">
               <CarouselPrevious className="static h-11 w-11 translate-y-0 rounded-none" title="Previous video" />
               <CarouselNext className="static h-11 w-11 translate-y-0 rounded-none" title="Next video" />
