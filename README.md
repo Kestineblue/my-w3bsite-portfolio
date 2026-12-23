@@ -1,6 +1,6 @@
 # Kestine Andrew | Creative Engineer
 
-Build a premium personal portfolio website for Kestine Andrew's (Noteworthy Dev / Noteworthy Designer).
+Personal portfolio website for Kestine Andrew's (Noteworthy Dev / Noteworthy Designer).
 
  
 
